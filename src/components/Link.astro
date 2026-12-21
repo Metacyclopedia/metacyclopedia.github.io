@@ -1,14 +1,12 @@
 ---
+import { linkAttributes } from '@/lib/links';
+
 interface Props {
     href: string;
 }
 
 const { href } = Astro.props;
-const isExternal = href.indexOf('://') !== -1;
+const { target, rel } = linkAttributes(href);
 ---
 
-<a
-    href={href}
-    target={isExternal ? '_blank' : '_self'}
-    rel={isExternal ? 'noopener noreferrer' : undefined}><slot /></a
->
+<a href={href} target={target} rel={rel}><slot /></a>
