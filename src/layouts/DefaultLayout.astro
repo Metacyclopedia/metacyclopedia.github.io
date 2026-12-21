@@ -2,6 +2,7 @@
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { Font } from 'astro:assets';
+import '@/assets/styles.css';
 
 interface Props {
     backgroundImage: string; // URL of the background image for the header.
@@ -56,11 +57,8 @@ const fullTitle = `Metacycle - ${title}`;
         <meta itemprop="imageUrl" content={thumbnail} />
         <meta property="og:image" content={thumbnail} />
         <meta name="description" content={description} />
-        <link href="/styles.css" rel="stylesheet" nonce="" />
         <title>{fullTitle}</title>
         <style is:global>
-            @import url('@/assets/styles.css');
-
             h2 {
                 font-size: 2em;
             }

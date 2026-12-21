@@ -29,6 +29,8 @@ export default defineConfig({
             cssVariable: '--font-ubuntu',
         },
     ],
+    // Astro 7 defaults to 'jsx', which drops whitespace between inline elements.
+    compressHTML: true,
     integrations,
     site: 'https://metacyclopedia.github.io',
 });
