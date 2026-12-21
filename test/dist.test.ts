@@ -55,4 +55,11 @@ describe.skipIf(!existsSync(dist))('built site', () => {
             expect(readFileSync(page, 'utf8')).not.toMatch(/&amp;(#\d+|[a-z]+);/);
         }
     );
+
+    test.each(pages.map(page => [page.slice(dist.length), page]))(
+        '%s embeds YouTube only from youtube-nocookie.com',
+        (_, page) => {
+            expect(readFileSync(page, 'utf8')).not.toMatch(/youtube\.com\/embed\//i);
+        }
+    );
 });
