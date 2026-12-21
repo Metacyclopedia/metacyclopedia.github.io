@@ -1,17 +1,25 @@
 #!/usr/bin/env bash
+# Builds the site into dist/. When INDEXNOW_KEY is set, the IndexNow key file
+# is written and the previous deploy's IndexNow cache is reused so only
+# changed pages are submitted.
 
-set -x
+set -euo pipefail
 
-if ! curl -O https://metacyclopedia.github.io/.astro-indexnow-cache.json; then
-    rm .astro-indexnow-cache.json
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+cache=.astro-indexnow-cache.json
+
+# -f makes curl fail on HTTP errors instead of saving the error page.
+if ! curl -fsSL -o "$cache" https://metacyclopedia.github.io/"$cache"; then
+    rm -f "$cache"
 fi
 
-if [[ -n "$INDEXNOW_KEY" ]]; then
-    echo "$INDEXNOW_KEY" >> public/"$INDEXNOW_KEY".txt
+if [[ -n "${INDEXNOW_KEY:-}" ]]; then
+    echo "$INDEXNOW_KEY" > public/"$INDEXNOW_KEY".txt
 fi
 
 astro build
 
-if [[ -f .astro-indexnow-cache.json ]]; then
-    cp .astro-indexnow-cache.json dist
+if [[ -f "$cache" ]]; then
+    cp "$cache" dist
 fi
