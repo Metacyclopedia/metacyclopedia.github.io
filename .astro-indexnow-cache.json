@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "entries": {
+    "https://metacyclopedia.github.io/serial-protocol": "sha256:f7e9fa7ee24aef673b6fa965b03651e6b48d904364f53bb9134dc3fdee1f9799",
+    "https://metacyclopedia.github.io/connect-via-bluetooth": "sha256:6bee9067ab8d3b906384c6fa7ddac8e593a049038f4054dcbe0fb6f4b19ded1d",
+    "https://metacyclopedia.github.io/accessories": "sha256:72a6f225ae764df7a499d16e49f71660d3c2d5e69d42358af4415da6f0c1d3bb",
+    "https://metacyclopedia.github.io/battery": "sha256:27d938dff0dfcaf480ab143ba191d3b3034438d53662bd97fb10c1eb0a5955df",
+    "https://metacyclopedia.github.io/problems": "sha256:7c55a4f4529b5e136dae7b988b80c14783dc0eb07c7f8e25a105af11bb8f4367",
+    "https://metacyclopedia.github.io/": "sha256:7d61411d5cfaf6f7ad9888335ecd0358e374489490c9d9fbbab67e737e06b3b3",
+    "https://metacyclopedia.github.io/battery-activator": "sha256:dbcafc69eed11b31721553dbc2c3762e01a740f556988b10350c05ad0c6bd7a4",
+    "https://metacyclopedia.github.io/programming": "sha256:743244df6a834da84af086b4ace62bfd49d3dae25e02f21bd9f846bf66fc12e5",
+    "https://metacyclopedia.github.io/display-unit": "sha256:26ec0ec52a56c6046b641976c25f75536390d446a87eec87ccdf1137211b8888",
+    "https://metacyclopedia.github.io/tools": "sha256:710b86e421f099536588e3af1360b53caad723e671ba2c272ca2f0f5e2371189",
+    "https://metacyclopedia.github.io/metahack": "sha256:0b9c26028d86624018f3f8fe137bbe4577839ce4e9641f248ecf89054165bb9f",
+    "https://metacyclopedia.github.io/controller": "sha256:193f3eeea6a7b5c7fea0c657dfc6540f07fa41b4e2cf6997be8fd7c5222ecbd5",
+    "https://metacyclopedia.github.io/charger": "sha256:5ab12bb158d0a8306b01d4d5e215de6fcfb31da2847ddb433c55ab6a9e93e3a9",
+    "https://metacyclopedia.github.io/motor": "sha256:3a84232790541a3deca6df79febfe9c63885a59734330b45c3c32045c8128159",
+    "https://metacyclopedia.github.io/windows-software": "sha256:d5b6cca20a670d460c5fbc26d84794a3df5b689474ee3168e739f8a89471b7fc",
+    "https://metacyclopedia.github.io/connect-through-usb-port": "sha256:22e970e309cdbca2a0fbfaf2513c6b5b1e1efb4214206b5f499052d24fa49aca",
+    "https://metacyclopedia.github.io/registration": "sha256:97e9ed7ded8146cf83b1d034f33eb813b17d1d170060c9210554078bce264a5d",
+    "https://metacyclopedia.github.io/files": "sha256:fd2211fcdd79cc26bf49fb40a14ef6797f1fca5b449c28c17d64abd8175305eb",
+    "https://metacyclopedia.github.io/removing-alarm-system": "sha256:2267d602249316846e2e6ae153c2c96896c7c05c3e91b95c5d4a703e3890950e",
+    "https://metacyclopedia.github.io/connect-with-20-pin-cable": "sha256:a30d6c7e5b14f3f3345fd2fa25ba6b62e3f5b1dc7ea22252f6276585b76b1b5b",
+    "https://metacyclopedia.github.io/parts": "sha256:97fee1d97c1f7b7c76fc233d2f437b8fa6c6e116487cc874a802b62dcdb8fb90",
+    "https://metacyclopedia.github.io/can-bus": "sha256:ee4df15ca2549d55dcb3b8184a63c409f72f01840ebe0c3f97ef6fb14a0a71c6",
+    "https://metacyclopedia.github.io/programming-cable": "sha256:3c6f532458e2d43632d4ae2518eedfff93b768b8aa6a3cf5a507ab4a43a90068",
+    "https://metacyclopedia.github.io/tutorials": "sha256:053c42c1b7daa6e66c436d7573f4f6c5b5f1640ca6d6631c3d519ba050ce9231",
+    "https://metacyclopedia.github.io/community": "sha256:23db159e77c9f590b772592b07b817358ce30c727ca38a538aebab175982de20"
+  }
+}
