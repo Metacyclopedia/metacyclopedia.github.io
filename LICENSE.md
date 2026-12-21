@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2014 Christopher Cliff.
+Copyright (c) 2026 Tyler Akins.
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
