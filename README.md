@@ -1,25 +1,35 @@
 # Metacyclopedia
 
-All about the Metacycle from Sondors.
+Source for [metacyclopedia.github.io](https://metacyclopedia.github.io/), a community reference site for the Sondors Metacycle electric motorcycle: parts, programming the controller, manuals, software, and fixes for common problems.
 
-## Getting started
+Built with [Astro](https://astro.build/) and [Bun](https://bun.sh/).
 
-This project uses [bun](https://bun.sh/) as the package manager. If you don't have it installed, you can get it from the [official website](https://bun.sh/).
+## Run locally
 
-You also will need [git lfs](https://git-lfs.github.com/) to clone the repository, as it contains large files. You can install it from the [official website](https://git-lfs.github.com/).
-
-```
-# Clone the repository
+```sh
 git clone https://github.com/Metacyclopedia/metacyclopedia.github.io.git
-
-# Change into the project directory
-cd metacyclopedia
-
-# Install dependencies
+cd metacyclopedia.github.io
 bun install
-
-# Start the development server
-bun dev
-
-# Open your browser and navigate to http://localhost:4321
+bun run dev
 ```
+
+Then open http://localhost:4321.
+
+Pages are in `src/pages/`; downloads, images, and other static files are in `public/`.
+
+## Build and test
+
+```sh
+bun run build   # writes the site to dist/
+bun test        # unit tests, plus checks of dist/ when it exists
+```
+
+## Deploy
+
+Pushing to `master` runs the GitHub Actions workflow, which builds the site and publishes `dist/` to the `gh-pages` branch, served by GitHub Pages. Pull requests are built and tested but not deployed.
+
+The optional `INDEXNOW_KEY` repository secret enables [IndexNow](https://www.indexnow.org/) submission of changed pages during deploys.
+
+## License
+
+[MIT](LICENSE.md)
