@@ -541,9 +541,9 @@ const description =
 
     <p>
         <code>5d</code> - Controller temp + 50. <code>5d</code> = 93, minus 50 = 43°
-        C. One parked Metacycle sent <code>32</code> (0° C) for both temperatures and
-        <code>00 00</code> for the coefficient, so these might not be measured while
-        idle.
+        C. This was checked on a parked Metacycle that sent <code>32</code> (0° C) for
+        both temperatures while an infrared thermometer showed 31 to 32.5° F (about
+        0° C) around the bike.
     </p>
 
     <p>
@@ -552,7 +552,8 @@ const description =
     </p>
 
     <p>
-        <code>22 d6</code> - Temperature coefficient. <code>22d6</code> = 8918.
+        <code>22 d6</code> - Temperature coefficient. <code>22d6</code> = 8918. A parked
+        Metacycle at 0° C sent <code>00 00</code>.
     </p>
 
     <p><code>80</code> - Bitmask.</p>
