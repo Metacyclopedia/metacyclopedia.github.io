@@ -316,7 +316,8 @@ const description =
     <FeaturedImage src="/Screenshots - EM V3-40/Page 2.png" alt="Page 2" />
 
     <p>
-        <b>Current-limiting (A):</b> Maximum amount of current to supply to the motor.
+        <b>Current-limiting (A):</b> Maximum battery current in sport mode. In Chinese,
+        this group is the sport mode settings (运动模式设置).
     </p>
 
     <p>
@@ -396,18 +397,19 @@ const description =
     </p>
 
     <p>
-        <b>Mid flux-weakening value:</b> The programming guide says these are unable
-        to be changed. Other software label the left field as the maximum phase line
-        current corresponding to the first step of the accelerator at the start and
-        the acceleration to the end. The first value is also labeled as "start phase."
-        The right field is described as the maximum phase current maintenance time
-        of the controller through the capacitor, protection time for the controller.
+        <b>Mid flux-weakening value:</b> This label is a wrong translation. The Chinese
+        label is "adjustment coefficient" (调整系数) and these do not belong to a gear.
+        According to the <Link href="/Downloads/Votol Controller Debugging Manual.pdf">Debugging Manual</Link>, the left field is the phase current limit when
+        starting. The right field is the protection time, which is how long the
+        highest phase current is allowed in order to protect the capacitors. The
+        programming guide says to not change these.
     </p>
 
     <p>
-        <b>High flux-weakening value:</b> The programming guide says these are unable
-        to be changed. Other software will suggest changing the left field (KP) may
-        affect motor noise. The right one is the upper limit for phase current.
+        <b>High flux-weakening value:</b> Also a wrong translation. According to the
+        <Link href="/Downloads/Votol Controller Debugging Manual.pdf">Debugging Manual</Link>, the left field (KP) affects motor noise and the right field is the
+        upper limit for phase current. The programming guide says to not change
+        these.
     </p>
 
     <p>
@@ -498,13 +500,15 @@ const description =
     </p>
 
     <p>
-        <b>Low brake:</b> Alternate software labels this as "Motor noise reduction"
-        and indicates that Page 1's Flux-weakening compensation value needs to be
-        increased by 25 or the motor will overrun at high speed.
+        <b>Low brake:</b> The Chinese label is "low brake enable" (低刹使能). A low brake
+        is a brake switch that connects to ground. Alternate software labels this
+        as "Motor noise reduction" and indicates that Page 1's Flux-weakening compensation
+        value needs to be increased by 25 or the motor will overrun at high speed.
     </p>
 
     <p>
-        <b>Secure boot:</b> Need to enable the safety switch when running the vehicle.
+        <b>Secure boot:</b> "Safe start" (安全启动) is a better translation. Need to
+        enable the safety switch when running the vehicle.
     </p>
 
     <h2>Page 4 - Display</h2>
@@ -549,11 +553,16 @@ const description =
         flags, which are covered as a part of the serial protocol information.
     </p>
 
-    <p><b>Hall fault:</b> Unknown.</p>
+    <p>
+        <b>Hall fault:</b> The throttle has a fault. The Chinese label is "throttle
+        fault" (转把故障).
+    </p>
 
-    <p><b>Brake:</b> Unknown.</p>
+    <p><b>Brake:</b> A brake is on, so the motor gets no power.</p>
 
-    <p><b>Motor hall:</b> Unknown.</p>
+    <p>
+        <b>Motor hall:</b> The Hall sensors in the motor have a fault.
+    </p>
 
     <p>
         <b>Undervoltage:</b> Controller is not receiving enough voltage to operate
@@ -566,9 +575,11 @@ const description =
 
     <p><b>Overcurrent:</b> Sending too much energy to the motor. See Page 2.</p>
 
-    <p><b>Controller failure:</b> Unknown.</p>
+    <p><b>Controller failure:</b> The controller has a fault.</p>
 
-    <p><b>Out of control:</b> Unknown.</p>
+    <p>
+        <b>Out of control:</b> Runaway (飞车), the motor runs without being told to.
+    </p>
 
     <p>
         <b>Overheating:</b> Temperature crossed thresholds defined in the advanced
@@ -691,7 +702,11 @@ const description =
         actual current.
     </p>
 
-    <p><b>Weak flux:</b> Unsure how this affects weak flux.</p>
+    <p>
+        <b>Weak flux:</b> Weak flux coefficient (弱磁系数值). The <Link href="/Downloads/Votol Controller Debugging Manual.pdf">Debugging Manual</Link> uses it to tune
+        the voltage and current of the D and Q axis when flux weakening makes the
+        motor faster.
+    </p>
 
     <p>
         <b>CLR DTC:</b> Clears failure. The button doesn't appear on this screen but
@@ -731,24 +746,25 @@ const description =
     />
 
     <p>
-        <b>Initial temperature:</b> Controller enters temperature protection when
-        this temperature (° C) is reached.
+        <b>Initial temperature:</b> The motor enters temperature protection when it
+        reaches this temperature (° C). The <Link href="/Downloads/Votol Controller Debugging Manual.pdf">Debugging Manual</Link> explains that this and the next
+        two are for the motor.
     </p>
 
     <p>
-        <b>Over-temperature:</b> Controller enters second temperature protection at
+        <b>Over-temperature:</b> The motor enters second temperature protection at
         this limit.
     </p>
 
     <p>
-        <b>Max temperature:</b> Controller shuts down at this temperature and will
-        need to cool (to over-temperature setting) before starting again.
+        <b>Max temperature:</b> The motor stops at this temperature and will need to
+        cool (to over-temperature setting) before starting again.
     </p>
 
     <p>
-        <b>T.C.1:</b> Temperature limiting power. Limit power output when the item
-        (motor?) reaches this threshold. Shut down when the temperature reaches 20°
-        C above this value.
+        <b>T.C.1:</b> Controller temperature protection. Limit power output when the
+        controller reaches this threshold. Shut down when the temperature reaches
+        20° C above this value.
     </p>
 
     <p>

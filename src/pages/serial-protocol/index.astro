@@ -154,7 +154,10 @@ const description =
     <p>The last two bytes are the envelope.</p>
 
     <h4>LDGET Response Header</h4>
-    <p>7 responses are provided to the LDGET request.</p>
+    <p>
+        7 responses are provided to the LDGET request. A Metacycle sends them
+        about 100 ms apart, starting with page 7 and ending with page 1.
+    </p>
 
     <CodeBlock>
         c0 14 <b>05 52 07</b> 3a c7 0f df 52 14 00 00 00 00 00 00 00 00 00 00 00 ef
@@ -218,9 +221,19 @@ const description =
 
     <p><code>50</code> - "P" for Program.</p>
 
-    <p>The next 18 bytes are unknown.</p>
+    <p>
+        <code>4e</code> - "N". The software only accepts the write when this is
+        here.
+    </p>
+
+    <p>The next 17 bytes are unknown.</p>
 
     <p>The last two bytes are the envelope.</p>
+
+    <p>
+        EM_V3-40 sends the 7 pages 100 ms apart and tries at most twice. It
+        refuses to write until the settings were read once.
+    </p>
 
     <h4>Init Response</h4>
     <p>Controller was initialized</p>
@@ -374,8 +387,7 @@ const description =
             </ul>
         </li>
         <li>
-            <code>57</code> changes to <code>59</code> when the "CAN" advanced debug
-            checkbox is enabled. It allows switching to different CAN IDs.
+            <code>57</code> is the CAN bus speed. <code>57</code> = 1M, <code>58</code> = 500k, <code>59</code> = 250k, <code>5a</code> = 125k, and <code>41</code> is automatic. When the "CAN" advanced debug checkbox is not enabled, the software always sends <code>4f 57</code>. This comes from reading the program code of EM_V3-40. Only <code>57</code> and <code>59</code> were seen in captures.
         </li>
     </ul>
 
@@ -430,7 +442,12 @@ const description =
         <code>0a</code> - Weak flux calibration, from Config Settings 2.
     </p>
 
-    <p><code>aa</code> - Unknown.</p>
+    <p>
+        <code>aa</code> - Probably a request to save the calibration values that follow.
+        The software has code that sends <code>55</code> here instead, which appears
+        to belong to the "Calibration" button (标定数据写入, write calibration data).
+        This was not tested.
+    </p>
 
     <p>
         <code>05 d2</code> - Voltage calibration. <code>05d2</code> is 1490. This
@@ -524,12 +541,14 @@ const description =
 
     <p>
         <code>5d</code> - Controller temp + 50. <code>5d</code> = 93, minus 50 = 43°
-        C.
+        C. One parked Metacycle sent <code>32</code> (0° C) for both temperatures and
+        <code>00 00</code> for the coefficient, so these might not be measured while
+        idle.
     </p>
 
     <p>
-        <code>4b</code> - External temp + 50. <code>4b</code> = 75, minus 50 = 25°
-        C.
+        <code>4b</code> - External (motor) temp + 50. <code>4b</code> = 75, minus
+        50 = 25° C.
     </p>
 
     <p>
@@ -548,7 +567,10 @@ const description =
 
         <li>Bit <code>08</code>: Parked.</li>
 
-        <li>Bit <code>10</code>: Brake</li>
+        <li>
+            Bit <code>10</code>: Brake. Both brake levers of a Metacycle set this
+            same bit.
+        </li>
 
         <li>Bit <code>20</code>: Lock (anti-theft)</li>
 
@@ -562,7 +584,24 @@ const description =
         4 = stop, 5 = brake, 6 = wait, 7 = fault.
     </p>
 
+    <p>
+        No throttle position was found in this message. Twisting the throttle
+        did not change anything here, but that was tested while the Metacycle
+        was in park, where the controller may ignore the throttle. The hazard
+        lights and the headlight settings did not change anything either.
+    </p>
+
     <p>The last two bytes are the envelope.</p>
+
+    <h4>Firmware Download</h4>
+
+    <p>
+        The "Download" button in EM_V3-40 starts with a message that has "BLOOD"
+        (<code>42 4c 4f 4f 44</code>), followed by a file transfer similar to
+        XMODEM / YMODEM. This is only known from the program code and it is not
+        known how to recover when it fails. Do not experiment with this on a
+        controller that you need.
+    </p>
 
     <h4>Config Settings 1</h4>
 
@@ -637,11 +676,16 @@ const description =
     </p>
 
     <p>
-        <code>00 78</code> - Regen current as a decimal. <code>0078</code> is 120
-        A.
+        <code>00 78</code> - Busbar current limit as a decimal, 母线限流 in Chinese.
+        Other software calls this the regenerative current. <code>0078</code> is
+        120 A.
     </p>
 
-    <p><code>22 60</code> - Phase current. <code>2260</code> is 8800 A.</p>
+    <p>
+        <code>22 60</code> - Phase current. <code>2260</code> is 8800. This is a number
+        without a unit. The manuals only say that every model has its own maximum,
+        and what people measured does not agree on one conversion to amps.
+    </p>
 
     <p>
         <code>02 26</code> - Undervoltage as a fixed-point decimal. <code
@@ -666,7 +710,9 @@ const description =
         0d
     </CodeBlock>
 
-    <p><code>00 dc</code> - Bus current limit. <code>00dc</code> = 20 A.</p>
+    <p>
+        <code>00 dc</code> - Current limit of sport mode. <code>00dc</code> = 220 A.
+    </p>
 
     <p><code>50</code> - Low gear RPM %. <code>50</code> = 80%.</p>
 
@@ -681,13 +727,13 @@ const description =
     </p>
 
     <p>
-        <code>2e e0</code> - High flux weakening value (KP). <code>2ee0</code> = 12000.
+        <code>2e e0</code> - KP of the motor, which affects motor noise. The left
+        box of "High flux-weakening value". <code>2ee0</code> = 12000.
     </p>
 
     <p>
-        <code>17 70</code> - Mid flux weakening value, start phase. <code
-            >1770</code
-        > = 6000.
+        <code>17 70</code> - Phase current limit when starting. The left box of "Mid
+        flux-weakening value". <code>1770</code> = 6000.
     </p>
 
     <p>
@@ -757,21 +803,25 @@ const description =
     </p>
 
     <p>
-        <code>8c</code> - Controller high temp threshold. <code>8c</code> = 140° C.
+        <code>8c</code> - Motor temperature where power is reduced first. <code
+            >8c</code
+        > = 140° C.
     </p>
 
     <p>
-        <code>af</code> - Controller over temp (second protection phase). <code
+        <code>af</code> - Motor temperature where power is reduced more. <code
             >af</code
         > = 175° C.
     </p>
 
-    <p><code>b4</code> - Max temperature limit. <code>b4</code> = 180°C.</p>
+    <p>
+        <code>b4</code> - Motor temperature where the motor stops. <code>b4</code>
+        = 180° C.
+    </p>
 
     <p>
-        <code>00 69</code> - TC1: engine phase when temp limit occurs. <code
-            >0069</code
-        > = 105° C.
+        <code>00 69</code> - TC1: controller temperature where power is reduced. The
+        controller stops at 20° C above this. <code>0069</code> = 105° C.
     </p>
 
     <p>
@@ -902,11 +952,13 @@ const description =
     </p>
 
     <p>
-        <code>13 88</code> - Max phase current limit. <code>1388</code> = 5000.
+        <code>13 88</code> - Upper limit for the phase current. The right box of "High
+        flux-weakening value". <code>1388</code> = 5000.
     </p>
 
     <p>
-        <code>00 28</code> - Max phase limit time. <code>0028</code> = 40 seconds.
+        <code>00 28</code> - Phase current protection time. The right box of "Mid
+        flux-weakening value". <code>0028</code> = 40. The unit is not known.
     </p>
 
     <p><code>03</code> - Weak flux calibration. <code>03</code> = 3.</p>
@@ -1064,5 +1116,22 @@ const description =
             They are detailed in a tab within
             <Link href="/Downloads/Fault Codes.xlsx">this spreadsheet</Link>.
         </li>
+
+        <li>
+            Values <code>78</code> to <code>7f</code> are named "H_CAN_ID" to "A_CAN_ID".
+            They appear to select the CAN ID that the controller uses.
+        </li>
     </ul>
+
+    <h4>Losing Contact After Changing a CAN ID</h4>
+
+    <p>
+        When a port is set to one of the CAN ID functions by accident, the
+        controller likely moves to a CAN ID that the adapter is not using. Then
+        it does not answer and looks broken. This would also explain reports
+        that a controller can be repaired by writing settings without reading
+        them first, because the write still arrives when the answer does not.
+        This is an explanation that fits the program code, but nobody has
+        confirmed it on a controller.
+    </p>
 </DefaultLayout>
