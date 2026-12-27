@@ -443,10 +443,11 @@ const description =
     </p>
 
     <p>
-        <code>aa</code> - Probably a request to save the calibration values that follow.
-        The software has code that sends <code>55</code> here instead, which appears
-        to belong to the "Calibration" button (标定数据写入, write calibration data).
-        This was not tested.
+        <code>aa</code> - What the software always sends here during normal polling.
+        <code>55</code> in this place probably asks the controller to save the
+        calibration values that follow. That is inferred from the program's code,
+        where it appears to belong to the "Calibration" button (标定数据写入, write
+        calibration data), and was not tested.
     </p>
 
     <p>
