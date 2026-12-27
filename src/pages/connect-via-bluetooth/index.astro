@@ -5,7 +5,10 @@ import CardImage from '@/components/CardImage.astro';
 import CardWrapper from '@/components/CardWrapper.astro';
 import Link from '@/components/Link.astro';
 
-const description = 'Using Bluetooth to tune the controller of the Metacycle.';
+const atom = 'https://docs.m5stack.com/en/core/AtomS3%20Lite';
+const base = 'https://docs.m5stack.com/en/atom/Atomic%20CAN%20Base';
+const description =
+    'A Bluetooth to CAN bridge for the Metacycle, built from two M5Stack parts. Work in progress and not tested yet.';
 ---
 
 <DefaultLayout
@@ -13,82 +16,315 @@ const description = 'Using Bluetooth to tune the controller of the Metacycle.';
     description={description}
     urlFragment="connect-via-bluetooth/"
     color="white"
-    backgroundImage="/Heading Backgrounds/votol-bluetooth.jpg"
+    backgroundImage="/Heading Backgrounds/programming-usb.png"
 >
-    <ImageText src="/Images/votol-bluetooth-adapter.jpg" alt="Bluetooth dongle">
+    <div class="notice">
         <p>
-            The Votol Bluetooth adapter can be readily found online. It connects
-            the <Link href="/can-bus/">CAN bus</Link> of the Metacycle to Bluetooth,
-            which then be used for <Link href="/programming/">programming</Link> the
-            <Link href="/controller/">controller</Link>.
+            <b>Work in progress.</b> This page describes a Bluetooth adapter
+            that is still being built. The firmware isn't finished, and nothing
+            here has been tested on real hardware yet. Don't buy parts expecting
+            a working adapter.
         </p>
+        <p>
+            <b>What works today:</b> the blue USB programming cable with the
+            black band. See the{' '}
+            <Link href="/connect-through-usb-port/">USB port page</Link>.
+        </p>
+    </div>
 
-        This documents how the Bluetooth adapter could be wired in order to
-        allow communication on the CAN bus.
+    <h2 id="votol-adapter">Why the Votol Bluetooth Adapter Doesn't Work</h2>
+
+    <ImageText
+        src="/Images/votol-bluetooth-adapter.jpg"
+        alt="Votol Bluetooth adapter, which does not work on the Metacycle's USB port"
+    >
+        <p>
+            <b>Don't use this one on the USB port.</b> This is the Votol
+            Bluetooth adapter that is easy to find online. The board inside is
+            marked DX-BT07-E.
+        </p>
+        <p>
+            It turns Bluetooth into a serial connection (TXD and RXD). The
+            Metacycle's USB port has <Link href="/can-bus/">CAN bus</Link> on
+            its two data contacts instead. The adapter has no parts for CAN, so
+            it can't work there, no matter how it is wired. One was checked, and
+            it did not work.
+        </p>
+        <p>
+            An earlier version of this page showed how to wire it to the USB
+            port. That was a guess, and it was wrong.
+        </p>
     </ImageText>
 
-    <p>
-        This Bluetooth programmer will talk to the controller to program it.
-        There are posts describing how to connect to the <Link
-            href="/controller/">Votol EM200-2SP</Link
-        > directly to the Bluetooth adapter, but that requires support from the wiring
-        harness and I have not seen any posts where Metacycle owners have used this
-        approach.
-    </p>
+    <ImageText
+        src="/Images/debugging-port-pinout.png"
+        alt="Pinout of the controller's 4-pin serial connector: TXD orange, RXD blue, 5 V pink, negative black"
+    >
+        <p>
+            The adapter is meant for Votol controllers where you can reach this
+            serial connector. It has TXD and RXD, not CAN H and CAN L.
+        </p>
+    </ImageText>
+
+    <h2>What Is Being Built</h2>
 
     <p>
-        The CAN bus protocol is also exposed through the charging port. The
-        issue with this method is that a special connector is required and
-        people don't find this as convenient.
+        The new adapter is a generic Bluetooth to CAN bridge. It connects to the
+        two CAN wires and passes the messages to a phone over Bluetooth. It is
+        made of two small parts from M5Stack that plug together.
     </p>
 
+    <figure>
+        <a href="/Images/bluetooth-can-bridge-overview.svg">
+            <img
+                src="/Images/bluetooth-can-bridge-overview.svg"
+                width="480"
+                height="828"
+                alt="Overview: the vehicle's USB port connects through a cut USB cable to the bridge. 5 V and ground go to the AtomS3-Lite, CAN H and CAN L go to the Atomic CAN Base. The bridge talks to a phone over Bluetooth."
+            />
+        </a>
+        <figcaption>How the pieces fit together</figcaption>
+    </figure>
+
     <p>
-        Luckily, there's a third option that is readily available and doesn't
-        require any uncommon connectors. The Bluetooth adapter can be wired to
-        the USB port within the phone charging compartment.
+        The bridge isn't tied to the Metacycle. Any vehicle or project with CAN
+        H, CAN L and a 5 V supply could use it, but the wiring and the bus speed
+        can be different there. Check both first. The CAN base has no
+        termination resistor, so it is meant to join a bus that already works.
     </p>
+
+    <h2>Parts</h2>
 
     <CardWrapper>
-        <CardImage src="/Images/usb-pinout.png" alt="USB pinout diagram" />
         <CardImage
-            src="/Images/usb-wires.png"
-            alt="USB cable with wires exposed"
+            src="/Images/atoms3-lite-drawing.svg"
+            alt="Drawing of the AtomS3-Lite, a small white square with a button, a light and a Grove port"
         />
         <CardImage
-            src="/Images/debugging-port-pinout.png"
-            alt="Wiring harness pinout"
+            src="/Images/atomic-can-base-drawing.svg"
+            alt="Drawing of the Atomic CAN Base with terminals marked H, L, a cross and G, and pins for the AtomS3-Lite"
         />
     </CardWrapper>
 
     <p>
-        The pinout diagram is for the wiring harness, where the Bluetooth
-        adapter plugs in. Similarly, the colors listed are for the harness side.
-        On the Bluetooth adapter, colors can vary a bit; orange appears yellow
-        and +5 V is red.
-    </p>
-
-    <CardWrapper>
-        <CardImage
-            src="/Images/bluetooth-top-wired-to-usb.jpg"
-            alt="Bluetooth adapter front"
-        />
-        <CardImage
-            src="/Images/bluetooth-bottom-wired-to-usb.jpg"
-            alt="Bluetooth adapter back"
-        />
-    </CardWrapper>
-
-    <p>
-        The images presented here are with a USB cable soldered directly to the
-        board within the Bluetooth adapter. The original cable is shown with the
-        correct orientation as a reference to show original wire colors. To
-        attach this directly to your USB port, connect the following wires.
+        These are drawings, not photos. Photos of the real adapter will follow
+        when it is built.
     </p>
 
     <ul>
-        <li>USB black (ground) → Bluetooth black</li>
-        <li>USB red (+5 V) → Bluetooth red</li>
-        <li>USB green (Data +, or CAN +) → Bluetooth blue</li>
-        <li>USB white (Data -, or CAN -) → Bluetooth yellow/orange</li>
+        <li>
+            <b>M5Stack AtomS3-Lite:</b> the small computer (ESP32-S3) with
+            Bluetooth Low Energy, a button and a light. The firmware runs here.
+            See the <Link href={atom}>product page</Link>.
+        </li>
+        <li>
+            <b>M5Stack Atomic CAN Base:</b> the part that connects to the CAN
+            bus. It has a CA-IS3050G transceiver, which keeps the CAN side
+            isolated. See the <Link href={base}>product page</Link>.
+        </li>
+        <li>
+            A Grove cable (HY2.0-4P) for the AtomS3-Lite's Grove port. It isn't
+            on M5Stack's list of what comes with the AtomS3-Lite.
+        </li>
+        <li>
+            A USB data cable that you can cut, with a USB-A plug and four wires
+            inside.
+        </li>
+        <li>A multimeter.</li>
     </ul>
+
+    <h2>Wiring</h2>
+
+    <p>
+        This is the planned wiring for the Metacycle. It comes from the
+        manufacturer's documents and hasn't been tried yet. Cut the USB cable
+        and keep the end with the USB-A plug.
+    </p>
+
+    <figure>
+        <a href="/Images/bluetooth-can-bridge-wiring.svg">
+            <img
+                src="/Images/bluetooth-can-bridge-wiring.svg"
+                width="520"
+                height="936"
+                alt="Wiring diagram with four wires from the USB-A plug to the bridge. The table below lists the same connections."
+            />
+        </a>
+        <figcaption>
+            Wire by wire. The size and position of the parts are simplified.
+        </figcaption>
+    </figure>
+
+    <div class="table">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">USB contact</th>
+                    <th scope="col">Usual color</th>
+                    <th scope="col">Goes to</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1, +5 V</td>
+                    <td>Red</td>
+                    <td>
+                        <b>5V</b> of the AtomS3-Lite's Grove port
+                    </td>
+                </tr>
+                <tr>
+                    <td>2, D- (CAN L)</td>
+                    <td>White</td>
+                    <td>
+                        <b>L</b> of the CAN base
+                    </td>
+                </tr>
+                <tr>
+                    <td>3, D+ (CAN H)</td>
+                    <td>Green</td>
+                    <td>
+                        <b>H</b> of the CAN base
+                    </td>
+                </tr>
+                <tr>
+                    <td>4, ground</td>
+                    <td>Black</td>
+                    <td>
+                        <b>G</b> of the AtomS3-Lite's Grove port
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <ul>
+        <li>
+            <b>Go by the letters on the CAN base, not its colors.</b> In
+            M5Stack's photos, the label shows L in green, but the green USB wire
+            goes to H.
+        </li>
+        <li>
+            Leave the CAN base's other two terminals empty. The crossed-out one
+            isn't connected. The one marked G belongs to the isolated CAN side.
+            It is not the ground for the 5 V supply.
+        </li>
+        <li>
+            Power must go to the AtomS3-Lite. The CAN base's terminals have no
+            power input, so it can't pass power on.
+        </li>
+        <li>
+            In M5Stack's Grove cable colors, red is 5V and black is G. The
+            yellow and white wires aren't used. Insulate each one by itself. The
+            white Grove wire has nothing to do with the white USB wire.
+        </li>
+    </ul>
+
+    <CardWrapper>
+        <CardImage
+            src="/Images/usb-pinout.png"
+            alt="USB-A plug with numbered contacts: 1 is 5 V, 2 is data minus, 3 is data plus, 4 is ground"
+        />
+        <CardImage
+            src="/Images/usb-wires.png"
+            alt="Cut USB cable: pin 1 red is +5 V, pin 2 white is data minus, pin 3 green is data plus, pin 4 black is ground"
+        />
+    </CardWrapper>
+
+    <p>
+        Some Metacycles only have two wires at the USB port. Those are just for
+        power, and then this can't work. See{' '}
+        <Link href="/connect-through-usb-port/">how to check</Link>.
+    </p>
+
+    <h2>Safety</h2>
+
+    <ul>
+        <li>
+            <b>Check every wire with a multimeter.</b> Wire colors vary between
+            cables. Find out which wire goes to which contact of the plug, and
+            make sure that no two wires touch.
+        </li>
+        <li>
+            <b>5 V only.</b> Never connect the adapter to the battery voltage.
+            Measure the 5 V and which wire is positive before you connect the
+            AtomS3-Lite.
+        </li>
+        <li>
+            <b>Never while riding.</b> Don't plug in, unplug, reset or flash the
+            adapter while riding. When the chip gets power, it can briefly
+            disturb the CAN bus.
+        </li>
+        <li>
+            <b>Only for the vehicle.</b> Never plug the cut cable into a
+            computer or a charger.
+        </li>
+        <li>
+            <b>One power source at a time.</b> Unplug the adapter from the
+            vehicle before you connect a computer to the AtomS3-Lite's USB-C
+            port.
+        </li>
+        <li>
+            <b>Mind the temperature.</b> M5Stack rates the AtomS3-Lite for 0 to
+            40 °C (32 to 104 °F). Don't leave it in the vehicle in frost or
+            summer heat.
+        </li>
+    </ul>
+
+    <h2>Status</h2>
+
+    <ul>
+        <li>
+            <b>Hardware:</b> The parts are on order. Nothing has been tested.
+        </li>
+        <li>
+            <b>Firmware:</b> In progress and not published yet. Version 1 is
+            meant only to listen to the CAN bus and record it. It won't change
+            any settings.
+        </li>
+        <li>
+            <b>Later:</b> Sending messages, and support in{' '}
+            <Link href="https://revvia.github.io/">Revvia</Link>. Only then
+            could it be used for{' '}
+            <Link href="/programming/">programming the controller</Link>.
+        </li>
+    </ul>
+
+    <p>
+        <Link href="/metahack/">MetaHack</Link> is a different Bluetooth device
+        from another developer and has nothing to do with this project.
+    </p>
 </DefaultLayout>
+
+<style>
+    .notice {
+        padding: 0 1em;
+        border: 3px solid #c8102e;
+        border-radius: 16px;
+    }
+
+    figure {
+        margin: 1em 0;
+        text-align: center;
+    }
+
+    figure img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .table {
+        overflow-x: auto;
+    }
+
+    table {
+        margin: 1em auto;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 0.5em;
+        border: 1px solid #ccc;
+        text-align: left;
+    }
+</style>

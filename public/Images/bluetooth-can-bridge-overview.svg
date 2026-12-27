@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 690" width="480" height="828" role="img" aria-labelledby="title desc" font-family="Ubuntu, Arial, Helvetica, sans-serif" font-size="17" fill="#111">
+    <title id="title">Overview of the Bluetooth to CAN bridge</title>
+    <desc id="desc">From top to bottom: the USB port of the vehicle, a cut USB cable, the bridge and a phone. In the cable, the 5 volt and ground wires go to the AtomS3-Lite, and the CAN H and CAN L wires go to the Atomic CAN Base. The two parts plug together and make up the bridge. The bridge talks to the phone over Bluetooth.</desc>
+    <rect width="400" height="690" fill="#fff"/>
+
+    <!-- Vehicle -->
+    <rect x="20" y="14" width="360" height="108" rx="14" fill="#111"/>
+    <text x="200" y="44" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">1. Vehicle's USB port</text>
+    <text x="200" y="67" text-anchor="middle" fill="#fff">carries 5 V and CAN</text>
+    <rect x="145" y="80" width="110" height="30" rx="3" fill="#ddd"/>
+    <rect x="152" y="86" width="96" height="12" fill="#fff"/>
+    <g fill="#b8860b"><rect x="161" y="87" width="12" height="10"/><rect x="183" y="87" width="12" height="10"/><rect x="205" y="87" width="12" height="10"/><rect x="227" y="87" width="12" height="10"/></g>
+
+    <!-- Bridge case -->
+    <rect x="20" y="278" width="360" height="196" rx="14" fill="#f3f3f3" stroke="#111" stroke-width="3"/>
+
+    <!-- Cable -->
+    <path d="M200 122v62" stroke="#444" stroke-width="16"/>
+    <rect x="172" y="120" width="56" height="36" rx="4" fill="#444"/>
+    <text x="244" y="152" font-size="20" font-weight="bold">2. Cut USB</text>
+    <text x="268" y="175" font-size="20" font-weight="bold">cable</text>
+    <g fill="none" stroke-width="5">
+        <path d="M194 184v10H98v110" stroke="#1a7f37"/>
+        <path d="M198 184v22h-88v98" stroke="#777"/>
+        <path d="M198 184v22h-88v98" stroke="#fff" stroke-width="2.5"/>
+        <path d="M202 184v22h88v98" stroke="#111"/>
+        <path d="M206 184v10h96v110" stroke="#c8102e"/>
+    </g>
+    <text x="122" y="234">CAN</text>
+    <text x="122" y="254">H and L</text>
+    <text x="278" y="234" text-anchor="end">5 V and</text>
+    <text x="278" y="254" text-anchor="end">ground</text>
+
+    <!-- Bridge parts -->
+    <rect x="36" y="302" width="148" height="96" rx="10" fill="#bbb" stroke="#444" stroke-width="2"/>
+    <text x="110" y="330" text-anchor="middle" font-weight="bold">Atomic</text>
+    <text x="110" y="351" text-anchor="middle" font-weight="bold">CAN Base</text>
+    <text x="110" y="379" text-anchor="middle">CAN side</text>
+    <rect x="216" y="302" width="148" height="96" rx="10" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text x="290" y="340" text-anchor="middle" font-weight="bold">AtomS3-Lite</text>
+    <text x="290" y="368" text-anchor="middle">Bluetooth side</text>
+    <path d="M184 332h32M184 350h32M184 368h32" stroke="#444" stroke-width="4"/>
+    <text x="200" y="430" text-anchor="middle" font-size="20" font-weight="bold">3. Bluetooth to CAN bridge</text>
+    <text x="200" y="455" text-anchor="middle">two parts that plug together</text>
+
+    <!-- Bluetooth -->
+    <g fill="none" stroke="#0b5cad" stroke-width="5" stroke-linecap="round">
+        <path d="M184 492q16 12 32 0M174 506q26 20 52 0M164 520q36 28 72 0"/>
+    </g>
+    <text x="250" y="514" font-weight="bold" fill="#0b5cad">Bluetooth</text>
+
+    <!-- Phone -->
+    <rect x="155" y="548" width="90" height="130" rx="12" fill="#111"/>
+    <rect x="163" y="562" width="74" height="96" fill="#fff"/>
+    <path d="M170 616h12l7-22 10 40 9-30 6 12h16" fill="none" stroke="#0b5cad" stroke-width="3"/>
+    <circle cx="200" cy="668" r="5" fill="#fff"/>
+    <text x="260" y="620" font-size="20" font-weight="bold">4. Phone</text>
+</svg>

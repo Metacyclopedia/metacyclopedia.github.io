@@ -27,9 +27,9 @@ const description =
             href="/controller/">controller</Link
         >. The most common way to read this off your Metacycle is with the <Link
             href="/programming-cable/">programming cable</Link
-        >, though a <Link href="/connect-via-bluetooth/">Bluetooth option</Link> is
-        gaining momentum. Learn more about <Link href="/programming/"
-            >programming the controller</Link
+        >. A <Link href="/connect-via-bluetooth/">Bluetooth to CAN bridge</Link> is
+        being built, but it isn't ready yet. Learn more about <Link
+            href="/programming/">programming the controller</Link
         >.
     </p>
 
@@ -49,9 +49,8 @@ const description =
     <p>
         If you are going to analyze the CAN bus directly, such as with cangaroo,
         you will need to know that it operates at 250k. The USB programming
-        cable and Bluetooth adapter don't bridge all CAN traffic to the serial
-        port. Only messages specifically from the controller to the cable or
-        adapter are sent.
+        cable doesn't bridge all CAN traffic to the serial port. Only messages
+        specifically from the controller to the cable are sent.
     </p>
 
     <p>
