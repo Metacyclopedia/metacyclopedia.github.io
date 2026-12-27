@@ -47,8 +47,7 @@ const description =
             It turns Bluetooth into a serial connection (TXD and RXD). The
             Metacycle's USB port has <Link href="/can-bus/">CAN bus</Link> on
             its two data contacts instead. The adapter has no parts for CAN, so
-            it can't work there, no matter how it is wired. One was checked, and
-            it did not work.
+            it can't work there, no matter how it is wired.
         </p>
         <p>
             An earlier version of this page showed how to wire it to the USB
@@ -141,19 +140,39 @@ const description =
         and keep the end with the USB-A plug.
     </p>
 
+    <p>
+        <b>
+            Read <a href="#safety">Safety</a> first, and check every wire with a
+            multimeter before you connect it.
+        </b>
+    </p>
+
     <figure>
         <a href="/Images/bluetooth-can-bridge-wiring.svg">
             <img
                 src="/Images/bluetooth-can-bridge-wiring.svg"
                 width="520"
-                height="936"
-                alt="Wiring diagram with four wires from the USB-A plug to the bridge. The table below lists the same connections."
+                height="1212"
+                alt="Wiring diagram. At the top, the USB-A plug, looking into its open end with the plastic tongue at the bottom: contacts 4, 3, 2, 1 from left to right. Below, the four numbered wires go to the bridge, which is seen from above. The table below lists the same connections."
             />
         </a>
         <figcaption>
-            Wire by wire. The size and position of the parts are simplified.
+            Top: the plug, looking into its open end with the plastic tongue at
+            the bottom. Below: the wires and the bridge, seen from above. Sizes
+            and positions are simplified.
         </figcaption>
     </figure>
+
+    <CardWrapper>
+        <CardImage
+            src="/Images/usb-pinout.png"
+            alt="USB-A plug with numbered contacts: 1 is 5 V, 2 is data minus, 3 is data plus, 4 is ground"
+        />
+        <CardImage
+            src="/Images/usb-wires.png"
+            alt="Cut USB cable: pin 1 red is +5 V, pin 2 white is data minus, pin 3 green is data plus, pin 4 black is ground"
+        />
+    </CardWrapper>
 
     <div class="table">
         <table>
@@ -204,6 +223,11 @@ const description =
             goes to H.
         </li>
         <li>
+            <b>The CAN base's terminals are H, L, crossed out, G</b> from left
+            to right when you look from above and can read the label. When you
+            look into the openings of the terminals, the order is reversed.
+        </li>
+        <li>
             Leave the CAN base's other two terminals empty. The crossed-out one
             isn't connected. The one marked G belongs to the isolated CAN side.
             It is not the ground for the 5 V supply.
@@ -219,24 +243,13 @@ const description =
         </li>
     </ul>
 
-    <CardWrapper>
-        <CardImage
-            src="/Images/usb-pinout.png"
-            alt="USB-A plug with numbered contacts: 1 is 5 V, 2 is data minus, 3 is data plus, 4 is ground"
-        />
-        <CardImage
-            src="/Images/usb-wires.png"
-            alt="Cut USB cable: pin 1 red is +5 V, pin 2 white is data minus, pin 3 green is data plus, pin 4 black is ground"
-        />
-    </CardWrapper>
-
     <p>
         Some Metacycles only have two wires at the USB port. Those are just for
         power, and then this can't work. See{' '}
         <Link href="/connect-through-usb-port/">how to check</Link>.
     </p>
 
-    <h2>Safety</h2>
+    <h2 id="safety">Safety</h2>
 
     <ul>
         <li>
