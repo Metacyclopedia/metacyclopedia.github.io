@@ -836,10 +836,43 @@ const description =
         own <a href="#faults">fault bits</a>.
     </p>
 
+    <h4 id="hall-fault-light">"Hall Fault" Is the Throttle Error</h4>
+
     <p>
-        What follows is from reading the controller's program, versions 30 and 94.
-        Which version a Metacycle has is not known, and nobody has recorded this
-        fault on one.
+        EM_V3-40 has another checkbox with a similar name. <b>Hall Fault</b> is for
+        bit 7 (<code>00 00 00 80</code>), the throttle error. When a Metacycle
+        reported <code>00000080</code>, "Hall Fault" was checked and "Motor hall"
+        was not. <E kind="metacycle" />
+    </p>
+
+    <ul>
+        <li>
+            <b>Normal with remote control:</b> the controller normally sets this error
+            itself when remote control, where the software sets the throttle, is
+            switched on or off. <E kind="firmware" /> A Metacycle did this too. It was
+            ready again after about 0.8 seconds with the throttle released.
+            <E kind="metacycle" />
+        </li>
+        <li>
+            <b>It stays visible:</b> the code is still shown after the controller is
+            ready again, until the motor starts or the controller restarts.
+            <E kind="metacycle" /> <E kind="firmware" /> So look at the status too,
+            with the brakes released: "IDLE" usually means that the error is over.
+            If you didn't use remote control, or it comes back, check the throttle.
+            <E kind="firmware" />
+        </li>
+        <li>
+            <b>One real cause:</b> the controller also sets it when the throttle voltage stays below the low protection or above the high
+            protection voltage. <E kind="firmware" />
+        </li>
+    </ul>
+
+    <h4>What Sets and Clears "Motor Hall"</h4>
+
+    <p>
+        This is about bit 3 only. It is from reading the controller's program,
+        versions 30 and 94. Which version a Metacycle has is not known, and nobody
+        has recorded the Motor hall error on one.
     </p>
 
     <ul>

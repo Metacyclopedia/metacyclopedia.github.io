@@ -69,11 +69,18 @@ const description = 'Solutions for common Metacycle issues.';
         </li>
     </ul>
 
-    <h4>"Motor Hall" or a Hall Sensor Error Is Shown</h4>
+    <h4>"Hall Fault", "Motor Hall" or a Hall Sensor Error Is Shown</h4>
 
     <ul>
         <li>
-            Votol says to check for a loose Hall wire, phase wires in the wrong
+            <b>Hall Fault</b> in EM_V3-40 is the throttle error, not the motor's
+            sensors. Right after using remote control, this is normal, and it stays
+            visible until the motor starts. See <Link
+                href="/serial-protocol/#hall-fault-light">when it is a real problem</Link
+            >.
+        </li>
+        <li>
+            <b>Motor hall:</b> Votol says to check for a loose Hall wire, phase wires in the wrong
             order, or a faulty Hall sensor. See
             <Link href="/serial-protocol/#hall-fault"
                 >the Motor Hall sensor error</Link
