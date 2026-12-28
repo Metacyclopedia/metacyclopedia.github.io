@@ -87,7 +87,7 @@ const description =
                 >RESTT</a
             >, <a href="#show-request">SHOW</a> (live data, <a href="#faults"
                 >faults</a
-            >),  <a
+            >, <a href="#hall-fault">Hall error</a>),  <a
                 href="#other-commands">other commands</a
             >
         </li>
@@ -822,6 +822,104 @@ const description =
             ))}
         </tbody>
     </DataTable>
+
+    <h3 id="hall-fault">The Motor Hall Sensor Error</h3>
+
+    <p>
+        Bit 3 of the fault mask (<code>00 00 00 08</code>), "Hall sensors of the
+        motor", is what EM_V3-40 shows as <b>Motor hall</b>. It means the
+        controller read an invalid state from the motor's three Hall position
+        sensors. The motor's Hall sensors are not the throttle, which has its own
+        <a href="#faults">throttle fault</a> bits.
+    </p>
+
+    <Notice>
+        <p>
+            <b>A Hall error at a standstill, by itself, is often harmless.</b>
+        </p>
+        <ul>
+            <li>
+                <b>Votol's rule (manual section 6.3):</b> if the software shows a
+                controller or Hall fault but the vehicle still runs normally,
+                there is no real problem. If the controller won't run and shows a
+                Hall error with the Hall plug connected, check the plug.
+                <E kind="claim" on="Votol manual" />
+            </li>
+            <li>
+                <b>Why a standstill can raise it:</b> the Hall sensors are
+                open-collector and only change as the rotor turns. A still rotor
+                makes no transitions, so the controller can read a fixed,
+                invalid Hall state and set the flag. It isn't latched and clears
+                once the wheel turns. This is an inference from the open-collector
+                design, the manual, and our captures, not a deliberate test, so
+                the exact cycle isn't proven. <E kind="guess" />
+            </li>
+            <li>
+                <b>Our captures fit it:</b> the Motor hall flag was seen only at a
+                standstill after the motor had run, read a normal value while the
+                wheel was spinning, and a motor that had never been driven didn't
+                raise it. <E kind="metacycle" />
+            </li>
+        </ul>
+    </Notice>
+
+    <p><b>Telling a harmless flag from a real fault:</b></p>
+
+    <ul>
+        <li>
+            <b>Does the motor still run normally?</b> If it does, the flag is
+            probably the standstill artifact.
+        </li>
+        <li>
+            <b>Does the flag stay, or get worse, while the wheel spins,</b>
+            especially at high RPM? That points to a real problem, such as
+            electrical noise, weak pull-up resistors, or wiring.
+        </li>
+        <li>
+            <b>Measure the Hall sensor</b> as the manual's section 5.2 describes:
+            with the motor unplugged, the controller's Hall + and &minus; should
+            read about 5 V, and each of the three signal lines should toggle
+            between 0 V and the pull-up voltage as you turn the rotor by hand.
+            <E kind="claim" on="Votol manual" />
+        </li>
+        <li>
+            <b>Swap test:</b> try a known-good controller or motor to see which
+            side the fault follows.
+        </li>
+    </ul>
+
+    <p>
+        The fault list has a second Hall-named bit, bit 18 (<code>00 04 00 00</code>),
+        "Selection of the Hall sensors", which would mean the Hall settings don't
+        match the motor. <b>This label is uncertain:</b> a reading of the
+        controller firmware suggests this bit may be something else, so don't rely
+        on the name.
+        {/* TODO(owner): firmware notes (faults-and-units.md) read bit 18 as the
+        main relay, not a Hall error. The coordinating session's task asked to
+        call it "Hall sensor selection error", which conflicts. Resolve before
+        stating what bit 18 is, here and in src/lib/votol.ts. */}
+    </p>
+
+    <p>
+        <b>Sources:</b> a reading of the controller firmware, our own Metacycle
+        CAN captures, and community and manufacturer sources, including
+        Votol's <Link href="https://manuals.plus/ae/1005009643638848"
+            >EM150/EM-v3 manual</Link
+        > (sections 6.3 and 5.2), the <Link
+            href="/Downloads/Controller-self-learning-function.pdf"
+            >controller self-learning manual</Link
+        >, and the forum threads <Link
+            href="https://endless-sphere.com/sphere/threads/motor-hall-fault.109708/"
+            >Motor Hall Fault</Link
+        >, <Link
+            href="https://endless-sphere.com/sphere/threads/votol-em-100-em-150-controllers.95969/"
+            >Votol EM-100 / EM-150</Link
+        > and <Link
+            href="https://endless-sphere.com/sphere/threads/metacycle-died-need-help.120505/"
+            >Metacycle died, need help</Link
+        >. We didn't find a forum post that states the exact standstill-and-spin
+        cycle for a Votol by name.
+    </p>
 
     <h3 id="firmware">Firmware Download</h3>
 
