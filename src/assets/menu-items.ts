@@ -26,9 +26,24 @@ component(
                 gap: 0.5rem;
             }
 
+            .item {
+                flex-direction: column;
+                display: flex;
+                gap: 0.5rem;
+            }
+
             .links a {
                 color: #ddd;
                 text-decoration: none;
+            }
+
+            .group-label {
+                color: #fff;
+                font-weight: bold;
+            }
+
+            .child {
+                padding-left: 1rem;
             }
 
             .site-name a {
@@ -58,9 +73,28 @@ component(
 
             <div class="site-name"><a href="/">Metacyclopedia</a></div>
 
-            <p class="links">
-                <a *for="link of links" href="{{link.href}}">{{link.text}}</a>
-            </p>
+            <div class="links">
+                <div class="item" *for="item of links">
+                    <a *if="!item.children" href="{{item.href}}"
+                        >{{item.text}}</a
+                    >
+                    <a
+                        *if="item.children && item.href"
+                        class="group-label"
+                        href="{{item.href}}"
+                        >{{item.text}}</a
+                    >
+                    <span *if="item.children && !item.href" class="group-label"
+                        >{{item.text}}</span
+                    >
+                    <a
+                        *for="child of item.children"
+                        class="child"
+                        href="{{child.href}}"
+                        >{{child.text}}</a
+                    >
+                </div>
+            </div>
 
             <div class="bottom-wrapper">
                 <img
@@ -72,16 +106,23 @@ component(
         `,
     },
     class {
+        // Each entry is either a plain link, or a group with a `text` heading
+        // (optionally a link via `href`) and indented `children`.
         links = [
             { href: '/', text: 'Home' },
             { href: '/accessories/', text: 'Accessories' },
             { href: '/battery/', text: 'Battery' },
             { href: '/battery-activator/', text: 'Battery Activator' },
-            { href: '/can-bus/', text: 'CAN Bus' },
-            { href: '/can-bus/listening/', text: 'CAN Bus: Listening' },
-            { href: '/can-bus/commands/', text: 'CAN Bus: Commands' },
-            { href: '/can-bus/broadcasts/', text: 'CAN Bus: Broadcasts' },
-            { href: '/can-bus/sources/', text: 'CAN Bus: Open Questions' },
+            {
+                href: '/can-bus/',
+                text: 'CAN Bus',
+                children: [
+                    { href: '/can-bus/listening/', text: 'Listening' },
+                    { href: '/can-bus/commands/', text: 'Commands' },
+                    { href: '/can-bus/broadcasts/', text: 'Broadcasts' },
+                    { href: '/can-bus/sources/', text: 'Open Questions' },
+                ],
+            },
             { href: '/charger/', text: 'Charger' },
             { href: '/community/', text: 'Community' },
             {
@@ -96,8 +137,13 @@ component(
             { href: '/controller/', text: 'Controller' },
             { href: '/display-unit/', text: 'Display Unit' },
             { href: '/files/', text: 'Files' },
-            { href: '/programming-cable/', text: 'Hardware: Programming Cable' },
-            { href: '/metahack/', text: 'Hardware: MetaHack' },
+            {
+                text: 'Hardware',
+                children: [
+                    { href: '/programming-cable/', text: 'Programming Cable' },
+                    { href: '/metahack/', text: 'MetaHack' },
+                ],
+            },
             { href: '/motor/', text: 'Motor' },
             { href: '/parts/', text: 'Parts' },
             { href: '/problems/', text: 'Problems' },
@@ -105,8 +151,11 @@ component(
             { href: '/registration/', text: 'Registration & VIN' },
             { href: '/removing-alarm-system/', text: 'Removing Alarm System' },
             { href: '/serial-protocol/', text: 'Serial Protocol' },
-            { href: '/software/', text: 'Software' },
-            { href: '/windows-software/', text: 'Software: EM-v3' },
+            {
+                href: '/software/',
+                text: 'Software',
+                children: [{ href: '/windows-software/', text: 'EM-v3' }],
+            },
             { href: '/tools/', text: 'Tools' },
             { href: '/tutorials/', text: 'Tutorials' },
         ];
