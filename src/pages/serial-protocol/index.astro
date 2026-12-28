@@ -889,15 +889,16 @@ const description =
     </ul>
 
     <p>
-        The fault list has a second Hall-named bit, bit 18 (<code>00 04 00 00</code>),
-        "Selection of the Hall sensors", which would mean the Hall settings don't
-        match the motor. <b>This label is uncertain:</b> a reading of the
-        controller firmware suggests this bit may be something else, so don't rely
-        on the name.
-        {/* TODO(owner): firmware notes (faults-and-units.md) read bit 18 as the
-        main relay, not a Hall error. The coordinating session's task asked to
-        call it "Hall sensor selection error", which conflicts. Resolve before
-        stating what bit 18 is, here and in src/lib/votol.ts. */}
+        <b>Bit 18 (<code>00 04 00 00</code>) is the main relay, not a Hall fault,</b>
+        even though Votol's fault spreadsheet labels it "Selection of the Hall
+        sensors". A reading of the controller firmware (versions 30 and 94) shows
+        it is set only in the relay and precharge handler, during the startup
+        precharge window, when the voltage across the main relay collapses too
+        early &mdash; that is, the main relay closed too soon or is stuck or
+        welded. It sits with the <a href="#faults">precharge and
+        transistor-short faults</a>, which are all on the high-voltage path.
+        Votol's own software shows it as a main-contactor fault, and it may be
+        reported through a query other than the normal live data reply.
     </p>
 
     <p>

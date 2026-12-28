@@ -261,7 +261,10 @@ export const faults: Fault[] = [
     { mask: 0x8000, name: 'Current sensor 1' },
     { mask: 0x10000, name: 'Current sensor 2' },
     { mask: 0x20000, name: 'Brake failure' },
-    { mask: 0x40000, name: 'Selection of the Hall sensors' },
+    // The fault spreadsheet calls this "Selection of the Hall sensors", but a
+    // reading of the controller firmware (v30 and v94) shows it is the main
+    // relay / contactor fault, on the high-voltage path, not a Hall fault.
+    { mask: 0x40000, name: 'Main relay (contactor)' },
     { mask: 0x80000, name: 'Driver of the power transistors' },
     { mask: 0x100000, name: 'Short circuit in a transistor on the high side' },
     { mask: 0x200000, name: 'Phase wire not connected' },
