@@ -12,6 +12,8 @@ import {
     showToCan,
     swapWords,
     swappedWords,
+    throttleByte,
+    throttleVolts,
     toHex,
     xor,
 } from '../src/lib/votol';
@@ -113,6 +115,27 @@ describe('settings', () => {
 
     test('the settings of a Metacycle are the captured ones', () => {
         expect(crc16(swapWords(metacycleSettings))).toBe(0xe483);
+    });
+});
+
+describe('throttle voltages', () => {
+    test.each([
+        [15, 0.34],
+        [58, 1.27],
+        [199, 4.31],
+        [223, 4.82],
+    ])('%i is shown as %d V, as on the screenshot', (byte, volts) => {
+        expect(throttleVolts(byte)).toBe(volts);
+        expect(throttleByte(volts)).toBe(byte);
+    });
+
+    test('a shown voltage is always saved as the same byte', () => {
+        const bytes = Array.from({ length: 256 }, (_, i) => i);
+        expect(bytes.map(byte => throttleByte(throttleVolts(byte)))).toEqual(bytes);
+    });
+
+    test('1.26 V is saved like 1.27 V', () => {
+        expect(throttleByte(1.26)).toBe(58);
     });
 });
 

@@ -226,6 +226,17 @@ export const metacycleSettings = parseHex(`
     3a c7 0f df 52 ff 00 00 00 00 00 00 00 00 00 00 00
 `);
 
+/** The volts that EM_V3-40 shows for a throttle byte (settings 102 to 105). */
+export function throttleVolts(byte: number): number {
+    return (Math.floor((byte * 550) / 255) + 2) / 100;
+}
+
+/** The byte that EM_V3-40 saves for a throttle voltage. */
+export function throttleByte(volts: number): number {
+    // Hundredths first, because 1.1 * 255 isn't exact.
+    return Math.floor((Math.round(volts * 100) * 255) / 550);
+}
+
 export interface Fault {
     mask: number; // In the 32 bits of the live data answer.
     name: string;

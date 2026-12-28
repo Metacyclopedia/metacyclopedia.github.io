@@ -1350,16 +1350,32 @@ const description =
 
     <p>
         <code>3a</code> - Throttle begin voltage. <code>3a</code> = 58, which converts
-        to 1.27 on screen. Due to the resolution, not all decimal values can be saved
-        perfectly; 1.26 and 1.27 both code to <code>3a</code>. To convert the
-        saved value to voltage, add 1, multiply by 5.5, then divide by 255, and
-        finally drop digits after the second decimal. <code>3a</code> is 58, add 1
-        to get 59, then becomes 324.5 after multiplication, divides to 1.27155, then
-        with digits dropped it is 1.27. To convert voltage to the saved value, multiply
-        by 255, divide by 5.5, then drop the decimal portion. 1.26 times 255 is 321.3.
-        Divide it by 5.5 to get ~58.42. Remove the decimal portion to get 58. Convert
-        58 to hex, resulting in <code>3a</code>.
+        to 1.27 on screen. The conversion is done by the software, which
+        rounds down twice. That is why the values can't be calculated exactly
+        with 5.5 V / 255. <E kind="software" src="votol" />
     </p>
+
+    <ul>
+        <li>
+            <b>Saved value to volts:</b> multiply by 550, divide by 255 and drop
+            the decimals. Add 2, then divide by 100. For 58: 31900 / 255 is 125.09,
+            so 125. Plus 2 is 127, which is shown as 1.27.
+        </li>
+        <li>
+            <b>Volts to saved value:</b> multiply by 255, divide by 5.5 and drop
+            the decimals. For 1.27: 323.85 / 5.5 is 58.88, so 58, which is <code
+                >3a</code
+            >. Not every voltage can be saved: 1.26 also becomes 58, and is shown
+            as 1.27 afterwards.
+        </li>
+        <li>
+            <b>Checked</b> with the four values that EM_V3-40 showed for a
+            Metacycle: 15 is 0.34, 58 is 1.27, 199 is 4.31 and 223 is 4.82. <E
+                kind="metacycle"
+            /> An earlier version of this page had another formula, which was 0.01 V
+            too high for some values.
+        </li>
+    </ul>
 
     <p>
         <code>c7</code> - Throttle end voltage. <code>c7</code> = 199, which converts
