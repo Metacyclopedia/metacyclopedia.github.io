@@ -184,10 +184,9 @@ const sources = [
         <tbody>
             <tr>
                 <td>
-                    Which broadcasts exist on a Metacycle? What do battery and
-                    display send?
+                    What do the <Link href="/can-bus/broadcasts/#battery-metacycle">two messages of the battery</Link> of a Metacycle mean?
                 </td>
-                <td><Link href="/can-bus/listening/#step-1">1</Link>, <Link href="/can-bus/listening/#step-2">2</Link>, <Link href="/can-bus/listening/#step-3">3</Link>, <Link href="/can-bus/listening/#step-4">4</Link></td>
+                <td><Link href="/can-bus/listening/#step-4">4</Link>, <Link href="/can-bus/listening/#step-7">7</Link>, partly</td>
             </tr>
             <tr>
                 <td>
@@ -198,33 +197,20 @@ const sources = [
             </tr>
             <tr>
                 <td>
-                    What does the charger send, and what does the battery
-                    answer?
+                    What do the bytes of the
+                    <Link href="/can-bus/broadcasts/#metacycle">charger's message</Link> mean?
                 </td>
                 <td><Link href="/can-bus/listening/#step-7">7</Link></td>
             </tr>
+            
             <tr>
-                <td>What does the cable send to read, and what comes back?</td>
-                <td><Link href="/can-bus/listening/#step-5">5</Link></td>
+                <td>What do the bytes 4 to 11 of the block mean?</td>
+                <td>Not by listening</td>
             </tr>
+            
             <tr>
-                <td>
-                    Where are calibration, weak flux value and byte 101 in the
-                    block?
-                </td>
-                <td><Link href="/can-bus/listening/#step-5">5</Link> for reading. Writing: needs a write, not tried yet</td>
-            </tr>
-            <tr>
-                <td>What are the bytes 4 to 11 of the block?</td>
-                <td><Link href="/can-bus/listening/#step-5">5</Link> for reading. Writing: needs a write, not tried yet</td>
-            </tr>
-            <tr>
-                <td>What answers a write? Does "PN" exist on CAN?</td>
-                <td>Needs a write, not tried yet</td>
-            </tr>
-            <tr>
-                <td>How do RESET, CLERR and RESTT look on CAN, if at all?</td>
-                <td>Recording while the original program uses them</td>
+                <td>What does a controller do with RESET and CLERR on CAN?</td>
+                <td>Not by listening</td>
             </tr>
             <tr>
                 <td>
@@ -302,9 +288,7 @@ const sources = [
                     <E kind="claim" on="MetaHack, a document" src="meta" />
                 </td>
                 <td>
-                    The code. But both programs may be one source, because the author
-                    of votol-monitor knew MetaHack.
-                    <b>Check it with a recording</b>
+                    The code. A recording of a Metacycle shows the same <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
@@ -315,7 +299,10 @@ const sources = [
                 <td>
                     <code>37 55</code>, in MetaHack's simulated controller
                 </td>
-                <td>Open. Perhaps one for each direction</td>
+                <td>
+                    <code>37 5a</code>, in both directions on a Metacycle
+                    <E kind="metacycle" />
+                </td>
             </tr>
             <tr>
                 <td>Place of the calibration</td>
@@ -326,7 +313,7 @@ const sources = [
                     Settings 112-115
                     <E kind="recorded" on="block in MetaHack" src="meta" />
                 </td>
-                <td>Open. Serial and CAN could differ</td>
+                <td>Both. The first on serial, the second on CAN <E kind="metacycle" /></td>
             </tr>
             <tr>
                 <td>Frames of a live data answer</td>
@@ -349,7 +336,10 @@ const sources = [
                 <td>
                     Controller <E kind="code" on="battery project" src="his" />
                 </td>
-                <td>Probably the display</td>
+                <td>
+                    The display. On a Metacycle, it goes on while the controller is
+                    silent <E kind="metacycle" />
+                </td>
             </tr>
             <tr>
                 <td>
@@ -362,7 +352,10 @@ const sources = [
                 <td>
                     Odometer in 0 and 3 <E kind="code" src="meta" />
                 </td>
-                <td>Open. The second one is only test data</td>
+                <td>
+                    The first one. A Metacycle has the odometer in 0-1 and the speed
+                    in 5 <E kind="metacycle" />
+                </td>
             </tr>
             <tr>
                 <td>
@@ -375,7 +368,7 @@ const sources = [
                 <td>
                     Not named <E kind="code" src="nak" />
                 </td>
-                <td>Voltage is more probable. Two programs say so</td>
+                <td>Voltage, also on a Metacycle <E kind="metacycle" /></td>
             </tr>
             <tr>
                 <td>
@@ -402,7 +395,10 @@ const sources = [
                 <td>
                     Reverse <E kind="code" on="Fox R" src="zex" />
                 </td>
-                <td>The recording, at least for its family</td>
+                <td>
+                    The recording. A Metacycle has <code>70</code> in drive and
+                    <code>50</code> in reverse <E kind="metacycle" />
+                </td>
             </tr>
             <tr>
                 <td>Greenway battery</td>

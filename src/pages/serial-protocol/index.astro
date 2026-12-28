@@ -157,7 +157,7 @@ const description =
             is <code>ff fe</code>. Convert back from hex by checking if the high
             bit is set. If so, take the number and subtract the overflow value; <code
                 >ff fe</code
-            > is is 65534, then 65534 - 65536 is -2.
+            > is 65534, then 65534 - 65536 is -2.
         </li>
     </ul>
 
@@ -617,23 +617,20 @@ const description =
     </p>
 
     <CodeBlock>
-        c0 14 <b>0d 59 42 03 46 ff f8 01 00 00 00 00 02 b8 5d 4b 22 d6 80 03</b> 01
+        c0 14 <b>0d 59 42 02 ff 00 07 00 00 00 00 00 00 58 35 33 00 00 01 03</b> 64
         0d
     </CodeBlock>
 
-    {/* Replace this sample and the note by a captured message with rpm. */}
+    
     <p>
-        This sample was probably put together from two messages, so its checksum
-        <code>01</code> is wrong. With these values, it would be <code>5a</code
-        >. The RPM of 696, both temperatures (43° C and 25° C) and <code
-            >22 d6</code
-        > are the same as in an example from a forum, and not from a Metacycle.
-        The sample is good to explain the values, but don't test a program with
-        it.
+        This was captured on a Metacycle while the motor slowly turned the lifted
+        wheel: 76.7 V, 0.7 A, 88 RPM, 3° C and 1° C, mid gear, running. An
+        earlier version of this page had a sample with a wrong checksum, which
+        was probably put together from two messages.
     </p>
 
     <p>
-        This one was captured on a parked Metacycle and is complete: 77.1 V, 0 A,
+        This one was captured on a parked Metacycle: 77.1 V, 0 A,
         0° C, mid gear, parked, side stand down.
     </p>
 
@@ -647,15 +644,15 @@ const description =
     <p><code>0d 59 42</code> - Unknown.</p>
 
     <p>
-        <code>03 46</code> - First requested value. This changes based on the SHOW
+        <code>02 ff</code> - First requested value. This changes based on the SHOW
         request.
     </p>
 
     <ul>
         <li>
             When requesting battery info, this is fixed-point battery voltage. <code
-                >0346</code
-            > = 838, which is 83.8 V.
+                >02ff</code
+            > = 767, which is 76.7 V.
         </li>
 
         <li>
@@ -672,14 +669,14 @@ const description =
     </ul>
 
     <p>
-        <code>ff f8</code> - Second requested value. This changes based on the SHOW
+        <code>00 07</code> - Second requested value. This changes based on the SHOW
         request.
     </p>
     <ul>
         <li>
             When requesting battery info, this is fixed-point battery current. <code
-                >fff8</code
-            > is -8, which is -0.8 A.
+                >0007</code
+            > is 7, which is 0.7 A. It is signed: <code>fff8</code> is -0.8 A.
         </li>
 
         <li>
@@ -704,10 +701,10 @@ const description =
             on="Votol manual"
             src="ever"
         /> A log of an EM-100S at 50 V shows 9 to 11 V at about 200 RPM with two
-        decimals. <E kind="recorded" on="EM-100S" src="aio" /> A Metacycle at
-        speed fits the same way: a Q-axis reading that would be about 195 V with
-        one decimal is impossible from a 76 V battery, while 19.5 V with two
-        decimals is reasonable. <E kind="metacycle" /> For the amperage there is
+        decimals. <E kind="recorded" on="EM-100S" src="aio" /> A Metacycle
+        with its wheel off the ground sent 2057 at 830 RPM. With one decimal, that
+        would be 205.7 V from a 76 V battery, which is impossible. With two, it is
+        20.57 V. <E kind="metacycle" /> For the amperage there is
         no evidence yet, only that the voltage has two. An earlier version of
         this page had one decimal for both.
         {/* TODO(owner): a firmware reading suggests the raw value may not be volts
@@ -715,7 +712,7 @@ const description =
         rewording. */}
     </p>
 
-    <p><code>01</code> - Unknown.</p>
+    <p><code>00</code> - Unknown. Other vehicles also sent <code>01</code> and <code>02</code>.</p>
 
     <p>
         <code>00 00 00 00</code> - Fault code bitmask. See <a href="#faults"
@@ -724,7 +721,7 @@ const description =
     </p>
 
     <p>
-        <code>02 b8</code> - RPM. <code>02b8</code> = 696. It is a signed number:
+        <code>00 58</code> - RPM. <code>0058</code> = 88. It is a signed number:
         a motor that was turned by hand gave <code>ffc5</code>, which is -59. <E
             kind="recorded"
             on="93 V bike"
@@ -733,8 +730,7 @@ const description =
     </p>
 
     <p>
-        <code>5d</code> - Controller temp + 50. <code>5d</code> = 93, minus 50 = 43°
-        C. This was checked on a parked Metacycle that sent <code>32</code> (0° C) for
+        <code>35</code> - Controller temp + 50. <code>35</code> = 53, minus 50 = 3° C. This was checked on a parked Metacycle that sent <code>32</code> (0° C) for
         both temperatures while an infrared thermometer showed 31 to 32.5° F (about
         0° C) around the bike.
     </p>
@@ -742,7 +738,8 @@ const description =
     <p id="start-temperature">
         Right after turning on, a controller can send <code>92</code>, which is
         96° C. This probably isn't a real temperature, but a value from before the
-        first measurement. <E kind="guess" /> It was seen in this
+        first measurement. <E kind="guess" /> A Metacycle at about 0° C sent it on
+        the CAN bus during the first second. <E kind="metacycle" /> It was also seen in this
         message on one vehicle and in the <Link
             href="/can-bus/broadcasts/#100955A0">CAN broadcasts</Link
         > of another. <E kind="recorded" on="serial" src="lau" />
@@ -751,16 +748,16 @@ const description =
     </p>
 
     <p>
-        <code>4b</code> - External (motor) temp + 50. <code>4b</code> = 75, minus
-        50 = 25° C.
+        <code>33</code> - External (motor) temp + 50. <code>33</code> = 51, minus
+        50 = 1° C.
     </p>
 
     <p>
-        <code>22 d6</code> - Temperature coefficient. <code>22d6</code> = 8918. A parked
-        Metacycle at 0° C sent <code>00 00</code>.
+        <code>00 00</code> - Temperature coefficient. A forum example has
+        <code>22 d6</code> = 8918. A Metacycle always sent <code>00 00</code>.
     </p>
 
-    <p id="gear-flags"><code>80</code> - Bitmask.</p>
+    <p id="gear-flags"><code>01</code> - Bitmask.</p>
     <ul>
         <li>
             Bits <code>01</code>, <code>02</code>: Current gear. <code>0</code> is
@@ -774,7 +771,7 @@ const description =
 
         <li>
             Bit <code>10</code>: Brake. Both brake levers of a Metacycle set this
-            same bit.
+            same bit, and so does the engine kill switch.
         </li>
 
         <li>Bit <code>20</code>: Lock (anti-theft)</li>
@@ -790,9 +787,9 @@ const description =
     </p>
 
     <p>
-        No throttle position was found in this message. Twisting the throttle
-        did not change anything here, but that was tested while the Metacycle
-        was in park, where the controller may ignore the throttle. The hazard
+        No throttle position was found in this message. It is in one of the
+        <Link href="/can-bus/broadcasts/#10261023">CAN broadcasts</Link>, which
+        the USB cable doesn't pass on. The hazard
         lights and the headlight settings did not change anything either.
     </p>
 
@@ -835,7 +832,8 @@ const description =
 
     <Notice>
         <p>
-            <b>A Hall error at a standstill, by itself, is often harmless.</b>
+            <b>If the vehicle still runs normally, a Hall error is probably
+            harmless.</b>
         </p>
         <ul>
             <li>
@@ -846,19 +844,15 @@ const description =
                 <E kind="claim" on="Votol manual" />
             </li>
             <li>
-                <b>Why a standstill can raise it:</b> the Hall sensors are
-                open-collector and only change as the rotor turns. A still rotor
-                makes no transitions, so the controller can read a fixed,
-                invalid Hall state and set the flag. It isn't latched and clears
-                once the wheel turns. This is an inference from the open-collector
-                design, the manual, and our captures, not a deliberate test, so
-                the exact cycle isn't proven. <E kind="guess" />
+                <b>A standstill may raise it:</b> the Hall sensors only change
+                while the rotor turns, so the controller might see a problem that
+                goes away once the wheel turns. Nobody has shown this with a
+                recording. <E kind="guess" />
             </li>
             <li>
-                <b>Our captures fit it:</b> the Motor hall flag was seen only at a
-                standstill after the motor had run, read a normal value while the
-                wheel was spinning, and a motor that had never been driven didn't
-                raise it. <E kind="metacycle" />
+                <b>A healthy Metacycle didn't show it:</b> the flag was in none
+                of our recordings, neither at a standstill, nor while the motor
+                turned the lifted wheel, nor after it stopped. <E kind="metacycle" />
             </li>
         </ul>
     </Notice>
@@ -868,7 +862,7 @@ const description =
     <ul>
         <li>
             <b>Does the motor still run normally?</b> If it does, the flag is
-            probably the standstill artifact.
+            probably harmless.
         </li>
         <li>
             <b>Does the flag stay, or get worse, while the wheel spins,</b>
@@ -897,13 +891,12 @@ const description =
         early &mdash; that is, the main relay closed too soon or is stuck or
         welded. It sits with the <a href="#faults">precharge and
         transistor-short faults</a>, which are all on the high-voltage path.
-        Votol's own software shows it as a main-contactor fault, and it may be
-        reported through a query other than the normal live data reply.
+        Votol's own software shows it as a main-contactor fault.
     </p>
 
     <p>
-        <b>Sources:</b> a reading of the controller firmware, our own Metacycle
-        CAN captures, and community and manufacturer sources, including
+        <b>Sources:</b> a reading of the controller firmware, our own recordings of a
+        Metacycle, and community and manufacturer sources, including
         Votol's <Link href="https://manuals.plus/ae/1005009643638848"
             >EM150/EM-v3 manual</Link
         > (sections 6.3 and 5.2), the <Link
@@ -918,8 +911,8 @@ const description =
         > and <Link
             href="https://endless-sphere.com/sphere/threads/metacycle-died-need-help.120505/"
             >Metacycle died, need help</Link
-        >. We didn't find a forum post that states the exact standstill-and-spin
-        cycle for a Votol by name.
+        >. None of them describes a flag
+        that comes at a standstill and goes away when the wheel turns.
     </p>
 
     <h3 id="firmware">Firmware Download</h3>
@@ -1017,7 +1010,10 @@ const description =
         0d
     </CodeBlock>
 
-    <p><code>14</code> - Model type. Read-only.</p>
+    <p>
+        <code>14</code> - Model type. Read-only. On a Metacycle, the USB cable
+        fills this in: the controller sent <code>00</code> on the CAN bus.
+    </p>
 
     <ul>
         <li><code>05</code> = EM-30S</li>
@@ -1616,7 +1612,7 @@ const description =
         <tbody>
             <tr>
                 <td>67</td><td>4, 21</td>
-                <td>Unknown, 3 on a Metacycle</td>
+                <td>3 on a Metacycle, filled in by the cable</td>
                 <td><b>Weak flux calibration</b></td>
             </tr>
             <tr>
@@ -1626,7 +1622,10 @@ const description =
             </tr>
             <tr>
                 <td>101</td><td>6, 21</td>
-                <td>CAN bus settings</td>
+                <td>
+                    CAN bus settings. <code>20</code> on a Metacycle, filled in
+                    by the cable
+                </td>
                 <td>
                     Sent back as it was read. EMsport-SIA-1 and sport-9 don't use
                     it
@@ -1724,7 +1723,7 @@ const description =
 
     <p>
         <b>A program that writes back exactly what it read sends 3 instead of 10
-        on a Metacycle.</b> This could change the value without anybody noticing.
+        on a Metacycle.</b> This changes the value without anybody noticing.
         What is known:
     </p>
 
@@ -1755,9 +1754,13 @@ const description =
             >), so they may be from two controllers.
         </li>
         <li>
-            <b>Not proven:</b> what a controller does with the two bytes. The test
-            is to change the value from 10 to 11 with the original software, read
-            it again, and set it back to 10. Nobody has done that yet.
+            <b>Confirmed on a Metacycle:</b> on December 28, 2026, Revvia wrote
+            11 instead of 10 at byte 67. After turning the vehicle off and on,
+            byte 84 was 11, and byte 67 was still read as 3. Writing 10 again
+            brought back the old value. <E kind="metacycle" /> So the value is
+            written at byte 67 and read at byte 84. On the CAN bus, it is at
+            <Link href="/can-bus/commands/#weak-flux">byte 67 in both
+            directions</Link>, and the cable moves it.
         </li>
     </ul>
 

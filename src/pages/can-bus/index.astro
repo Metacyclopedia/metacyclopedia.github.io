@@ -80,8 +80,9 @@ const description =
                 <Link href="/can-bus/listening/#steps">list of steps</Link>.
             </li>
             <li>
-                <b>Not tried yet on a Metacycle:</b> asking for live data and
-                reading the settings with your own adapter.
+                <b>Works on a Metacycle through the USB cable:</b> asking for live
+                data, reading and writing settings. The frames were recorded, but
+                nobody reports having sent them with their own adapter.
             </li>
             <li>
                 <b>Don't:</b> writing settings and everything else.
@@ -102,9 +103,7 @@ const description =
                 a computer.
             </li>
             <li>
-                Turn off the 120 Ω resistor of your adapter. The bus works
-                without it, so it probably has its own.
-                <E kind="guess" />
+                Turn off the 120 Ω resistor of your adapter. The bus of a Metacycle has its own. <E kind="metacycle" />
             </li>
             <li>
                 Use an isolated adapter, which has no electrical connection
@@ -165,8 +164,8 @@ const description =
                     <E kind="metacycle" />
                 </td>
                 <td>
-                    Captured or measured on a real Metacycle. Nearly all of it
-                    was seen through the USB cable, and not on the bus itself.
+                    Captured or measured on a real Metacycle, through the USB cable
+                    or on the bus itself.
                 </td>
             </tr>
             <tr>
@@ -347,8 +346,9 @@ const description =
             <tr>
                 <td>Settings byte 101 of a Metacycle</td>
                 <td>
-                    <code>20</code>: channel A, 250 kbit/s. This fits the
-                    measured speed
+                    <code>20</code> through the USB cable: channel A, 250 kbit/s.
+                    This fits the measured speed, but it is from the cable. On the
+                    bus, the controller sent <code>00</code>
                 </td>
                 <td>
                     <E kind="metacycle" />
@@ -369,11 +369,13 @@ const description =
             <tr>
                 <td>Termination</td>
                 <td>
-                    A CAN bus has a 120 Ω resistor at each of its two ends. Nobody
-                    says where they are on a Metacycle. An adapter joins a bus that already works, so it should have none
+                    A CAN bus has a 120 Ω resistor at each of its two ends. A
+                    Metacycle has 57 Ω between the wires, so both are there. An
+                    adapter should add none. One USB cable has 236 Ω of its own,
+                    and works
                 </td>
                 <td>
-                    <E kind="guess" />
+                    <E kind="metacycle" />
                 </td>
             </tr>
         </tbody>
@@ -532,8 +534,7 @@ const description =
         <li>
             With everything turned off, measure the resistance between CAN H and
             CAN L. About 60 Ω means that both ends are terminated, 120 Ω means
-            only one. This is a general rule of CAN. Nobody has written down the
-            value of a Metacycle.
+            only one. This is a general rule of CAN. A Metacycle has about 57 Ω. <E kind="metacycle" />
         </li>
         <li>
             For the ground, see <a href="#hazard-14">hazard 14</a>. The USB cable
@@ -571,7 +572,8 @@ const description =
                 <th scope="row">Sent</th>
                 <td>Only as an answer to a request</td>
                 <td>
-                    Always, about every 60 ms
+                    Always, every 50 ms on a Metacycle
+                    <E kind="metacycle" />, about every 60 ms on another vehicle
                     <E kind="recorded" on="93 V bike" src="nak" />
                 </td>
             </tr>
@@ -587,13 +589,13 @@ const description =
             <tr>
                 <th scope="row">On a Metacycle</th>
                 <td>
-                    Works through the USB cable <E kind="metacycle" />. The
-                    frames on the bus were not recorded yet
+                    Works through the USB cable, and the frames were recorded
+                    <E kind="metacycle" />
                 </td>
                 <td>
-                    <b>Not known yet which ones exist</b>. MetaHack uses one of
-                    them
-                    <E kind="code" on="MetaHack" src="meta" />
+                    <b>Eight were seen</b>, see
+                    <Link href="/can-bus/broadcasts/#metacycle">the list</Link>
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
@@ -614,8 +616,9 @@ const description =
 
     <ul>
         <li>
-            The battery of a Metacycle uses CAN, but its messages aren't known.
-            No public description was found.
+            The battery of a Metacycle uses CAN. Two messages are probably from
+            it, <Link href="/can-bus/broadcasts/#battery-metacycle"><code>10261051</code> and <code>10261101</code></Link>,
+            but no public description of them was found.
             <Link href="https://www.reddit.com/r/metacycle/comments/ztytv7/metacycle_general_information_oem_parts_mods_etc/">It is reported</Link>
             that it is built by Greenway, that the BMS is custom for Sondors,
             and that it uses the standard Greenway protocol.
@@ -657,7 +660,8 @@ const description =
         <li>
             The stock charger of a Metacycle uses CAN, though it also charges
             when the communication fails. <E kind="metacycle" /> See
-            <Link href="/charger/">Charger</Link>. Its messages aren't known.
+            <Link href="/charger/">Charger</Link>. It sends <code>10261041</code>
+            every 50 ms. <E kind="metacycle" />
         </li>
         <li>
             The original charger of the Fox R shows its presence with
@@ -677,8 +681,8 @@ const description =
             <E kind="code" on="MetaHack" src="meta" />
         </li>
         <li>
-            It isn't known if the <Link href="/display-unit/">display</Link> of
-            a Metacycle gets its speed from CAN or from the one-LIN wire. The
+            The <Link href="/display-unit/">display</Link> of a Metacycle sends the
+            speed that it shows on CAN. <E kind="metacycle" /> It isn't known if it gets it from CAN or from the one-LIN wire. The
             setting for the speedometer output is on one-LIN.
             <E kind="metacycle" />
         </li>
@@ -798,10 +802,9 @@ const description =
                 <td>8</td>
                 <td>Replacing unknown bytes</td>
                 <td>
-                    The calibration was at
-                    <Link href="/can-bus/commands/#calibration">another place</Link>
-                    in the CAN block than on serial, and the weak flux value may
-                    be too. Send back everything that you don't understand
+                    The calibration and the weak flux value are at
+                    <Link href="/can-bus/commands/#calibration">other places</Link>
+                    in the CAN block than on serial. Send back everything that you don't understand
                     exactly as you read it. The programs EMsport-SIA-1 and sport-9
                     even <Link href="/serial-protocol/#rotation">invert the motor
                     rotation</Link> with every write
@@ -909,7 +912,7 @@ const description =
         <li>
             <b>
                 With <code>100955A0</code> on the bus, you need few requests.</b>
-            Voltage, current, rpm and temperatures come 16 times a second by
+            Voltage, current, rpm and temperatures come 16 to 20 times a second by
             themselves. Only the complete faults and the state need a request,
             twice a second is enough.
             <E kind="code" src="nak" />

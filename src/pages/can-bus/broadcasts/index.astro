@@ -26,10 +26,10 @@ const description =
 
     <Notice>
         <p>
-            <b>It isn't known yet which of these exist on a Metacycle.</b>
-            Everything here is from other vehicles, or from the code of
+            <b>A <a href="#metacycle">Metacycle</a> sends the family 1026.</b> The
+            details below are mostly from other vehicles, or from the code of
             programs. You can help with a
-            <Link href="/can-bus/listening/">recording of your Metacycle</Link>.
+            <Link href="/can-bus/listening/">recording of your vehicle</Link>.
         </p>
         <p>
             <b>Only listen to these messages. Never send them.</b> The real
@@ -41,7 +41,8 @@ const description =
 
     <ul>
         <li>
-            <a href="#ids">All IDs</a>
+            <a href="#ids">All IDs</a>,
+            <a href="#metacycle">seen on a Metacycle</a>
         </li>
         <li>
             Family 1026:
@@ -200,6 +201,89 @@ const description =
         </tbody>
     </DataTable>
 
+    <h2 id="metacycle">Seen on a Metacycle</h2>
+
+    <p>
+        From recordings of one Metacycle with a CAN adapter on December 28, 2026.
+        <E kind="metacycle" /> About 100 frames a second, 250 kbit/s.
+    </p>
+
+    <DataTable label="Broadcasts of a Metacycle">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Period</th>
+                <th scope="col">What was seen</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="#100955A0"><code>100955A0</code></a></td>
+                <td>50 ms</td>
+                <td>
+                    Voltage, current, rpm and temperatures, as in the table below.
+                    The rpm is only about 0.84 of the rpm in the
+                    <Link href="/can-bus/commands/#show-answer">live data</Link>
+                </td>
+            </tr>
+            <tr>
+                <td><a href="#10261022"><code>10261022</code></a></td>
+                <td>50 ms</td>
+                <td>
+                    Gear byte, the same rpm, voltage in 4-5 and current in 6-7
+                </td>
+            </tr>
+            <tr>
+                <td><a href="#10261023"><code>10261023</code></a></td>
+                <td>50 ms</td>
+                <td>Temperatures, throttle in %, undervoltage</td>
+            </tr>
+            <tr>
+                <td><a href="#100855A0"><code>100855A0</code></a></td>
+                <td>50 ms</td>
+                <td>Byte 0 is <code>c2</code>. Byte 4 is twice the throttle</td>
+            </tr>
+            <tr>
+                <td><a href="#display"><code>1026105A</code></a></td>
+                <td>1 second</td>
+                <td>Odometer in km, and the speed on the display</td>
+            </tr>
+            <tr id="battery-metacycle">
+                <td><code>10261051</code>, <code>10261101</code></td>
+                <td>101 ms</td>
+                <td>
+                    Probably from the battery, because they go on while the
+                    controller is off. <E kind="guess" /> Byte 1 of
+                    <code>10261051</code> is <code>02</code> while the vehicle is on
+                    and <code>01</code> while it is off. Byte 4 could be the charge
+                    in percent <E kind="guess" />
+                </td>
+            </tr>
+            <tr>
+                <td><code>10261041</code></td>
+                <td>50 ms</td>
+                <td>
+                    Only while the charger is connected. First
+                    <code>02 12 71</code>, then <code>03 12</code> and a small
+                    number, the rest is 0
+                </td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <ul>
+        <li>
+            Horn, turn signals, hazard lights and headlight aren't on the bus.
+        </li>
+        <li>
+            After switching off, the controller sends for about 20 more seconds.
+        </li>
+        <li>
+            While it charges, the controller sends nothing, also when the vehicle
+            is switched on. The display still does.
+        </li>
+    </ul>
+
     <h2 id="family-1026">Family 1026</h2>
 
     <p>
@@ -213,14 +297,14 @@ const description =
     </p>
 
     <p>
-        The Metacycle could belong to this family, because MetaHack, which was
-        made for it, uses the display ID. <E kind="guess" />
+        The Metacycle belongs to this family,
+        <a href="#metacycle">see above</a>. <E kind="metacycle" />
     </p>
 
     <p>
         In the recording, each of the four controller IDs came every 61 ms on average, mostly 49 to 72 and once 12. The four come 5
-        to 10 ms after each other. <E kind="recorded" on="93 V bike" src="nak" /> In a program for the Unu scooter, it is 50 ms.
-        <E kind="code" on="Unu" src="lib" /> A forum post says that the controller always sends these
+        to 10 ms after each other. <E kind="recorded" on="93 V bike" src="nak" /> On a Metacycle <E kind="metacycle" /> and in a program for the Unu
+        scooter <E kind="code" on="Unu" src="lib" />, it is 50 ms. A forum post says that the controller always sends these
         messages and that they can't be turned off.
         <E kind="claim" on="forum post" src="es" />
     </p>
@@ -321,10 +405,13 @@ const description =
         <tbody>
             <tr>
                 <td>0</td>
-                <td>Always 0</td>
+                <td>
+                    0. On a Metacycle, <code>04</code> with the throttle fault
+                </td>
                 <td></td>
                 <td>
                     <E kind="recorded" on="93 V bike" src="nak" />
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
@@ -348,12 +435,10 @@ const description =
             </tr>
             <tr>
                 <td>4-5</td>
-                <td>
-                    Voltage. It was 0 in the recording, but the controller
-                    measured 0 V then, so this proves nothing
-                </td>
+                <td>Voltage</td>
                 <td>0.1 V</td>
                 <td>
+                    <E kind="metacycle" />
                     <E kind="code" on="Unu" src="lib" />
                     <E kind="code" on="Bako" src="bak" />
                 </td>
@@ -429,7 +514,10 @@ const description =
             </tr>
             <tr>
                 <td>3</td>
-                <td>Unknown. Values from 1 to 6</td>
+                <td>
+                    Values from 1 to 6, which change with the position of the
+                    motor. Probably its Hall sensors <E kind="guess" />
+                </td>
                 <td></td>
                 <td>
                     <E kind="recorded" on="93 V bike" src="nak" />
@@ -454,9 +542,11 @@ const description =
             <tr>
                 <td>6</td>
                 <td>
-                    Faults, probably the lowest 8 bits of the
-                    <Link href="/serial-protocol/#faults">fault bits</Link>. It was <code>04</code> while the live data had
-                    <code>00 00 00 04</code>. A program for the Unu scooter has
+                    Some of the <Link href="/serial-protocol/#faults">faults</Link>.
+                    <code>04</code> is undervoltage, as in the live data. But it
+                    isn't a copy: on a Metacycle, it stayed <code>00</code> with
+                    the throttle fault <code>00 00 00 80</code>
+                    <E kind="metacycle" />. A program for the Unu scooter has
                     another list
                 </td>
                 <td>Bits</td>
@@ -476,7 +566,8 @@ const description =
     </DataTable>
 
     <p>
-        If the throttle is like this on a Metacycle, it would be useful: the
+        The throttle is like this on a Metacycle as well. <E kind="metacycle" /> That
+        is useful, because the
         <Link href="/serial-protocol/#show-response">live data</Link> doesn't
         have it.
     </p>
@@ -570,8 +661,11 @@ const description =
     </h3>
 
     <p>
-        <b>The best candidate for a Metacycle,</b> because MetaHack listens to
-        it. The programs don't agree about the contents:
+        <b>On a Metacycle,</b> it comes once a second. The bytes 0 and 1 are the
+        odometer in km, low first. Byte 5 is the speed on the display, in mph on a
+        display that shows mph. Byte 3 went up by 1 about every 0.1 km, so it
+        is probably the trip. <E kind="metacycle" /> The programs don't agree about
+        the contents:
     </p>
 
     <DataTable label="Bytes of 1026105A in two programs">
@@ -614,10 +708,11 @@ const description =
     </DataTable>
 
     <p>
-        Both have a period of 250 ms. Most sources call the display the sender,
+        Both programs have a period of 250 ms. Most sources call the display the sender,
         one says that it is the controller.
-        <E kind="code" on="battery project" src="his" /> On a Metacycle, this is
-        easy to check: compare it with the numbers on the display.
+        <E kind="code" on="battery project" src="his" /> On a Metacycle, it goes on
+        while the controller is silent during charging, so it isn't from the
+        controller. <E kind="metacycle" />
     </p>
 
     <h3 id="others">Others</h3>
@@ -790,8 +885,10 @@ const description =
 
     <p>
         Byte 1 of <code>10261022</code> and of <code>0A010810</code> seems to
-        have the same meaning. This is our reading of three programs together.
-        <E kind="guess" />
+        have the same meaning. This was our reading of three programs together. A Metacycle fits:
+        <code>40</code> park, <code>48</code> with the side stand down,
+        <code>70</code> drive, <code>f0</code> sport, <code>50</code> reverse,
+        <code>72</code> drive with a brake. <E kind="metacycle" />
     </p>
 
     <DataTable label="Bits of the gear byte">
@@ -863,7 +960,10 @@ const description =
                 <td>
                     <code>01</code>
                 </td>
-                <td>Charging</td>
+                <td>
+                    Charging. On a Metacycle, it was on while the anti-theft lock
+                    held the motor <E kind="metacycle" />
+                </td>
                 <td>
                     <E kind="code" on="Fox R" src="zex" />
                 </td>

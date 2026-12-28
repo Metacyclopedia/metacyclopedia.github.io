@@ -75,9 +75,10 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
         <p>
             <b>
                 Read about <Link href="/can-bus/#safety">safety</Link> first.</b>
-            No command on this page was sent to a Metacycle by a CAN adapter
-            yet, as far as we know, except by the closed MetaHack app. The
-            examples are for understanding and for testing a program, and not
+            Live data, reading and writing were recorded on a Metacycle, but it was
+            the USB cable that sent them. As far as we know, no other CAN adapter
+            has sent them to a Metacycle yet, except with the closed MetaHack
+            app. The examples are for understanding and for testing a program, and not
             for sending.
         </p>
     </Notice>
@@ -150,6 +151,8 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                     3 frames, first byte <code>09</code>
                 </td>
                 <td>
+                    <E kind="metacycle" />
+                    <br />
                     <E kind="recorded" on="EM260" src="ban" />
                     <br />
                     <E kind="recorded" on="93 V bike, answer" src="nak" />
@@ -163,11 +166,10 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                     1 frame, first byte <code>0a</code>
                 </td>
                 <td>
-                    17 frames, first byte probably <code>07</code>
+                    17 frames, first byte <code>07</code>
                 </td>
                 <td>
-                    <E kind="code" src="nak" />
-                    <E kind="code" on="MetaHack" src="meta" />
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
@@ -177,18 +179,21 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>
                     17 frames, first byte <code>07</code>
                 </td>
-                <td>Unknown</td>
+                <td>1 frame, first byte <code>55</code></td>
                 <td>
-                    <E kind="code" on="MetaHack" src="meta" />
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
                 <td>
                     <a href="#others">Everything else</a>
                 </td>
+                <td>
+                    <code>RESET</code> and <code>CLERR</code> have 1 frame, others
+                    aren't on the bus or unknown
+                </td>
                 <td>Unknown</td>
-                <td>Unknown</td>
-                <td>In no source</td>
+                <td>Bench test of one cable</td>
             </tr>
         </tbody>
     </DataTable>
@@ -219,7 +224,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
         <li>
             Settings aren't sent in 7 pages, but as <b>one block</b>. The cable
             cuts it into pages. A program for CAN can't read or write a single
-            page. <E kind="code" on="MetaHack" src="meta" />
+            page. <E kind="metacycle" />
         </li>
     </ul>
 
@@ -252,7 +257,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>Request for all settings</td>
                 <td>Not expected, but one program also accepts it</td>
                 <td>
-                    <E kind="code" src="nak" />
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
@@ -264,7 +269,20 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 </td>
                 <td>All settings</td>
                 <td>
-                    <E kind="code" on="MetaHack" src="meta" />
+                    <E kind="metacycle" />
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <code>55</code>
+                </td>
+                <td>
+                    The cable confirms settings that it read. With
+                    <code>aa</code> instead, the CRC was wrong (bench test)
+                </td>
+                <td>The controller confirms settings that were written</td>
+                <td>
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
@@ -325,7 +343,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                     byte first
                 </td>
                 <td>
-                    <E kind="recorded" on="block in MetaHack" src="meta" />
+                    <E kind="metacycle" />
                 </td>
             </tr>
         </tbody>
@@ -384,11 +402,10 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
             <b>
                 You can only build this request after you read the settings of the
                 same controller with the USB cable.</b>
-            It needs three calibration values. Nobody has recorded yet how the
-            settings are read over CAN, and nobody knows where one of the values,
-            the weak flux calibration, is in such a reading. So don't build a
-            request from settings that were read over CAN, until you compared
-            them with a reading through the cable.
+            It needs three calibration values. In a CAN reading, they are at
+            <a href="#calibration">other places</a> than on serial. This was
+            only seen on one Metacycle, so compare them with a reading through the
+            cable first.
         </p>
     </Notice>
 
@@ -460,12 +477,12 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>
                     Weak flux calibration. Over serial, it is read from
                     <Link href="/serial-protocol/#config-settings-5">settings byte 84</Link>
-                    of this controller. <b>In a CAN reading, nobody knows its
-                    place</b>, see <a href="#weak-flux">below</a>
+                    of this controller. <b>In a CAN reading, it is at byte 67</b>, see
+                    <a href="#weak-flux">below</a>
                 </td>
                 <td>
-                    Probably used at once. Don't send a request with a value from
-                    a CAN reading
+                    Probably used at once. Don't take byte 84 of a CAN reading, which
+                    is 0
                 </td>
             </tr>
             <tr>
@@ -525,13 +542,14 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
     />
 
     <p>
-        <b>Metacycle.</b> Calculated from the serial request that was captured.
+        <b>Metacycle.</b> Calculated from the serial request, and the same as the
+        frames that were recorded.
         <b>Wrong for every other controller,</b> also for other Metacycles.
-        <E kind="guess" />
+        <E kind="metacycle" />
     </p>
 
     <Frames
-        label="Calculated request of a Metacycle, on serial and on CAN"
+        label="Request of a Metacycle, on serial and on CAN"
         text={`serial  ${toHex(request)}
 ${frames('3ff   ', requestOnCan)}`}
     />
@@ -783,23 +801,26 @@ ${frames('3ff   ', requestOnCan)}`}
                 <th scope="row">Request</th>
                 <td>
                     1 frame to <code>3ff</code>:
-                    <code>0a 55 aa aa 00 00 00 00</code>
+                    <code>0a 55 aa aa 00 00 00 00</code>. After live data was
+                    requested, the cable sent <code>aa</code> in byte 5
                     <br />
-                    <E kind="code" src="nak" />
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
                 <th scope="row">Answer</th>
                 <td>
                     17 frames from <code>3fe</code>, the
-                    <a href="#block">settings block</a>
+                    <a href="#block">settings block</a>. Then the cable confirms it
+                    with <code>55 55 aa aa</code> and the bytes 4 to 7 of its
+                    request <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
                 <th scope="row">Timing</th>
                 <td>
-                    Unknown on CAN. 17 full frames need at least 7.5 ms at 250
-                    kbit/s.
+                    The answer starts within 1 ms, and its 17 frames take 6 to 10
+                    ms.
                     <br />
                     Through the USB cable, the first page comes after 34 to 38
                     ms, or about 108 ms when the settings were read just before.
@@ -818,9 +839,8 @@ ${frames('3ff   ', requestOnCan)}`}
             <tr>
                 <th scope="row">Hazard</th>
                 <td>
-                    Probably low, but <b>not proven</b>. One document says that
-                    <code>0a</code> writes. So record what the USB cable sends
-                    before you send this yourself.
+                    Low. The USB cable sends exactly this to read. One document has
+                    <code>0a</code> and <code>07</code> the wrong way around.
                     <b>Never mix up <code>0a</code> and <code>07</code></b>, see
                     <Link href="/can-bus/#hazard-5">hazard 5</Link>. Only at 0 rpm
                 </td>
@@ -829,27 +849,20 @@ ${frames('3ff   ', requestOnCan)}`}
     </DataTable>
 
     <p>
-        <b>Nobody has published a recording of this request with its answer.</b>
-        One program has the exact bytes, but its public tests only use a
-        simulated controller. The source code of MetaHack has the same first byte.
-        <E kind="code" on="MetaHack" src="meta" /> But the author of the first
-        program knew MetaHack's code, so <b>this may be only one source</b>. The
-        best way to be sure is to
-        <Link href="/can-bus/listening/#step-5">record what the USB cable
-        sends</Link>.
+        This was recorded on one Metacycle on December 28, 2026, while the USB
+        cable read the settings. <E kind="metacycle" /> votol-monitor and MetaHack
+        have the same first byte. <E kind="code" src="nak" />
+        <E kind="code" on="MetaHack" src="meta" />
     </p>
 
     <h2 id="block">The Settings Block</h2>
 
     <p>
-        136 bytes in 17 frames, for reading and for writing. The only known
-        block with real values is in the source code of MetaHack. Its CRC is
-        right, although the program had no CRC code when it was published. So it
-        was probably recorded and not invented.
-        <b>If it was read or written isn't known.</b> 103 of its 119 settings are
-        the same as in the samples on the serial page.
-        <a href="#other-bytes">Some of the others</a> are surprising.
-        <E kind="recorded" on="block in MetaHack" src="meta" />
+        136 bytes in 17 frames, for reading and for writing. Both were recorded on
+        a Metacycle, and the CRC was always right. <E kind="metacycle" /> The
+        source code of MetaHack has such a block with real values too.
+        <E kind="recorded" on="block in MetaHack" src="meta" /> It
+        <a href="#other-bytes">looks like a block that is written</a>.
     </p>
 
     <DataTable label="Structure of the settings block">
@@ -874,8 +887,8 @@ ${frames('3ff   ', requestOnCan)}`}
                     <code>00 aa 00 00</code>
                 </td>
                 <td>
-                    Looks like the bytes 4 to 7 of the live data request, where
-                    <code>aa</code> is local control. <E kind="guess" />
+                    When writing. When reading, <code>00 00 00</code> and then 0, 2 or
+                    3, perhaps a leftover of the live data <E kind="guess" />
                 </td>
             </tr>
             <tr>
@@ -884,9 +897,8 @@ ${frames('3ff   ', requestOnCan)}`}
                     <code>37 5a</code>
                 </td>
                 <td>
-                    Unknown. MetaHack's simulated controller sends
-                    <code>37 55</code>, so perhaps it depends on the direction.
-                    <E kind="guess" />
+                    Unknown, the same for reading and writing. <E kind="metacycle" /> MetaHack's
+                    simulated controller sends <code>37 55</code>
                 </td>
             </tr>
             <tr>
@@ -894,13 +906,15 @@ ${frames('3ff   ', requestOnCan)}`}
                 <td>
                     <code>00 00</code>
                 </td>
-                <td>Unknown, only seen in this block</td>
+                <td>Unknown, always 0</td>
             </tr>
             <tr>
                 <td>12-130</td>
                 <td>119 settings</td>
                 <td>
-                    Same order as on serial. 16-bit values <b>low byte first</b>
+                    Same order as on serial, with
+                    <a href="#other-bytes">some exceptions</a>. 16-bit values <b>low
+                    byte first</b>
                 </td>
             </tr>
             <tr>
@@ -918,21 +932,21 @@ ${frames('3ff   ', requestOnCan)}`}
         </tbody>
     </DataTable>
 
-    <h3 id="other-bytes">What Is Different in the Known Block</h3>
+    <h3 id="other-bytes">What Is Different on the Bus</h3>
 
-    <DataTable label="Bytes that differ between a Metacycle on serial and the known CAN block">
+    <DataTable label="Settings of a Metacycle that differ between serial and CAN">
         <thead>
             <tr>
                 <th scope="col">Setting</th>
                 <th scope="col">Metacycle, read on serial</th>
-                <th scope="col">Block in MetaHack</th>
+                <th scope="col">On CAN</th>
             </tr>
         </thead>
         <tbody>
             <tr>
                 <td>0, model</td>
                 <td><code>14</code>, EM-100S</td>
-                <td><code>2e</code>, not a known model</td>
+                <td><code>00</code> read, <code>2e</code> written</td>
             </tr>
             <tr>
                 <td>13-16, calibration</td>
@@ -940,14 +954,14 @@ ${frames('3ff   ', requestOnCan)}`}
                 <td><code>00 00 00 00</code></td>
             </tr>
             <tr>
-                <td>49, 50, software and hardware version</td>
+                <td>49, 50, version of the cable</td>
                 <td><code>e8 71</code></td>
                 <td><code>00 00</code></td>
             </tr>
             <tr>
                 <td>67</td>
-                <td>3, unknown</td>
-                <td>10</td>
+                <td>3, the cable adds it</td>
+                <td>10, the weak flux value</td>
             </tr>
             <tr>
                 <td>84, weak flux when read</td>
@@ -968,35 +982,36 @@ ${frames('3ff   ', requestOnCan)}`}
     </DataTable>
 
     <p>
-        Metacycle: <E kind="metacycle" />. Block:
-        <E kind="recorded" on="block in MetaHack" src="meta" />. There are two
-        explanations. <E kind="guess" />
+        The same for reading and writing, except for byte 0.
+        <E kind="metacycle" /> The block in MetaHack agrees with all of this, and
+        has <code>2e</code> at 0. <E
+            kind="recorded"
+            on="block in MetaHack"
+            src="meta"
+        />
     </p>
 
     <ul>
         <li>
-            <b>It is a block that is written.</b> The weak flux value is at 67,
-            the versions are missing, and the block bytes 4 to 7 are those of a
-            request. But the original programs also send the old value at 84, and
-            here it is 0. So it isn't just the serial message in another form.
+            <b>So the block in MetaHack was probably written, not read.</b> It
+            has <code>2e</code> at 0 and <code>aa</code> in block byte 5, as in the
+            recorded writes. <E kind="guess" />
         </li>
         <li>
             <b>The controller has its own order on CAN,</b> and the cable
-            translates it.
+            translates it. It fills 0, 49, 50, 67 and 101 of a serial reading with
+            fixed values (bench test of one cable).
         </li>
     </ul>
 
-    <p>
-        MetaHack's own test mode doesn't decide this. It gives the same block
-        back for reading and for writing.
-    </p>
+    
 
     <h3 id="positions">All Positions</h3>
 
     <p>
-        <b>The column "On CAN" is probably wrong for some bytes.</b> The only
-        known block has other values at 0, 13 to 16, 49, 50, 67, 84, 101 and 112 to 115, among others, see
-        <a href="#other-bytes">above</a>.
+        <b>The column "On CAN" is wrong for some bytes,</b> because it is
+        calculated from serial: 0, 13 to 16, 49, 50, 67, 84, 101 and 112 to 118,
+        see <a href="#other-bytes">above</a>.
     </p>
 
     <ul>
@@ -1083,7 +1098,7 @@ ${frames('3ff   ', requestOnCan)}`}
                 </td>
             </tr>
             <tr>
-                <td>CAN block</td>
+                <td>CAN, read and written</td>
                 <td>
                     <code>00 00 00 00</code>
                 </td>
@@ -1092,6 +1107,7 @@ ${frames('3ff   ', requestOnCan)}`}
                     then voltage 1490, both low byte first
                 </td>
                 <td>
+                    <E kind="metacycle" />
                     <E kind="recorded" on="block in MetaHack" src="meta" />
                 </td>
             </tr>
@@ -1100,28 +1116,28 @@ ${frames('3ff   ', requestOnCan)}`}
 
     <ul>
         <li>
-            Either the cable moves the values, or the two directions are
-            different. <E kind="guess" />
+            The cable moves the values. <E kind="metacycle" />
         </li>
         <li>
-            <b>For reading voltage and current:</b> look at 13 to 16. When there
-            are zeros, look at 112 to 115. Refuse to ask for live data when
+            <b>For reading voltage and current over CAN:</b> look at 112 to 115.
+            votol-monitor looks at 13 to 16 first, and there when it finds zeros.
+            Refuse to ask for live data when
             neither makes sense. <E kind="code" src="nak" /> A live data request
-            also needs the <a href="#weak-flux">weak flux value</a>, which this
-            doesn't solve.
+            also needs the <a href="#weak-flux">weak flux value</a>.
         </li>
         <li>
-            <b>For writing:</b> not known. Never write zeros or a guess to both
-            places.
+            <b>For writing:</b> the cable puts the values that it read last at 112
+            to 115, whatever the pages have at 13 to 16 (bench test). Never write
+            zeros or a guess to both places.
         </li>
     </ul>
 
     <h3 id="weak-flux">Where the Weak Flux Value Goes</h3>
 
     <p>
-        <b>Nobody knows yet where this value belongs in the CAN block.</b> On
-        serial, there are two places for it: the programs read it from settings
-        byte 84 and write it to byte 67. <E kind="software" src="votol" /> See
+        <b>On CAN, it is at byte 67, for reading and for writing.</b>
+        <E kind="metacycle" /> On serial, there are two places for it: the programs read it
+        from settings byte 84 and write it to byte 67. <E kind="software" src="votol" /> See
         <Link href="/serial-protocol/#weak-flux">the serial page</Link>.
     </p>
 
@@ -1144,10 +1160,11 @@ ${frames('3ff   ', requestOnCan)}`}
                 </td>
             </tr>
             <tr>
-                <td>CAN block, direction unknown</td>
+                <td>CAN, read and written</td>
                 <td>10</td>
                 <td>0</td>
                 <td>
+                    <E kind="metacycle" />
                     <E kind="recorded" on="block in MetaHack" src="meta" />
                 </td>
             </tr>
@@ -1161,16 +1178,14 @@ ${frames('3ff   ', requestOnCan)}`}
             <E kind="software" src="votol" />
         </li>
         <li>
-            <b>Don't build a live data request from a block that was read over
-            CAN.</b>
-            If the block looks like the known one, byte 84 has 0, and the
-            controller probably uses the 0 at once. votol-monitor takes byte 84
-            for this. <E kind="code" src="nak" /> First read the same controller
-            over serial, and see which byte of the block has the same value.
+            <b>Don't take byte 84 of a CAN reading for a live data request.</b>
+            It is 0, and the controller probably uses the 0 at once. votol-monitor
+            takes byte 84. <E kind="code" src="nak" />
         </li>
         <li>
-            <b>Don't write over CAN</b> until a recording shows where the value
-            belongs.
+            <b>Tested on a Metacycle:</b> 11 written at byte 67 on the bus came
+            back as 11 at byte 84 on serial, also after a restart. Then 10 was
+            written back. <E kind="metacycle" />
         </li>
     </ul>
 
@@ -1186,8 +1201,9 @@ ${frames('3ff   ', requestOnCan)}`}
 
     <p>
         These are the 119 settings of a Metacycle in the CAN order, calculated
-        from the table above, with the calibration at 13 to 16 as on serial. 17
-        bytes in each line:
+        from the table above, with the calibration at 13 to 16 as on serial. So
+        they show how the CRC is calculated, and <b>aren't what is really on the
+        bus</b>. 17 bytes in each line:
     </p>
 
     <Frames
@@ -1210,9 +1226,9 @@ ${frames('3ff   ', requestOnCan)}`}
 
     <Notice>
         <p>
-            <b>Not ready to be used.</b> Too much is unknown: the place of the
-            calibration and of the weak flux value, the bytes 8 and 9, the time
-            between frames, and the answer. Use the
+            <b>Not ready to be used without the cable.</b> It was only recorded
+            with one cable on one Metacycle. What happens after a wrong CRC or a
+            missing frame isn't known. Use the
             <Link href="/programming-cable/">USB cable</Link> to write.
         </p>
     </Notice>
@@ -1228,35 +1244,37 @@ ${frames('3ff   ', requestOnCan)}`}
                 <td>
                     17 frames to <code>3ff</code>, a
                     <a href="#block">settings block</a> that starts with
-                    <code>07 55</code>
+                    <code>07 55 aa aa 00 aa 00 00</code>
                     <br />
-                    <E kind="code" on="MetaHack" src="meta" />
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
                 <th scope="row">Answer</th>
                 <td>
-                    <b>Unknown.</b> MetaHack's simulated controller sends a
-                    settings block back, but that only shows how the simulator
-                    was made. On serial, there is
-                    <Link href="/serial-protocol/#p-response">one answer "PN"</Link>
-                    after the last page. If the controller or the cable makes it
-                    isn't known
+                    1 frame from <code>3fe</code> that starts with
+                    <code>55</code>, about 1 ms after the last frame. The other
+                    bytes were the same as in the last live data.
+                    <E kind="metacycle" /> The cable makes
+                    <Link href="/serial-protocol/#p-response">the serial answer
+                    "PN"</Link> from it (bench test)
                 </td>
             </tr>
             <tr>
                 <th scope="row">Timing</th>
                 <td>
-                    MetaHack sends the frames without a pause.
-                    <E kind="code" on="MetaHack" src="meta" /> The gap that the
-                    USB cable uses isn't known
+                    The cable sends all 17 frames within 11 to 12 ms, without a pause.
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
                 <th scope="row">Errors</th>
                 <td>
-                    What a controller does with a wrong CRC or a missing frame
-                    isn't known
+                    After every write, the live data had the fault
+                    <code>00 00 02 00</code> until the vehicle was turned off and
+                    on. The settings were stored anyway. <E kind="metacycle" /> What a
+                    controller does with a wrong CRC or a missing frame isn't
+                    known
                 </td>
             </tr>
             <tr>
@@ -1297,8 +1315,10 @@ ${frames('3ff   ', requestOnCan)}`}
     <h2 id="others">Commands Only Known on Serial</h2>
 
     <p>
-        <b>Nobody knows how these look on CAN, or if they are there at all.</b>
-        Don't try to build them from the rules above. What they do is on the
+        <b>Nobody knows what a controller does with these on CAN.</b> "Bench
+        test" means that one USB cable was connected to a made-up controller. This
+        shows what the cable sends, and not what a controller does. Don't try to
+        build the others from the rules above. What they do is on the
         <Link href="/serial-protocol/#other-commands">serial page</Link>.
     </p>
 

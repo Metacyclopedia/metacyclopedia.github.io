@@ -36,16 +36,18 @@ const description =
         The display uses <Link
             href="https://endless-sphere.com/sphere/threads/using-fardrivers-lin-protocol.120345/"
             >one-LIN</Link
-        > or <Link href="/can-bus/">CAN bus</Link> to communicate to the controller
-        and is powered by 72v. See <Link href="/can-bus/broadcasts/#display"
-            >which CAN message it may send</Link
+        > or <Link href="/can-bus/">CAN bus</Link> to communicate with the controller
+        and is powered by 72 V. See <Link href="/can-bus/broadcasts/#display"
+            >the CAN message with its odometer and speed</Link
         >.
     </p>
 
     <p>
         There is a bar that goes up the left side and across the top of the
-        unit. This is used to show how much energy is being sent to the motor.
-        It is not measuring RPM. In drive it goes up to about 7, and in sport it
+        unit. An earlier version of this page said that it shows the energy
+        sent to the motor. In a test with the wheel off the ground, it followed
+        the speed: it went down slowly while the wheel coasted, although the
+        current was 0 by then. In drive it goes up to about 7, and in sport it
         goes to 11, but there's no indication of units or what each bar means.
     </p>
     <p>
@@ -90,7 +92,7 @@ const description =
     <p>
         <Link href="https://www.youtube.com/watch?v=DRkYaPeZ6lg"
             >This video</Link
-        > shows shows the N1S working with EM100, which is also using one-LIN output.
+        > shows the N1S working with EM100, which is also using one-LIN output.
         It's not allowed to be embedded on this page for easy viewing.
     </p>
 
@@ -147,7 +149,7 @@ const description =
     </p>
 
     <p>
-        The above codes were found this <Link
+        The above codes were found in this <Link
             href="/Downloads/DKD Programming Codes.pdf"
             >DKD Programming Codes</Link
         > document.

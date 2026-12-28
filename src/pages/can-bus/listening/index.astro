@@ -211,9 +211,9 @@ const description =
             the wheel.</b> Shows speed, current and throttle.
         </li>
         <li id="step-5">
-            <b>Read the settings with the USB cable,</b> twice, in park, while the wheel stands still. Save them as a file. Shows the request, the answer, and
-            the places of the calibration, of the weak flux value and of byte
-            101.
+            <b>Read the settings with the USB cable,</b> twice, in park, while the wheel stands still. Save them as a file. Shows the request and
+            the answer. Compare them with
+            <Link href="/can-bus/commands/#read">those of a Metacycle</Link>.
         </li>
         <li id="step-6">
             <b>Show live data with the USB cable.</b>
@@ -264,8 +264,8 @@ const description =
     </p>
 
     <p>
-        These steps only listen and read. How writing settings looks on the bus
-        hasn't been recorded yet.
+        These steps only listen and read. How writing looks on the bus is on the
+        page about <Link href="/can-bus/commands/#write">commands</Link>.
     </p>
 
     <h2 id="share">Sharing Your Recording</h2>
@@ -302,8 +302,8 @@ const description =
         <li>
             <b>Nothing recorded?</b> Check that CAN H and CAN L aren't exchanged,
             that the vehicle is on, and that the adapter accepts 29-bit IDs. A
-            Metacycle may also be quiet until somebody asks. Nobody knows that
-            yet.
+            Metacycle sends about 100 frames a second by itself when it is on, so
+            silence means that something is wrong. <E kind="metacycle" />
         </li>
         <li>
             Linux shows 29-bit IDs with a flag on top: <code>90261022</code> is
