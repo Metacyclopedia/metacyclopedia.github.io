@@ -824,95 +824,67 @@ const description =
 
     <p>
         Bit 3 of the fault mask (<code>00 00 00 08</code>), "Hall sensors of the
-        motor", is what EM_V3-40 shows as <b>Motor hall</b>. It means the
-        controller read an invalid state from the motor's three Hall position
-        sensors. The motor's Hall sensors are not the throttle, which has its own
-        <a href="#faults">throttle fault</a> bits.
+        motor", is what EM_V3-40 shows as <b>Motor hall</b>. The motor has three
+        Hall position sensors, which are not the throttle's: the throttle has its
+        own <a href="#faults">fault bits</a>.
     </p>
 
-    <Notice>
-        <p>
-            <b>If the vehicle still runs normally, a Hall error is probably
-            harmless.</b>
-        </p>
-        <ul>
-            <li>
-                <b>Votol's rule (manual section 6.3):</b> if the software shows a
-                controller or Hall fault but the vehicle still runs normally,
-                there is no real problem. If the controller won't run and shows a
-                Hall error with the Hall plug connected, check the plug.
-                <E kind="claim" on="Votol manual" />
-            </li>
-            <li>
-                <b>A standstill may raise it:</b> the Hall sensors only change
-                while the rotor turns, so the controller might see a problem that
-                goes away once the wheel turns. Nobody has shown this with a
-                recording. <E kind="guess" />
-            </li>
-            <li>
-                <b>A healthy Metacycle didn't show it:</b> the flag was in none
-                of our recordings, neither at a standstill, nor while the motor
-                turned the lifted wheel, nor after it stopped. <E kind="metacycle" />
-            </li>
-        </ul>
-    </Notice>
-
-    <p><b>Telling a harmless flag from a real fault:</b></p>
+    <p>
+        What follows is from reading the controller's program, versions 30 and 94.
+        Which version a Metacycle has is not known, and nobody has recorded this
+        fault on one.
+    </p>
 
     <ul>
         <li>
-            <b>Does the motor still run normally?</b> If it does, the flag is
-            probably harmless.
+            <b>What sets it:</b> each sensor line is on or off, so together they
+            read as a number from 0 to 7. Working sensors give 1 to 6 in every
+            position of the motor. The controller sets the fault when it reads 0
+            or 7, which means that all three lines are the same. It also sets it
+            when the motor turns above a low speed and its direction can't be
+            told from the sensors. <E kind="code" />
         </li>
         <li>
-            <b>Does the flag stay, or get worse, while the wheel spins,</b>
-            especially at high RPM? That points to a real problem, such as
-            electrical noise, weak pull-up resistors, or wiring.
+            <b>Standing still:</b> the controller also checks for 0 and 7 while the
+            motor stands still, so the fault can appear then. Standing still
+            isn't a cause by itself. <E kind="code" />
         </li>
         <li>
-            <b>Measure the Hall sensor</b> as the manual's section 5.2 describes:
-            with the motor unplugged, the controller's Hall + and &minus; should
-            read about 5 V, and each of the three signal lines should toggle
-            between 0 V and the pull-up voltage as you turn the rotor by hand.
-            <E kind="claim" on="Votol manual" />
+            <b>What it does:</b> the controller switches the motor off and goes to
+            the "fault" state. <E kind="code" />
         </li>
         <li>
-            <b>Swap test:</b> try a known-good controller or motor to see which
-            side the fault follows.
+            <b>What clears it:</b> when the motor stands still and the throttle is
+            released, the controller clears the fault after a short wait. The live
+            data keeps showing it until the motor starts again or the controller is
+            restarted, so a fault that is shown can be an old one.
+            <E kind="code" />
+        </li>
+        <li>
+            <b>On a Metacycle:</b> the bit was not set in any of our recordings,
+            with the motor standing still or turning the lifted wheel.
+            <E kind="metacycle" />
         </li>
     </ul>
 
     <p>
-        <b>Bit 18 (<code>00 04 00 00</code>) is the main relay, not a Hall fault,</b>
-        even though Votol's fault spreadsheet labels it "Selection of the Hall
-        sensors". A reading of the controller firmware (versions 30 and 94) shows
-        it is set only in the relay and precharge handler, during the startup
-        precharge window, when the voltage across the main relay collapses too
-        early &mdash; that is, the main relay closed too soon or is stuck or
-        welded. It sits with the <a href="#faults">precharge and
-        transistor-short faults</a>, which are all on the high-voltage path.
-        Votol's own software shows it as a main-contactor fault.
+        Votol's <Link href="/Downloads/Controller-Fault-code.pdf"
+            >list of fault codes</Link
+        > says to check whether the Hall wire is loose, whether the phase wires are
+        in the right order, and whether the Hall sensor is faulty.
+        <E kind="claim" on="Votol" />
     </p>
 
     <p>
-        <b>Sources:</b> a reading of the controller firmware, our own recordings of a
-        Metacycle, and community and manufacturer sources, including
-        Votol's <Link href="https://manuals.plus/ae/1005009643638848"
-            >EM150/EM-v3 manual</Link
-        > (sections 6.3 and 5.2), the <Link
-            href="/Downloads/Controller-self-learning-function.pdf"
-            >controller self-learning manual</Link
-        >, and the forum threads <Link
-            href="https://endless-sphere.com/sphere/threads/motor-hall-fault.109708/"
-            >Motor Hall Fault</Link
-        >, <Link
-            href="https://endless-sphere.com/sphere/threads/votol-em-100-em-150-controllers.95969/"
-            >Votol EM-100 / EM-150</Link
-        > and <Link
-            href="https://endless-sphere.com/sphere/threads/metacycle-died-need-help.120505/"
-            >Metacycle died, need help</Link
-        >. None of them describes a flag
-        that comes at a standstill and goes away when the wheel turns.
+        <b>Bit 18 (<code>00 04 00 00</code>) is about the main relay, not the Hall
+        sensors,</b> even though Votol's list calls it "HALL_SEL_ERROR" and gives
+        the same advice as for bit 3. In both versions of the program, one place
+        sets it: during the start, when the voltages before and after the main
+        relay are almost the same. It only counts when a port has the main relay
+        function. <E kind="code" /> The <Link href="/software/#wechat"
+            >WeChat mini apps</Link
+        > call it "main contactor". It probably means that the relay was closed too
+        early, for example because it is stuck. <E kind="guess" />
     </p>
 
     <h3 id="firmware">Firmware Download</h3>
