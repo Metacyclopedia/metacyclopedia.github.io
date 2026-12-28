@@ -422,9 +422,10 @@ const description =
     <h4 id="restt-request">RESTT Request</h4>
 
     <p>
-        <b>This is the one that restarts the cable itself.</b> In a bench test,
-        <code>RESTT</code> restarted the cable and nothing went out on the CAN
-        bus. votol-studio describes it as resetting the USB adapter. <E
+        <b>Restarts the blue adapter itself, not the controller.</b> In a bench
+        test, nothing went out on the CAN bus. Afterwards the adapter was as if
+        unplugged and plugged in again: the values it remembered were gone.
+        votol-studio also describes it as resetting the USB adapter. <E
             kind="code"
             src="studio"
         />
@@ -448,10 +449,9 @@ const description =
     <h4 id="restt-responses">RESTT Responses</h4>
 
     <p>
-        Debug line was reset. After this is received, an AT command (<code
-            >AT+PIN7539</code
-        >) is received from the device, possibly programming a Bluetooth adapter
-        to use the pin 7539.
+        In the bench test, the first message came about 0.9 seconds after the
+        request. An AT command (<code>AT+PIN7539</code>) followed about 2 seconds
+        later, possibly programming a Bluetooth adapter to use the pin 7539.
     </p>
 
     <CodeBlock>
@@ -580,7 +580,13 @@ const description =
         <code>55</code> in this place probably asks the controller to save the
         calibration values that follow. That is inferred from the program's code,
         where it appears to belong to the "Calibration" button (标定数据写入, write
-        calibration data), and was not tested.
+        calibration data). What a controller does with it was not tested.
+    </p>
+
+    <p>
+        <b>The blue adapter doesn't block any of this.</b> In a bench test, it
+        passed remote control, throttle, gear, lock, brake and the <code>55</code>
+        for the calibration on to the CAN bus.
     </p>
 
     <p>
@@ -1007,30 +1013,65 @@ const description =
     <h3 id="firmware">Firmware Download</h3>
 
     <p>
-        The "Download" button in EM_V3-40 starts with a message that has "BLOOD"
-        (<code>42 4c 4f 4f 44</code>), followed by a file transfer similar to
-        XMODEM / YMODEM. This is only known from the program code and it is not
-        known how to recover when it fails. Do not experiment with this on a
-        controller that you need.
+        <b>Don't send <code>BLOOD</code>. It can make a controller unusable,</b>
+        and it is not known how to recover when a download fails.
     </p>
+
+    <ul>
+        <li>
+            The "Download" button in EM_V3-40 starts with a message that has
+            "BLOOD" (<code>42 4c 4f 4f 44</code>), followed by a file transfer
+            similar to XMODEM / YMODEM. <E kind="software" src="votol" />
+        </li>
+        <li>
+            In a bench test, the blue adapter put nothing on the CAN bus after
+            <code>BLOOD</code>. It sent the letter C (<code>43</code>) about every
+            0.5 seconds, as a YMODEM receiver does to ask for a file, and
+            answered nothing else.
+        </li>
+        <li>
+            No file was sent. After unplugging the adapter and plugging it in
+            again, it worked as before.
+        </li>
+        <li>
+            It is not known if the file is for the adapter itself or is passed on
+            to the controller.
+        </li>
+        <li>
+            Seven controller programs that we read accept this command on their
+            own serial connector. In at least three, it turns the motor output off
+            and starts the update mode at once, even without a file. <E
+                kind="firmware"
+            />
+        </li>
+    </ul>
 
     <h3 id="other-commands">Other Commands</h3>
 
     <p>
-        These commands were not seen on a Metacycle. They are only known from <Link
+        <b>Don't send these to a vehicle.</b> They have the same form as the
+        others: the text, zeros, and the envelope. The descriptions are from <Link
             href="/software/#votol-studio">votol-studio</Link
         >, a rebuild of Votol's newer program EM_V60. <E
             kind="code"
             src="studio"
-        /> They have the same form as the others: the text, zeros, and the envelope.
-        What the controller answers isn't known. Nobody reports having tried them.
+        /> SWTCD and SWTUR are not from there.
     </p>
 
-    <DataTable label="Commands from votol-studio">
+    <p>
+        <b>The blue adapter that we tested didn't pass any of them on.</b> Others
+        could differ. In
+        a bench test, nothing went out on the CAN bus, no answer came, and the
+        adapter worked as before, also after plugging it in again. A controller
+        that is connected through its own serial connector could react
+        differently.
+    </p>
+
+    <DataTable label="Other commands">
         <thead>
             <tr>
                 <th scope="col">Text</th><th scope="col">Bytes</th><th
-                    scope="col">Description there</th
+                    scope="col">Description</th
                 >
             </tr>
         </thead>
@@ -1041,11 +1082,24 @@ const description =
             </tr>
             <tr>
                 <td>RSFSE</td><td><code>52 53 46 53 45</code></td>
-                <td><b>Factory reset, can't be undone.</b> See below</td>
+                <td>
+                    Factory reset, can't be undone. See <a href="#rsfse">below</a>
+                </td>
             </tr>
             <tr>
                 <td>SWTCE</td><td><code>53 57 54 43 45</code></td>
-                <td>"SW switch", in a factory menu. Meaning unknown. Don't send it</td>
+                <td>
+                    "SW switch", in a factory menu. A WeChat tool calls it "switch
+                    debug mode". Effect unknown
+                </td>
+            </tr>
+            <tr>
+                <td>SWTCD</td><td><code>53 57 54 43 44</code></td>
+                <td>No description, meaning unknown</td>
+            </tr>
+            <tr>
+                <td>SWTUR</td><td><code>53 57 54 55 52</code></td>
+                <td>No description, meaning unknown</td>
             </tr>
         </tbody>
     </DataTable>
@@ -1054,13 +1108,20 @@ const description =
 
     <Notice>
         <p>
-            <b>An untested last resort.</b> Restoring your own backup is always the
-            better way.
+            <b>Don't send it. The blue adapter that we tested ignored it,</b> see <a
+                href="#other-commands">above</a
+            >. Restore your own backup instead.
         </p>
         <ul>
             <li>
-                <b>It is known from one program only.</b> Nobody reports having tried
-                it. The answer and the effect are unknown.
+                <b>None of the nine controller programs that we read has a factory
+                reset.</b> Two (versions 30 and 94) don't have this command, and seven
+                that take commands over serial ignore it. <E kind="firmware" />
+            </li>
+            <li>
+                Another version could still know it on its own serial connector.
+                This wasn't tried. <E kind="guess" /> The rest of this list is for
+                that case.
             </li>
             <li>
                 <b>"Factory" is probably not Sondors.</b> Nobody knows which settings
@@ -1976,12 +2037,15 @@ const description =
             </tr>
             <tr>
                 <td><a href="#rsfse">RSFSE</a></td>
-                <td>Replaces settings, can't be undone</td>
+                <td>
+                    Would replace settings, can't be undone. The blue adapter that we
+                    tested ignored it
+                </td>
                 <td><E kind="code" src="studio" /></td>
             </tr>
             <tr>
                 <td><a href="#firmware">Firmware download</a></td>
-                <td>The controller can become unusable</td>
+                <td><b>The controller can become unusable</b></td>
                 <td><E kind="guess" /></td>
             </tr>
         </tbody>

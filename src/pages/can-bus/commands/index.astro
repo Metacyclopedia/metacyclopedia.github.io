@@ -189,8 +189,8 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                     <a href="#others">Everything else</a>
                 </td>
                 <td>
-                    <code>RESET</code> and <code>CLERR</code> have 1 frame, others
-                    aren't on the bus or unknown
+                    <code>RESET</code> and <code>CLERR</code> have 1 frame, the
+                    others aren't on the bus
                 </td>
                 <td>Unknown</td>
                 <td>Bench test of one cable</td>
@@ -1326,10 +1326,10 @@ ${frames('3ff   ', requestOnCan)}`}
     <h2 id="others">Commands Only Known on Serial</h2>
 
     <p>
-        <b>Nobody knows what a controller does with these on CAN.</b> "Bench
-        test" means that one USB cable was connected to a made-up controller. This
-        shows what the cable sends, and not what a controller does. Don't try to
-        build the others from the rules above. What they do is on the
+        "Bench test" means that one blue adapter was connected to a made-up
+        controller. This shows what the adapter sends, not what a controller
+        does, whether on CAN or on its own serial connector. Don't try to build the
+        commands without frames from the rules above. More about them is on the
         <Link href="/serial-protocol/#other-commands">serial page</Link>.
     </p>
 
@@ -1374,7 +1374,7 @@ ${frames('3ff   ', requestOnCan)}`}
                 <td>
                     Probably byte 10 of the
                     <a href="#show-request">live data request</a>.
-                    <E kind="guess" />
+                    <E kind="guess" /> The blue adapter passes it on (bench test)
                 </td>
                 <td>A wrong value stays, also after a restart</td>
             </tr>
@@ -1407,37 +1407,45 @@ ${frames('3ff   ', requestOnCan)}`}
                 <td>
                     Nothing on the bus; it restarts the cable itself (bench test)
                 </td>
-                <td>None known</td>
+                <td>The cable forgets the values it remembered</td>
             </tr>
             <tr>
                 <td>
                     <code>RSFSE</code>
                 </td>
                 <td>
-                    Factory reset. Known from one program, nobody reports having
-                    tried it
+                    Factory reset, according to votol-studio and a WeChat tool.
+                    <E kind="code" src="studio" />
                 </td>
-                <td>Unknown</td>
                 <td>
-                    <b>Can't be undone.</b> Could also replace the calibration.
-                    An untested last resort,
+                    Nothing on the bus, and no answer (bench test)
+                </td>
+                <td>
+                    <b>Don't send it.</b> One blue adapter ignored it. Where it
+                    works, it <b>can't be undone</b>,
                     <Link href="/serial-protocol/#rsfse">read this first</Link>
                 </td>
             </tr>
             <tr>
                 <td>
-                    <code>SWTCE</code>
+                    <code>SWTCE</code>, <code>SWTCD</code>, <code>SWTUR</code>
                 </td>
                 <td>Unknown</td>
-                <td>Unknown</td>
-                <td>Unknown, so don't send it</td>
+                <td>
+                    Nothing on the bus, and no answer (bench test)
+                </td>
+                <td>Unknown, so don't send them</td>
             </tr>
             <tr>
                 <td>
                     <code>BLOOD</code>
                 </td>
                 <td>Starts writing new firmware</td>
-                <td>Unknown</td>
+                <td>
+                    Nothing on the bus. The adapter
+                    <Link href="/serial-protocol/#firmware">asks for a file</Link>
+                    (bench test). What follows with a file is unknown
+                </td>
                 <td>
                     <b>Can make the controller unusable</b>
                 </td>
