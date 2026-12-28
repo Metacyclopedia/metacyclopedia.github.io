@@ -51,6 +51,47 @@ const description =
         >.
     </p>
 
+    <h2 id="other-programs">Other Programs</h2>
+
+    <h3 id="votol-studio">votol-studio</h3>
+
+    <p>
+        <Link href="https://github.com/Musabbarel/votol-studio">votol-studio</Link
+        > is a free program (GPL-3.0) by Ömer Musab Barel for Windows, macOS and Linux.
+        The project describes itself as a replacement for Votol's EM_V60. It reads
+        and writes the settings, makes backups, shows live data and records it. The
+        screens are in Turkish.
+    </p>
+
+    <ul>
+        <li>
+            <b>As far as we know, nobody has tried it on a Metacycle.</b>
+        </li>
+        <li>
+            <b>Use it only for reading for now.</b> It reads and writes the weak
+            flux value at byte 67. The programs of Votol that were disassembled read
+            byte 84 and write byte 67. A Metacycle has 3 at byte 67 and 10 at byte
+            84. So writing any setting with it could change this value from 10 to
+            3. <Link href="/serial-protocol/#weak-flux"
+                >What is known about this</Link
+            >.
+        </li>
+        <li>
+            It also has a button for a <Link href="/serial-protocol/#rsfse"
+                >factory reset</Link
+            >. Don't press it. Nobody reports having tried it.
+        </li>
+    </ul>
+
+    <h3 id="em-v60">EM_V60</h3>
+
+    <p>
+        This is a newer program from Votol. It was seen in a <Link
+            href="https://github.com/Ever17lab/votol">collection of Votol files</Link
+        > on GitHub, also in a version with Russian hints. It isn't offered here,
+        and we haven't examined or tried it.
+    </p>
+
     <h2>Disclaimer</h2>
 
     <p>
@@ -828,6 +869,14 @@ const description =
         Lines 16 and 17 are the calibration for the current and that's the end
         of the data in the first set of 17 bytes. The second set of 17 bytes
         starts with the max bus current on lines 18 and 19.
+    </p>
+
+    <p>
+        The weak flux value is on line 85, and also on line 68 when the software
+        saved the file. When it opens a file, it uses line 85. This comes from
+        the program code. See <Link href="/serial-protocol/#read-write"
+            >the differences between reading and writing</Link
+        >.
     </p>
 
     <p>
