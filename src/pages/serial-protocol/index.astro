@@ -810,8 +810,11 @@ const description =
         (<code>00 04 00 00</code>) has <a href="#hall-fault">another name here</a>.
         <code>00 00 02 00</code> came after every recorded write over CAN, although the
         settings were stored, and went away after a restart.
-        <E kind="metacycle" /> Bits that aren't in the list have no
-        known meaning.
+        <E kind="metacycle" /> The meanings of
+        <code>00 80 00 00</code> and <code>01 00 00 00</code> aren't certain,
+        because Votol's spreadsheet and the <Link href="/software/#wechat"
+            >WeChat mini apps</Link
+        > disagree. Bits that aren't in the list have no known meaning.
     </p>
 
     <DataTable label="Bits of the fault mask" isNarrow>
@@ -891,7 +894,9 @@ const description =
         function. <E kind="firmware" /> The <Link href="/software/#wechat"
             >WeChat mini apps</Link
         > call it "main contactor". It may mean that the relay was
-        already closed, for example because it is stuck. <E kind="guess" />
+        already closed, for example because it is stuck. <E kind="guess" /> We know
+        of no recording with this bit in live data, so it isn't known if a controller ever sends
+        it.
     </p>
 
     <h3 id="firmware">Firmware Download</h3>
