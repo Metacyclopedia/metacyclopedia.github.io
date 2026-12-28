@@ -65,7 +65,7 @@ const programs = [
         href: 'https://github.com/lolikawai210/votolloli-release',
         platforms: 'Android, iPhone (not in the App Store)',
         connection: 'Bluetooth',
-        does: 'Described only as a tuning tool',
+        does: 'A tuning tool, says its author. It can also upload a .bin file, probably firmware. Leave that alone',
         language: 'Not checked. The project page is partly Vietnamese',
         license: 'Closed, free, asks for donations',
         state: 'Version 1.1.9, November 2026',
@@ -74,9 +74,9 @@ const programs = [
         name: 'Samudra EV Link',
         href: 'https://play.google.com/store/apps/details?id=appinventor.ai_wsyuda.SAMUDRA_EV_CONTROLLER',
         platforms: 'Android',
-        connection: 'Not stated',
-        does: 'Changes settings',
-        language: 'Not checked',
+        connection: 'Cable or Bluetooth',
+        does: 'Changes settings, opens and saves settings files, shares settings online',
+        language: 'Not checked. The release notes are Indonesian',
         license: 'Closed, free to install',
         state: 'October 2026',
     },
@@ -88,7 +88,7 @@ const programs = [
         does: 'A dashboard with live data and trips. Can also change some settings',
         language: 'Not checked. The website is Indonesian',
         license: 'Closed. The Android app needs a paid license',
-        state: 'Version 1.0.53, September 2026',
+        state: 'September 2026',
     },
     {
         name: 'GuzziOnBoard',
@@ -249,13 +249,15 @@ const programs = [
             <b>As far as we know, nobody has tried it on a Metacycle.</b>
         </li>
         <li>
-            <b>Use it only for reading for now.</b> It writes the weak flux
-            value in another way than the programs of Votol, so writing any
-            setting with it could change this value without notice. <Link
+            <b>Use it only for reading for now.</b> By our own analysis,
+            Votol's programs read the weak flux value from one place and write
+            it to another. votol-studio and Votol Configurator use one place for
+            both. So writing any setting could change this value without notice.
+            This is not proven on a controller, and votol-studio says that it
+            sends the same data as EM_V60. <Link
                 href="/serial-protocol/#weak-flux"
                 >What is known about this</Link
-            >. The code of Votol Configurator, in the table above, does the
-            same.
+            >.
         </li>
         <li>
             It also has a button for a <Link href="/serial-protocol/#rsfse"
@@ -274,7 +276,7 @@ const programs = [
     <ul>
         <li>
             <b>The official VOTOL app</b> has a red diamond with a V as its logo.
-            It wants an account for some functions.
+            It wants an approved account before it writes settings.
         </li>
         <li>
             <b>Generic tools</b> are named <span lang="zh-Hans">蓝牙调试工具</span>
