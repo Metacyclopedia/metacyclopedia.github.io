@@ -702,9 +702,11 @@ const description =
             src="ever"
         /> A log of an EM-100S at 50 V shows 9 to 11 V at about 200 RPM with two
         decimals. <E kind="recorded" on="EM-100S" src="aio" /> A Metacycle
-        with its wheel off the ground sent 2057 at 830 RPM. With one decimal, that
+        with its wheel off the ground sent 2057 at 830 RPM.
+        <E kind="metacycle" /> With one decimal, that
         would be 205.7 V from a 76 V battery, which is impossible. With two, it is
-        20.57 V. <E kind="metacycle" /> For the amperage there is
+        20.57 V. It may also not be in volts at all. <E kind="guess" /> For the
+        amperage there is
         no evidence yet, only that the voltage has two. An earlier version of
         this page had one decimal for both.
         {/* TODO(owner): a firmware reading suggests the raw value may not be volts
@@ -738,8 +740,9 @@ const description =
     <p id="start-temperature">
         Right after turning on, a controller can send <code>92</code>, which is
         96° C. This probably isn't a real temperature, but a value from before the
-        first measurement. <E kind="guess" /> A Metacycle at about 0° C sent it on
-        the CAN bus during the first second. <E kind="metacycle" /> It was also seen in this
+        first measurement. <E kind="guess" /> A Metacycle at about 0° C sent the same 96° C in
+        its CAN broadcasts, as <code>88</code> and <code>60</code>, during the first
+        second. <E kind="metacycle" /> It was also seen in this
         message on one vehicle and in the <Link
             href="/can-bus/broadcasts/#100955A0">CAN broadcasts</Link
         > of another. <E kind="recorded" on="serial" src="lau" />
@@ -803,7 +806,11 @@ const description =
             >00 00 00 84</code
         > is <code>80</code> and <code>04</code>. The list is from <Link
             href="/Downloads/Fault Codes.xlsx">this spreadsheet</Link
-        >, which also says what to check. Bits that aren't in the list have no
+        >, which also says what to check. Only bit 18
+        (<code>00 04 00 00</code>) has <a href="#hall-fault">another name here</a>.
+        <code>00 00 02 00</code> came after every recorded write over CAN, although the
+        settings were stored, and went away after a restart.
+        <E kind="metacycle" /> Bits that aren't in the list have no
         known meaning.
     </p>
 

@@ -89,8 +89,9 @@ const description =
                 </td>
                 <td>Controller</td>
                 <td>Voltage, current, rpm, temperatures</td>
-                <td>61 ms</td>
+                <td>50 ms on a Metacycle, 61 ms on the 93 V bike</td>
                 <td>
+                    <E kind="metacycle" />
                     <E kind="recorded" on="93 V bike" src="nak" />
                 </td>
             </tr>
@@ -100,8 +101,9 @@ const description =
                 </td>
                 <td>Controller</td>
                 <td>Gear, rpm, current</td>
-                <td>61 ms</td>
+                <td>50 ms on a Metacycle, 61 ms on the 93 V bike</td>
                 <td>
+                    <E kind="metacycle" />
                     <E kind="recorded" on="93 V bike" src="nak" />
                 </td>
             </tr>
@@ -111,8 +113,9 @@ const description =
                 </td>
                 <td>Controller</td>
                 <td>Temperatures, throttle, faults</td>
-                <td>61 ms</td>
+                <td>50 ms on a Metacycle, 61 ms on the 93 V bike</td>
                 <td>
+                    <E kind="metacycle" />
                     <E kind="recorded" on="93 V bike" src="nak" />
                 </td>
             </tr>
@@ -122,8 +125,9 @@ const description =
                 </td>
                 <td>Controller</td>
                 <td>Mostly unknown</td>
-                <td>61 ms</td>
+                <td>50 ms on a Metacycle, 61 ms on the 93 V bike</td>
                 <td>
+                    <E kind="metacycle" />
                     <E kind="recorded" on="93 V bike" src="nak" />
                 </td>
             </tr>
@@ -131,16 +135,30 @@ const description =
                 <td>
                     <a href="#display"><code>1026105A</code></a>
                 </td>
-                <td>Display, probably</td>
+                <td>Display</td>
                 <td>Odometer, speed</td>
-                <td>250 ms</td>
+                <td>1 second on a Metacycle, 250 ms in a program</td>
                 <td>
+                    <E kind="metacycle" />
                     <E
                         kind="code"
                         on="MetaHack, for the Metacycle"
                         src="meta"
                     />
                     <E kind="code" on="Unu" src="lib" />
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="#battery-metacycle"
+                        ><code>10261051</code>, <code>10261101</code></a
+                    >
+                </td>
+                <td>Battery, probably</td>
+                <td>Mostly unknown</td>
+                <td>101 ms</td>
+                <td>
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
@@ -160,8 +178,9 @@ const description =
                 </td>
                 <td>Charger</td>
                 <td>Shows that it is there</td>
-                <td>About 500 ms</td>
+                <td>50 ms on a Metacycle, about 500 ms on the Fox R</td>
                 <td>
+                    <E kind="metacycle" />
                     <E kind="code" on="Fox R" src="zex" />
                 </td>
             </tr>
@@ -223,7 +242,9 @@ const description =
                 <td>
                     Voltage, current, rpm and temperatures, as in the table below.
                     The rpm is only about 0.84 of the rpm in the
-                    <Link href="/can-bus/commands/#show-answer">live data</Link>
+                    <Link href="/can-bus/commands/#show-answer">live data</Link>,
+                    and the controller temperature is 12 to 17 °C higher than
+                    there. The motor temperature is the same
                 </td>
             </tr>
             <tr>
@@ -241,7 +262,11 @@ const description =
             <tr>
                 <td><a href="#100855A0"><code>100855A0</code></a></td>
                 <td>50 ms</td>
-                <td>Byte 0 is <code>c2</code>. Byte 4 is twice the throttle</td>
+                <td>
+                    Byte 0 was mostly <code>c2</code>, but <code>c0</code> to
+                    <code>c5</code> were seen. It may depend on the gear
+                    <E kind="guess" />. Byte 4 is twice the throttle
+                </td>
             </tr>
             <tr>
                 <td><a href="#display"><code>1026105A</code></a></td>
@@ -263,7 +288,7 @@ const description =
                 <td><code>10261041</code></td>
                 <td>50 ms</td>
                 <td>
-                    Only while the charger is connected. First
+                    Only while charging. First
                     <code>02 12 71</code>, then <code>03 12</code> and a small
                     number, the rest is 0
                 </td>
@@ -276,7 +301,9 @@ const description =
             Horn, turn signals, hazard lights and headlight aren't on the bus.
         </li>
         <li>
-            After switching off, the controller sends for about 20 more seconds.
+            After switching off, the display stops at once and the controller
+            after about 6 seconds. <code>10261051</code> and
+            <code>10261101</code> go on for 20 seconds or longer.
         </li>
         <li>
             While it charges, the controller sends nothing, also when the vehicle
@@ -888,7 +915,8 @@ const description =
         have the same meaning. This was our reading of three programs together. A Metacycle fits:
         <code>40</code> park, <code>48</code> with the side stand down,
         <code>70</code> drive, <code>f0</code> sport, <code>50</code> reverse,
-        <code>72</code> drive with a brake. <E kind="metacycle" />
+        <code>72</code> drive with a brake. The kill switch sets the brake bit
+        too. <E kind="metacycle" />
     </p>
 
     <DataTable label="Bits of the gear byte">

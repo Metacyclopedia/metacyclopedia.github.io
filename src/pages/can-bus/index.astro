@@ -133,8 +133,8 @@ const description =
                 <b>Don't send</b> remote control, saving of the calibration, the
                 firmware command <code>BLOOD</code>, the unknown command
                 <code>SWTCE</code> or the factory reset <code>RSFSE</code> over
-                CAN. Nobody has shown how they look there or what they do, and
-                some can't be undone.
+                CAN. For most of them, nobody has shown how they look there or
+                what they do, and some can't be undone.
             </li>
             <li>
                 <b>
@@ -593,7 +593,7 @@ const description =
                     <E kind="metacycle" />
                 </td>
                 <td>
-                    <b>Eight were seen</b>, see
+                    <b>Eight with 29 bits were seen</b>, see
                     <Link href="/can-bus/broadcasts/#metacycle">the list</Link>
                     <E kind="metacycle" />
                 </td>
@@ -744,7 +744,7 @@ const description =
                 <td>
                     <E kind="software" src="votol" />
                     <br />
-                    Place on CAN: <E kind="guess" />
+                    Place on CAN: <E kind="metacycle" />
                 </td>
             </tr>
             <tr id="hazard-4">
@@ -805,7 +805,9 @@ const description =
                     The calibration and the weak flux value are at
                     <Link href="/can-bus/commands/#calibration">other places</Link>
                     in the CAN block than on serial. Send back everything that you don't understand
-                    exactly as you read it. The programs EMsport-SIA-1 and sport-9
+                    exactly as you read it, except for the
+                    <Link href="/can-bus/commands/#write-changes">bytes that the cable
+                    changes</Link> for a write. The programs EMsport-SIA-1 and sport-9
                     even <Link href="/serial-protocol/#rotation">invert the motor
                     rotation</Link> with every write
                 </td>
@@ -915,14 +917,18 @@ const description =
             Voltage, current, rpm and temperatures come 16 to 20 times a second by
             themselves. Only the complete faults and the state need a request,
             twice a second is enough.
-            <E kind="code" src="nak" />
+            <E kind="code" src="nak" /> On a Metacycle, the rpm in it is only about
+            0.84 of the rpm in the live data. <E kind="metacycle" />
         </li>
         <li>
             <b>Compare the temperatures.</b> They are sent with three different
             offsets: 50 in the live data, 40 in <code>100955A0</code>, none in
             <code>10261023</code>. All three gave the same 32 °C and 25 °C. If
-            yours don't agree, a formula is wrong.
-            <E kind="recorded" on="93 V bike" src="nak" />
+            yours differ by 10 or 40 or 50, a formula is probably wrong.
+            <E kind="recorded" on="93 V bike" src="nak" /> On a Metacycle, only
+            the motor temperature agreed. The controller temperature in the live
+            data was always 12 to 17 °C lower than in the broadcasts.
+            <E kind="metacycle" />
         </li>
         <li>
             <b>96 °C right after turning on probably isn't real.</b> See

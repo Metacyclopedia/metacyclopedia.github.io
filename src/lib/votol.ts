@@ -242,7 +242,7 @@ export interface Fault {
     name: string;
 }
 
-/** From the spreadsheet with fault codes. Bits that aren't here are unknown. */
+/** From the spreadsheet with fault codes, except 0x40000. Bits that aren't here are unknown. */
 export const faults: Fault[] = [
     { mask: 0x1, name: 'Brake is on. This is normal while braking' },
     { mask: 0x2, name: 'Overcurrent, found by the hardware' },

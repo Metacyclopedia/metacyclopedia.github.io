@@ -946,7 +946,10 @@ ${frames('3ff   ', requestOnCan)}`}
             <tr>
                 <td>0, model</td>
                 <td><code>14</code>, EM-100S</td>
-                <td><code>00</code> read, <code>2e</code> written</td>
+                <td>
+                    <code>00</code> read, <code>2e</code> written, and
+                    <code>2e</code> also read after a write until the restart
+                </td>
             </tr>
             <tr>
                 <td>13-16, calibration</td>
@@ -994,8 +997,8 @@ ${frames('3ff   ', requestOnCan)}`}
     <ul>
         <li>
             <b>So the block in MetaHack was probably written, not read.</b> It
-            has <code>2e</code> at 0 and <code>aa</code> in block byte 5, as in the
-            recorded writes. <E kind="guess" />
+            has <code>aa</code> in block byte 5. All recorded writes had it, and no
+            recorded reading did. <E kind="guess" />
         </li>
         <li>
             <b>The controller has its own order on CAN,</b> and the cable
@@ -1301,6 +1304,12 @@ ${frames('3ff   ', requestOnCan)}`}
         <li>
             Change only the bytes of the setting that the user changed. Keep all
             others, also those without a known meaning.
+        </li>
+        <li id="write-changes">
+            Do what the cable does before a write: set settings byte 0 to
+            <code>2e</code> and block bytes 4 to 7 to <code>00 aa 00 00</code>. All
+            recorded writes had this. <E kind="metacycle" /> What a controller does
+            with a write that doesn't is not known.
         </li>
         <li>Calculate the CRC and send the 17 frames in order.</li>
         <li>Read the block again and compare it.</li>
