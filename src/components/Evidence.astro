@@ -1,7 +1,7 @@
 ---
 // Says how a fact on the CAN pages is known. The legend is on /can-bus/#evidence.
 interface Props {
-    kind: 'metacycle' | 'recorded' | 'software' | 'code' | 'claim' | 'guess';
+    kind: 'metacycle' | 'recorded' | 'software' | 'firmware' | 'code' | 'claim' | 'guess';
     on?: string; // The vehicle or controller, or who claims it.
     src?: string; // Row of the table of sources: its id without "src-".
 }
@@ -10,6 +10,7 @@ const labels = {
     metacycle: 'Measured: Metacycle',
     recorded: 'Recorded elsewhere',
     software: 'Votol software',
+    firmware: 'Controller program',
     code: 'Code only',
     claim: 'Claim',
     guess: 'Guess',
@@ -73,6 +74,10 @@ const text = on ? `${labels[kind]}: ${on}` : labels[kind];
 
     .software {
         color: #5b2a86;
+    }
+
+    .firmware {
+        color: #00595f;
     }
 
     .code {

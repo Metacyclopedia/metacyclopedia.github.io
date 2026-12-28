@@ -849,23 +849,23 @@ const description =
             position of the motor. The controller sets the fault when it reads 0
             or 7, which means that all three lines are the same. It also sets it
             when the motor turns above a low speed and its direction can't be
-            told from the sensors. <E kind="code" />
+            told from the sensors. <E kind="firmware" />
         </li>
         <li>
             <b>Standing still:</b> the controller also checks for 0 and 7 while the
             motor stands still, so the fault can appear then. Standing still
-            isn't a cause by itself. <E kind="code" />
+            isn't a cause by itself. <E kind="firmware" />
         </li>
         <li>
             <b>What it does:</b> the controller switches the motor off and goes to
-            the "fault" state. <E kind="code" />
+            the "fault" state. <E kind="firmware" />
         </li>
         <li>
-            <b>What clears it:</b> when the motor stands still and the throttle is
+            <b>What clears it:</b> normally, when the motor stands still and the throttle is
             released, the controller clears the fault after a short wait. The live
             data keeps showing it until the motor starts again or the controller is
             restarted, so a fault that is shown can be an old one.
-            <E kind="code" />
+            <E kind="firmware" />
         </li>
         <li>
             <b>On a Metacycle:</b> the bit was not set in any of our recordings,
@@ -888,10 +888,10 @@ const description =
         the same advice as for bit 3. In both versions of the program, one place
         sets it: during the start, when the voltages before and after the main
         relay are almost the same. It only counts when a port has the main relay
-        function. <E kind="code" /> The <Link href="/software/#wechat"
+        function. <E kind="firmware" /> The <Link href="/software/#wechat"
             >WeChat mini apps</Link
-        > call it "main contactor". It probably means that the relay was closed too
-        early, for example because it is stuck. <E kind="guess" />
+        > call it "main contactor". It may mean that the relay was
+        already closed, for example because it is stuck. <E kind="guess" />
     </p>
 
     <h3 id="firmware">Firmware Download</h3>

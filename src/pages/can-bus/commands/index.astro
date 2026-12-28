@@ -985,7 +985,8 @@ ${frames('3ff   ', requestOnCan)}`}
     </DataTable>
 
     <p>
-        The same for reading and writing, except for byte 0.
+        The same for reading and writing, except for byte 0. Outside of the settings,
+        <a href="#write-changes">block bytes 4 to 7</a> differ too.
         <E kind="metacycle" /> The block in MetaHack agrees with all of this, and
         has <code>2e</code> at 0. <E
             kind="recorded"
@@ -1306,10 +1307,11 @@ ${frames('3ff   ', requestOnCan)}`}
             others, also those without a known meaning.
         </li>
         <li id="write-changes">
-            Do what the cable does before a write: set settings byte 0 to
+            Before a write to a Metacycle, the cable sets settings byte 0 to
             <code>2e</code> and block bytes 4 to 7 to <code>00 aa 00 00</code>. All
-            recorded writes had this. <E kind="metacycle" /> What a controller does
-            with a write that doesn't is not known.
+            recorded writes had this. <E kind="metacycle" /> It is not known
+            whether other controllers need the same values, or what happens
+            without them.
         </li>
         <li>Calculate the CRC and send the 17 frames in order.</li>
         <li>Read the block again and compare it.</li>
