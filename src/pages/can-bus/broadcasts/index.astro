@@ -20,15 +20,16 @@ const description =
     <p>
         Besides the <Link href="/can-bus/commands/">commands</Link>, there are
         messages on the <Link href="/can-bus/">CAN bus</Link> that nobody asked
-        for. All known ones have 29-bit IDs. The{' '}
+        for. All known ones have 29-bit IDs. The
         <Link href="/can-bus/#evidence">marks</Link> say how each fact is known.
     </p>
 
     <Notice>
         <p>
-            <b>It isn't known yet which of these exist on a Metacycle.</b>{' '}
+            <b>It isn't known yet which of these exist on a Metacycle.</b>
             Everything here is from other vehicles, or from the code of
-            programs. If you recorded your Metacycle's bus, please share it.
+            programs. You can help with a
+            <Link href="/can-bus/listening/">recording of your Metacycle</Link>.
         </p>
         <p>
             <b>Only listen to these messages. Never send them.</b> The real
@@ -43,16 +44,16 @@ const description =
             <a href="#ids">All IDs</a>
         </li>
         <li>
-            Family 1026:{' '}
-            <a href="#100955A0"><code>100955A0</code></a>,{' '}
-            <a href="#10261022"><code>10261022</code></a>,{' '}
-            <a href="#10261023"><code>10261023</code></a>,{' '}
-            <a href="#100855A0"><code>100855A0</code></a>,{' '}
+            Family 1026:
+            <a href="#100955A0"><code>100955A0</code></a>,
+            <a href="#10261022"><code>10261022</code></a>,
+            <a href="#10261023"><code>10261023</code></a>,
+            <a href="#100855A0"><code>100855A0</code></a>,
             <a href="#display"><code>1026105A</code></a>, <a href="#others">others</a>
         </li>
         <li>
-            Polytron Fox R: <a href="#fox-controller">controller</a>,{' '}
-            <a href="#fox-battery">battery</a>,{' '}
+            Polytron Fox R: <a href="#fox-controller">controller</a>,
+            <a href="#fox-battery">battery</a>,
             <a href="#fox-charger">charger</a>
         </li>
         <li>
@@ -61,14 +62,16 @@ const description =
     </ul>
 
     <p>
-        Bytes are counted from 0. "Low first" means that the low byte of a
+        Numbers in <code>this type</code> are hexadecimal, also the IDs. All
+        others are decimal. Bytes are counted from 0.
+        <Link href="/can-bus/#numbers">More about this</Link>. "Low first" means that the low byte of a
         16-bit number comes first: <code>a2 03</code> is <code>03a2</code> =
         930.
     </p>
 
     <h2 id="ids">All IDs</h2>
 
-    <DataTable label="IDs of all known broadcasts" width="44em">
+    <DataTable label="IDs of all known broadcasts">
         <thead>
             <tr>
                 <th scope="col">ID</th>
@@ -183,6 +186,17 @@ const description =
                     <E kind="code" on="Fox R" src="zex" />
                 </td>
             </tr>
+            <tr>
+                <td>
+                    <a href="#fox-charger"><code>1810D0F3</code>, <code>1811D0F3</code></a>
+                </td>
+                <td>Charger, probably</td>
+                <td>Voltage, current, state</td>
+                <td>Unknown</td>
+                <td>
+                    <E kind="code" on="Fox R" src="zex" />
+                </td>
+            </tr>
         </tbody>
     </DataTable>
 
@@ -190,7 +204,7 @@ const description =
 
     <p>
         Seen on an electric motorcycle with a Votol controller at 93 V (the
-        source doesn't name the vehicle).{' '}
+        source doesn't name the vehicle).
         <E kind="recorded" on="93 V bike" src="nak" /> The same IDs are in
         programs for the Unu scooter and for Bako vehicles.
         <E kind="code" on="Unu" src="lib" />
@@ -204,10 +218,10 @@ const description =
     </p>
 
     <p>
-        In the recording, each of the four controller IDs came every 61 ms on
-        average (49 to 72), about 10 ms apart. In a program for the Unu scooter,
-        it is 50 ms. A forum post says that the controller always sends these
-        messages and that they can't be turned off.{' '}
+        In the recording, each of the four controller IDs came every 61 ms on average, mostly 49 to 72 and once 12. The four come 5
+        to 10 ms after each other. <E kind="recorded" on="93 V bike" src="nak" /> In a program for the Unu scooter, it is 50 ms.
+        <E kind="code" on="Unu" src="lib" /> A forum post says that the controller always sends these
+        messages and that they can't be turned off.
         <E kind="claim" on="forum post" src="es" />
     </p>
 
@@ -233,7 +247,7 @@ const description =
                 <td>0-1</td>
                 <td>Voltage</td>
                 <td>0.1 V</td>
-                <td rowspan="5">
+                <td>
                     <E kind="recorded" on="93 V bike" src="nak" />
                 </td>
             </tr>
@@ -241,26 +255,39 @@ const description =
                 <td>2-3</td>
                 <td>Current, signed</td>
                 <td>0.1 A</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
             </tr>
             <tr>
                 <td>4-5</td>
                 <td>rpm, only the size. The direction isn't in it</td>
                 <td>1 rpm</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
             </tr>
             <tr>
                 <td>6</td>
                 <td>Controller temperature + 40</td>
                 <td>1 °C</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
             </tr>
             <tr>
                 <td>7</td>
                 <td>Motor temperature + 40</td>
                 <td>1 °C</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
             </tr>
         </tbody>
     </DataTable>
 
     <Frames
+        label="Recorded frames of 100955A0"
         text={`100955A0  a2 03 00 00 00 00 88 41
 100955A0  00 00 00 00 49 00 4c 41`}
     />
@@ -268,11 +295,12 @@ const description =
     <ul>
         <li>
             First: <code>03a2</code> = 930 = 93.0 V, 0 A, 0 rpm. <code>88</code>
-            = 136, minus 40 = 96 °C, which is{' '}
-            <Link href="/serial-protocol/#start-temperature">not real, but a start value</Link>. <code>41</code> = 65, minus 40 = 25 °C
+            = 136, minus 40 = 96 °C, which is
+            <Link href="/serial-protocol/#start-temperature">probably not real, but a start value</Link>
+            <E kind="guess" />. <code>41</code> = 65, minus 40 = 25 °C
         </li>
         <li>
-            Second: 0 V, because the calibration was wrong then (<Link href="/can-bus/#hazards">hazard 1</Link>). <code>0049</code> =
+            Second: 0 V, because the calibration was wrong then (<Link href="/can-bus/#hazard-1">hazard 1</Link>). <code>0049</code> =
             73 rpm. <code>4c</code> = 76, minus 40 = 36 °C
         </li>
     </ul>
@@ -302,7 +330,7 @@ const description =
             <tr>
                 <td>1</td>
                 <td>
-                    <a href="#gear">Gear byte</a>. <code>00</code> is park,{' '}
+                    <a href="#gear">Gear byte</a>. <code>00</code> is park,
                     <code>30</code> the low gear
                 </td>
                 <td></td>
@@ -327,6 +355,7 @@ const description =
                 <td>0.1 V</td>
                 <td>
                     <E kind="code" on="Unu" src="lib" />
+                    <E kind="code" on="Bako" src="bak" />
                 </td>
             </tr>
             <tr>
@@ -342,6 +371,7 @@ const description =
     </DataTable>
 
     <Frames
+        label="Recorded frames of 10261022"
         text={`10261022  00 30 49 00 00 00 00 00
 10261022  00 00 00 00 00 00 03 00`}
     />
@@ -424,8 +454,8 @@ const description =
             <tr>
                 <td>6</td>
                 <td>
-                    Faults, probably the lowest 8 bits of the{' '}
-                    <Link href="/serial-protocol/#show-response">fault mask</Link>. It was <code>04</code> while the live data had{' '}
+                    Faults, probably the lowest 8 bits of the
+                    <Link href="/serial-protocol/#faults">fault bits</Link>. It was <code>04</code> while the live data had
                     <code>00 00 00 04</code>. A program for the Unu scooter has
                     another list
                 </td>
@@ -446,12 +476,14 @@ const description =
     </DataTable>
 
     <p>
-        If the throttle is like this on a Metacycle, it would be useful: the{' '}
+        If the throttle is like this on a Metacycle, it would be useful: the
         <Link href="/serial-protocol/#show-response">live data</Link> doesn't
         have it.
     </p>
 
-    <Frames text={`10261023  22 19 00 01 64 00 04 00`} />
+    <Frames
+        label="Recorded frames of 10261023"
+        text={`10261023  22 19 00 01 64 00 04 00`} />
 
     <ul>
         <li>
@@ -478,7 +510,7 @@ const description =
                 <td>
                     Always <code>c0</code>
                 </td>
-                <td rowspan="4">
+                <td>
                     <E kind="recorded" on="93 V bike" src="nak" />
                 </td>
             </tr>
@@ -487,17 +519,17 @@ const description =
                 <td>
                     <code>1b</code> in park, <code>3a</code> in gear
                 </td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
             </tr>
             <tr>
                 <td>2-3</td>
                 <td>
                     Always <code>08 64</code>
                 </td>
-            </tr>
-            <tr>
-                <td>5-7</td>
                 <td>
-                    Always <code>00 01 40</code>
+                    <E kind="recorded" on="93 V bike" src="nak" />
                 </td>
             </tr>
             <tr>
@@ -510,14 +542,25 @@ const description =
                     <E kind="guess" />
                 </td>
             </tr>
+            <tr>
+                <td>5-7</td>
+                <td>
+                    Always <code>00 01 40</code>
+                </td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
         </tbody>
     </DataTable>
 
-    <Frames text={`100855A0  c0 3a 08 64 c8 00 01 40`} />
+    <Frames
+        label="Recorded frames of 100855A0"
+        text={`100855A0  c0 3a 08 64 c8 00 01 40`} />
 
     <ul>
         <li>
-            In gear, <code>c8</code> = 200, while the throttle in{' '}
+            In gear, <code>c8</code> = 200, while the throttle in
             <code>10261023</code> was at 100 %
         </li>
     </ul>
@@ -528,10 +571,10 @@ const description =
 
     <p>
         <b>The best candidate for a Metacycle,</b> because MetaHack listens to
-        it. The two programs don't agree about the contents:
+        it. The programs don't agree about the contents:
     </p>
 
-    <DataTable label="Bytes of 1026105A in two programs" width="40em">
+    <DataTable label="Bytes of 1026105A in two programs">
         <thead>
             <tr>
                 <th scope="col">Byte</th>
@@ -553,7 +596,10 @@ const description =
             <tr>
                 <td>5</td>
                 <td>Not used</td>
-                <td>Speed, 0 to 199 km/h</td>
+                <td>
+                    Speed, 0 to 199 km/h. A program for Bako vehicles reads the
+                    speed here too <E kind="code" on="Bako" src="bak" />
+                </td>
             </tr>
             <tr>
                 <th scope="row">Evidence</th>
@@ -561,8 +607,7 @@ const description =
                     <E kind="code" on="MetaHack" src="meta" />
                 </td>
                 <td>
-                    <E kind="code" on="Unu" src="lib" /> Its comments say that
-                    this message never came
+                    <E kind="code" on="Unu" src="lib" /> Its comments say that this message never came
                 </td>
             </tr>
         </tbody>
@@ -570,7 +615,7 @@ const description =
 
     <p>
         Both have a period of 250 ms. Most sources call the display the sender,
-        one says that it is the controller.{' '}
+        one says that it is the controller.
         <E kind="code" on="battery project" src="his" /> On a Metacycle, this is
         easy to check: compare it with the numbers on the display.
     </p>
@@ -581,7 +626,7 @@ const description =
         <li>
             <code>10262001</code>: every 100 ms from the computer of the vehicle
             to the controller. The source has only the ID, the name and the
-            period. It could be a message with commands.{' '}
+            period. It could be a message with commands.
             <E kind="code" on="Unu" src="lib" />
         </li>
         <li>
@@ -597,7 +642,7 @@ const description =
     <p>
         A motorcycle with a Votol controller and a battery of 23 cells. All
         facts are from one program, which others copied. It doesn't publish
-        complete frames, so there are no examples.{' '}
+        complete frames, so there are no examples.
         <E kind="code" on="Fox R" src="zex" />
     </p>
 
@@ -605,7 +650,7 @@ const description =
         <code>0A010810</code>: Controller
     </h3>
 
-    <DataTable label="Bytes of 0A010810" width="18em">
+    <DataTable label="Bytes of 0A010810">
         <thead>
             <tr>
                 <th scope="col">Byte</th>
@@ -650,7 +695,7 @@ const description =
         All 16-bit numbers are <b>high first</b> here.
     </p>
 
-    <DataTable label="Messages of the Fox R battery" width="24em">
+    <DataTable label="Messages of the Fox R battery">
         <thead>
             <tr>
                 <th scope="col">ID</th>
@@ -745,14 +790,14 @@ const description =
 
     <p>
         Byte 1 of <code>10261022</code> and of <code>0A010810</code> seems to
-        have the same meaning. This is our reading of three programs together.{' '}
+        have the same meaning. This is our reading of three programs together.
         <E kind="guess" />
     </p>
 
-    <DataTable label="Bits of the gear byte" width="40em">
+    <DataTable label="Bits of the gear byte">
         <thead>
             <tr>
-                <th scope="col">Bits</th>
+                <th scope="col">Bits (mask)</th>
                 <th scope="col">Meaning</th>
                 <th scope="col">Support</th>
             </tr>
@@ -762,7 +807,10 @@ const description =
                 <td>
                     <code>c0</code>
                 </td>
-                <td>Gear: 0 low, 1 middle, 2 high, 3 sport</td>
+                <td>
+                    Gear: <code>00</code> low, <code>40</code> middle,
+                    <code>80</code> high, <code>c0</code> sport
+                </td>
                 <td>
                     <E kind="code" src="nak" />
                     <E kind="code" on="Fox R" src="zex" />
@@ -772,9 +820,12 @@ const description =
                 <td>
                     <code>30</code>
                 </td>
-                <td>0 park, 1 reverse, 3 forward</td>
                 <td>
-                    Park and forward:{' '}
+                    <code>00</code> park, <code>10</code> reverse,
+                    <code>30</code> forward
+                </td>
+                <td>
+                    Park and forward:
                     <E kind="recorded" on="93 V bike" src="nak" />
                     <br />
                     Reverse: <E kind="code" on="Fox R" src="zex" />
@@ -821,12 +872,12 @@ const description =
     </DataTable>
 
     <p>
-        Example: <code>b2</code> is <code>80</code> + <code>30</code> +{' '}
+        Example: <code>b2</code> is <code>80</code> + <code>30</code> +
         <code>02</code>, so high gear, forward, brake.
     </p>
 
     <p>
-        This is <b>not</b> the same as the{' '}
+        This is <b>not</b> the same as the
         <Link href="/serial-protocol/#show-response">gear bits of the live data</Link>.
     </p>
 </DefaultLayout>

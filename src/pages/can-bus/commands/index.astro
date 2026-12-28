@@ -6,8 +6,10 @@ import Frames from '@/components/Frames.astro';
 import Link from '@/components/Link.astro';
 import Notice from '@/components/Notice.astro';
 import {
+    answerToCan,
     crc16,
-    metacycleSettings,
+        metacycleSettings,
+    parseHex,
     settings,
     showRequest,
     showToCan,
@@ -20,6 +22,13 @@ const description =
 
 const request = showRequest({ weakFlux: 10, voltage: 1490, current: 81 });
 const requestOnCan = showToCan(request);
+const frames = (id: string, bytes: number[]) =>
+    Array.from({ length: bytes.length / 8 }, (_, i) =>
+        `${id}  ${toHex(bytes.slice(i * 8, i * 8 + 8))}`,
+    ).join('\n');
+const parkedAnswer = parseHex(
+    'c0 14 0d 59 42 03 03 00 00 00 00 00 00 00 00 00 32 32 00 00 49 00 8b 0d',
+);
 
 // The settings start at byte 12 of the block.
 const start = 12;
@@ -38,7 +47,8 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
     name,
     isWord,
     serial: range(first, last),
-    page: `${Math.floor(first / 17) + 1}, ${range((first % 17) + 5, (last % 17) + 5)}`,
+    page: Math.floor(first / 17) + 1,
+    byte: `${range((first % 17) + 5, (last % 17) + 5)}`,
     block: range(first + start, last + start),
     frame: first === last ? place(first) : `${place(first)} to ${place(last)}`,
     serialHex: toHex(metacycleSettings.slice(first, last + 1)),
@@ -54,8 +64,8 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
     urlFragment="can-bus/commands/"
 >
     <p>
-        This is how the commands of the{' '}
-        <Link href="/serial-protocol/">serial protocol</Link> look on the{' '}
+        This is how the commands of the
+        <Link href="/serial-protocol/">serial protocol</Link> look on the
         <Link href="/can-bus/">CAN bus</Link>. The meaning of the values is on
         the serial page. The <Link href="/can-bus/#evidence">marks</Link> say
         how each fact is known.
@@ -82,16 +92,17 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
             <a href="#rules">From serial to CAN</a>
         </li>
         <li>
-            <a href="#show">Live data (SHOW)</a>
+            <a href="#show">Live data (SHOW)</a>,
+            <a href="#receiving">receiving an answer</a>
         </li>
         <li>
             <a href="#read">Reading settings (LDGET)</a>
         </li>
         <li>
-            <a href="#block">The settings block</a>,{' '}
-            <a href="#positions">all positions</a>,{' '}
-            <a href="#calibration">where the calibration goes</a>,{' '}
-            <a href="#weak-flux">where the weak flux value goes</a>,{' '}
+            <a href="#block">The settings block</a>,
+            <a href="#positions">all positions</a>,
+            <a href="#calibration">where the calibration goes</a>,
+            <a href="#weak-flux">where the weak flux value goes</a>,
             <a href="#crc">CRC and example</a>
         </li>
         <li>
@@ -103,16 +114,18 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
     </ul>
 
     <p>
-        Bytes are counted from 0. "CAN byte 9" is the tenth byte of a whole
-        message, so byte 1 of its second frame.
+        Numbers in <code>this type</code> are hexadecimal, also the IDs. All
+        others are decimal. Bytes are counted from 0, frames from 1. "CAN byte 9"
+        is the tenth byte of a whole message. That is byte 1 of its second frame,
+        which is written 2.1. <Link href="/can-bus/#numbers">More about
+        this</Link>. Rows without a mark repeat a fact that is marked in its own
+        section.
     </p>
 
     <h2 id="overview">Overview</h2>
 
     <DataTable
-        label="Commands and what is known about them over CAN"
-        width="46em"
-    >
+        label="Commands and what is known about them over CAN">
         <thead>
             <tr>
                 <th scope="col">Command</th>
@@ -195,7 +208,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
         </li>
         <li>
             Every message starts with <code>&lt;type&gt; 55 aa aa</code>. All
-            its frames have 8 bytes, and there is no frame number.{' '}
+            its frames have 8 bytes, and there is no frame number.
             <E kind="recorded" on="EM260" src="ban" />
         </li>
         <li>
@@ -212,7 +225,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
 
     <h3 id="first-byte">The First Byte</h3>
 
-    <DataTable label="Meaning of the first byte" width="34em">
+    <DataTable label="Meaning of the first byte">
         <thead>
             <tr>
                 <th scope="col">Byte</th>
@@ -258,7 +271,8 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>
                     <code>0e</code>
                 </td>
-                <td colspan="2">
+                <td>Not on the bus</td>
+                <td>
                     Not on the bus. MetaHack marks display messages with it on
                     Bluetooth
                 </td>
@@ -319,7 +333,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
 
     <h2 id="show">Live Data (SHOW)</h2>
 
-    <DataTable label="Summary of the live data command" width="20em">
+    <DataTable label="Summary of the live data command">
         <tbody>
             <tr>
                 <th scope="row">Purpose</th>
@@ -345,8 +359,9 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                     The 3 frames come within 2 ms, and a request every 60 ms was
                     answered. <E kind="recorded" on="93 V bike" src="nak" />
                     <br />
-                    Through the USB cable, an answer takes 8 to 16 ms, usually
-                    11, once 103. <E kind="metacycle" />
+                    Through the USB cable, an answer mostly takes 8 to 18 ms. The
+                    first one after reading the settings takes 84 to 103 ms.
+                    <E kind="metacycle" />
                 </td>
             </tr>
             <tr>
@@ -357,23 +372,36 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <th scope="row">Hazard</th>
                 <td>
                     <b>High.</b> Wrong calibration values, remote control and
-                    saving are only one byte away. See{' '}
-                    <Link href="/can-bus/#hazards">hazards 1 to 4</Link>
+                    saving are only one byte away. See
+                    <Link href="/can-bus/#hazard-1">hazards 1 to 4</Link>
                 </td>
             </tr>
         </tbody>
     </DataTable>
 
+    <Notice>
+        <p>
+            <b>
+                You can only build this request after you read the settings of the
+                same controller with the USB cable.</b>
+            It needs three calibration values. Nobody has recorded yet how the
+            settings are read over CAN, and nobody knows where one of the values,
+            the weak flux calibration, is in such a reading. So don't build a
+            request from settings that were read over CAN, until you compared
+            them with a reading through the cable.
+        </p>
+    </Notice>
+
     <h3 id="show-request">Request</h3>
 
     <p>
-        It is <code>09 55 aa aa</code> and then the bytes 11 to 22 of the{' '}
+        It is <code>09 55 aa aa</code> and then the bytes 11 to 22 of the
         <Link href="/serial-protocol/#show-request">serial SHOW request</Link>.
-        So CAN byte = serial byte - 7.{' '}
+        So CAN byte = serial byte - 7.
         <E kind="recorded" on="EM260" src="ban" />
     </p>
 
-    <DataTable label="Bytes of the live data request" width="44em">
+    <DataTable label="Bytes of the live data request">
         <thead>
             <tr>
                 <th scope="col">CAN byte</th>
@@ -403,24 +431,22 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>5</td>
                 <td>12</td>
                 <td>
-                    <code>aa</code> = local control. Always send this
+                    <code>aa</code> = local control. Always send this.
+                    <b><code>55</code> = remote control</b>
                 </td>
-                <td>
-                    <b>
-                        <code>55</code> = remote control, the motor can turn</b>
-                </td>
+                <td><b>With <code>55</code>, the motor can turn</b></td>
             </tr>
             <tr>
                 <td>6-7</td>
                 <td>13-14</td>
-                <td>Throttle for remote control. Always 0</td>
+                <td>Throttle for remote control. Always send 0</td>
                 <td>See byte 5</td>
             </tr>
             <tr>
                 <td>8</td>
                 <td>15</td>
                 <td>
-                    0 = battery values, <code>08</code> = axis currents,{' '}
+                    <code>00</code> = battery values, <code>08</code> = axis currents,
                     <code>10</code> = axis voltages
                 </td>
                 <td>
@@ -432,20 +458,26 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>9</td>
                 <td>16</td>
                 <td>
-                    Weak flux calibration, on serial from{' '}
+                    Weak flux calibration. Over serial, it is read from
                     <Link href="/serial-protocol/#config-settings-5">settings byte 84</Link>
+                    of this controller. <b>In a CAN reading, nobody knows its
+                    place</b>, see <a href="#weak-flux">below</a>
                 </td>
-                <td>Used at once</td>
+                <td>
+                    Probably used at once. Don't send a request with a value from
+                    a CAN reading
+                </td>
             </tr>
             <tr>
                 <td>10</td>
                 <td>17</td>
                 <td>
-                    <code>aa</code>. Always send this
+                    <code>aa</code> = normal. Always send this.
+                    <b><code>55</code> = probably save the calibration</b>
                 </td>
                 <td>
-                    <b>
-                        <code>55</code> probably stores the calibration</b>
+                    <b>With <code>55</code>, a wrong value probably stays</b>, also
+                    after a restart
                 </td>
             </tr>
             <tr>
@@ -471,7 +503,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
 
     <p>
         Meaning of the bytes: <E kind="software" src="votol" />. That the
-        voltage and current calibration are used at once:{' '}
+        voltage and current calibration are used at once:
         <E kind="recorded" on="93 V bike" src="nak" />. That the weak flux value
         is as well: <E kind="guess" />
     </p>
@@ -481,45 +513,50 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
     <p>
         <b>EM260.</b> Voltage calibration <code>05 dc</code> = 1500, current
         calibration
-        <code>00 1a</code> = 26. <E kind="recorded" on="EM260" src="ban" />
+        <code>00 1a</code> = 26. <b>Wrong for every other controller.</b> The
+        second frame was recorded. The first one is from a forum, and is the same
+        for all controllers. <E kind="recorded" on="EM260" src="ban" />
     </p>
 
     <Frames
+        label="Recorded request, EM260"
         text={`3ff  09 55 aa aa 00 aa 00 00
 3ff  00 18 aa 05 dc 00 1a 07`}
     />
 
     <p>
         <b>Metacycle.</b> Calculated from the serial request that was captured.
-        Only right for a controller with exactly this calibration.{' '}
+        <b>Wrong for every other controller,</b> also for other Metacycles.
         <E kind="guess" />
     </p>
 
     <Frames
+        label="Calculated request of a Metacycle, on serial and on CAN"
         text={`serial  ${toHex(request)}
-3ff     ${toHex(requestOnCan.slice(0, 8))}
-3ff     ${toHex(requestOnCan.slice(8))}`}
+${frames('3ff   ', requestOnCan)}`}
     />
 
     <p>
         To calculate the last byte yourself: the XOR of the bytes that aren't on
-        the bus (<code>c9 14 02 53 48 4f 57</code>, then zeros) is{' '}
+        the bus (<code>c9 14 02 53 48 4f 57</code>, then zeros) is
         <code>dc</code>. Then go on with the bytes from CAN byte 4 that aren't
-        0: <code>aa</code>, <code>0a</code>, <code>aa</code>, <code>05</code>,{' '}
-        <code>d2</code>, <code>51</code>. The result is <code>50</code>.
+        0: <code>aa</code>, <code>0a</code>, <code>aa</code>, <code>05</code>,
+        <code>d2</code>, <code>51</code>. The result is <code>50</code>. This is for channel A, because
+        <code>4f</code> stands for the channel. What to use for the other
+        channels isn't known, and also not if the controller checks this byte.
     </p>
 
     <h3 id="show-answer">Answer</h3>
 
     <p>
-        It is <code>09 55 aa aa</code> and then the bytes 2 to 21 of the{' '}
+        It is <code>09 55 aa aa</code> and then the bytes 2 to 21 of the
         <Link href="/serial-protocol/#show-response">serial answer</Link>. So
         CAN byte = serial byte + 2. <E kind="recorded" on="EM260" src="ban" />
         <E kind="recorded" on="93 V bike" src="nak" /> 16-bit values have the
         high byte first.
     </p>
 
-    <DataTable label="Bytes of the live data answer" width="40em">
+    <DataTable label="Bytes of the live data answer">
         <thead>
             <tr>
                 <th scope="col">CAN byte</th>
@@ -542,7 +579,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>1.4 to 1.6</td>
                 <td>2-4</td>
                 <td>
-                    0 in all recordings. On serial, there is{' '}
+                    0 in all recordings. On serial, there is
                     <code>0d 59 42</code>, so the cable adds that
                 </td>
             </tr>
@@ -568,7 +605,10 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>12-15</td>
                 <td>2.4 to 2.7</td>
                 <td>10-13</td>
-                <td>Faults, 32 bits, high byte first</td>
+                <td>
+                    <Link href="/serial-protocol/#faults">Faults</Link>, 32 bits,
+                    high byte first
+                </td>
             </tr>
             <tr>
                 <td>16-17</td>
@@ -582,13 +622,13 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>18</td>
                 <td>3.2</td>
                 <td>16</td>
-                <td>Controller temperature + 50</td>
+                <td>Controller temperature in °C + 50</td>
             </tr>
             <tr>
                 <td>19</td>
                 <td>3.3</td>
                 <td>17</td>
-                <td>Motor temperature + 50</td>
+                <td>Motor temperature in °C + 50</td>
             </tr>
             <tr>
                 <td>20-21</td>
@@ -600,31 +640,38 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>22</td>
                 <td>3.6</td>
                 <td>20</td>
-                <td>Gear and flags</td>
+                <td>
+                    Gear and flags, see the
+                    <Link href="/serial-protocol/#gear-flags">serial page</Link>
+                </td>
             </tr>
             <tr>
                 <td>23</td>
                 <td>3.7</td>
                 <td>21</td>
-                <td>State, 0 to 7</td>
+                <td>
+                    State, 0 to 7, see the
+                    <Link href="/serial-protocol/#gear-flags">serial page</Link>
+                </td>
             </tr>
         </tbody>
     </DataTable>
 
     <p>
         Meaning of the values: <E kind="metacycle" /> through the cable, see the
-        serial page. rpm with a sign:{' '}
+        serial page. rpm with a sign:
         <E kind="recorded" on="93 V bike" src="nak" />
     </p>
 
     <h4>Examples</h4>
 
     <p>
-        <b>EM260 on a workbench</b>, without a motor.{' '}
+        <b>EM260 on a workbench</b>, without a motor.
         <E kind="recorded" on="EM260" src="ban" />
     </p>
 
     <Frames
+        label="Recorded answer, EM260 on a workbench"
         text={`3fe  09 55 aa aa 00 00 00 01
 3fe  27 00 01 00 00 00 00 84
 3fe  00 00 4a f0 00 00 01 07`}
@@ -651,6 +698,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
     </p>
 
     <Frames
+        label="Recorded answer, motor turned by hand"
         text={`3fe  09 55 aa aa 00 00 00 00
 3fe  00 00 00 00 00 00 00 04
 3fe  ff c5 52 4b 00 00 00 07`}
@@ -671,20 +719,60 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
     </ul>
 
     <p>
-        <b>Parked Metacycle</b>, calculated from the captured serial answer{' '}
+        <b>Parked Metacycle</b>, calculated from the captured serial answer
         <code>c0 14 0d 59 42 03 03 …</code>: 77.1 V, 0 A, 0 °C, middle gear,
         park, side stand. <E kind="guess" />
     </p>
 
     <Frames
-        text={`3fe  09 55 aa aa 00 00 00 03
-3fe  03 00 00 00 00 00 00 00
-3fe  00 00 32 32 00 00 49 00`}
+        label="Calculated answer of a parked Metacycle"
+        text={frames('3fe', answerToCan(parkedAnswer))}
     />
+
+    <h3 id="receiving">Receiving an Answer</h3>
+
+    <p>
+        This is the same for live data and for settings. The frames have no
+        numbers, so a program has to count them.
+    </p>
+
+    <ol>
+        <li>
+            Look only at frames with the ID <code>3fe</code>. Broadcasts come in
+            between. <E kind="recorded" on="93 V bike" src="nak" />
+        </li>
+        <li>
+            Start with a frame that begins with <code>09 55 aa aa</code> (live
+            data, 3 frames) or <code>07 55 aa aa</code> (settings, 17 frames).
+            Ignore everything before it.
+            <E kind="code" src="nak" />
+        </li>
+        <li>
+            Add the next frames from <code>3fe</code> in the order in which they
+            come, until the message is complete. Don't look for a new start in
+            between, because the data could have the same bytes.
+            <E kind="guess" />
+        </li>
+        <li>
+            <b>Give up after some time</b> and throw away what you have. For live
+            data, 250 ms leaves enough room for the 103 ms that were seen through
+            the cable. For settings, use 1 second. <E kind="guess" />
+        </li>
+        <li>
+            Check the message. For settings, the CRC has to be right and the
+            block may not be all zeros. Live data has no checksum of its own, so
+            check that the values are possible.
+        </li>
+        <li>
+            <b>Only one request at a time.</b> Don't ask for live data while a
+            settings block arrives. Nobody knows if the controller would mix both
+            answers. <E kind="guess" />
+        </li>
+    </ol>
 
     <h2 id="read">Reading Settings (LDGET)</h2>
 
-    <DataTable label="Summary of the read command" width="20em">
+    <DataTable label="Summary of the read command">
         <tbody>
             <tr>
                 <th scope="row">Purpose</th>
@@ -693,7 +781,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
             <tr>
                 <th scope="row">Request</th>
                 <td>
-                    1 frame to <code>3ff</code>:{' '}
+                    1 frame to <code>3ff</code>:
                     <code>0a 55 aa aa 00 00 00 00</code>
                     <br />
                     <E kind="code" src="nak" />
@@ -702,7 +790,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
             <tr>
                 <th scope="row">Answer</th>
                 <td>
-                    17 frames from <code>3fe</code>, the{' '}
+                    17 frames from <code>3fe</code>, the
                     <a href="#block">settings block</a>
                 </td>
             </tr>
@@ -714,7 +802,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                     <br />
                     Through the USB cable, the first page comes after 34 to 38
                     ms, or about 108 ms when the settings were read just before.
-                    The next pages follow every 100 to 104 ms.{' '}
+                    The next pages follow every 100 to 104 ms.
                     <E kind="metacycle" />
                 </td>
             </tr>
@@ -729,21 +817,25 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
             <tr>
                 <th scope="row">Hazard</th>
                 <td>
-                    Low by design, but{' '}
-                    <b>
-                        never mix up <code>0a</code> and <code>07</code></b>, which writes. Only at 0 rpm
+                    Probably low, but <b>not proven</b>. One document says that
+                    <code>0a</code> writes. So record what the USB cable sends
+                    before you send this yourself.
+                    <b>Never mix up <code>0a</code> and <code>07</code></b>, see
+                    <Link href="/can-bus/#hazard-5">hazard 5</Link>. Only at 0 rpm
                 </td>
             </tr>
         </tbody>
     </DataTable>
 
     <p>
-        <b>Nobody has published a recording of this request with its answer.</b>{' '}
+        <b>Nobody has published a recording of this request with its answer.</b>
         One program has the exact bytes, but its public tests only use a
-        simulated controller. The source code of MetaHack confirms the first
-        byte.
-        <E kind="code" on="MetaHack" src="meta" /> The best way to be sure is to
-        record what the USB cable sends.
+        simulated controller. The source code of MetaHack has the same first byte.
+        <E kind="code" on="MetaHack" src="meta" /> But the author of the first
+        program knew MetaHack's code, so <b>this may be only one source</b>. The
+        best way to be sure is to
+        <Link href="/can-bus/listening/#step-5">record what the USB cable
+        sends</Link>.
     </p>
 
     <h2 id="block">The Settings Block</h2>
@@ -752,13 +844,14 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
         136 bytes in 17 frames, for reading and for writing. The only known
         block with real values is in the source code of MetaHack. Its CRC is
         right, although the program had no CRC code when it was published. So it
-        was probably recorded and not invented.{' '}
-        <b>If it was read or written isn't known.</b> Most of its settings are
-        the same as those of a Metacycle.
+        was probably recorded and not invented.
+        <b>If it was read or written isn't known.</b> 103 of its 119 settings are
+        the same as in the samples on the serial page.
+        <a href="#other-bytes">Some of the others</a> are surprising.
         <E kind="recorded" on="block in MetaHack" src="meta" />
     </p>
 
-    <DataTable label="Structure of the settings block" width="40em">
+    <DataTable label="Structure of the settings block">
         <thead>
             <tr>
                 <th scope="col">Block byte</th>
@@ -780,7 +873,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                     <code>00 aa 00 00</code>
                 </td>
                 <td>
-                    Looks like the bytes 4 to 7 of the live data request, where{' '}
+                    Looks like the bytes 4 to 7 of the live data request, where
                     <code>aa</code> is local control. <E kind="guess" />
                 </td>
             </tr>
@@ -790,8 +883,8 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                     <code>37 5a</code>
                 </td>
                 <td>
-                    Unknown. MetaHack's simulated controller sends{' '}
-                    <code>37 55</code>, so perhaps it depends on the direction.{' '}
+                    Unknown. MetaHack's simulated controller sends
+                    <code>37 55</code>, so perhaps it depends on the direction.
                     <E kind="guess" />
                 </td>
             </tr>
@@ -800,7 +893,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>
                     <code>00 00</code>
                 </td>
-                <td>Unknown</td>
+                <td>Unknown, only seen in this block</td>
             </tr>
             <tr>
                 <td>12-130</td>
@@ -824,7 +917,86 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
         </tbody>
     </DataTable>
 
+    <h3 id="other-bytes">What Is Different in the Known Block</h3>
+
+    <DataTable label="Bytes that differ between a Metacycle on serial and the known CAN block">
+        <thead>
+            <tr>
+                <th scope="col">Setting</th>
+                <th scope="col">Metacycle, read on serial</th>
+                <th scope="col">Block in MetaHack</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0, model</td>
+                <td><code>14</code>, EM-100S</td>
+                <td><code>2e</code>, not a known model</td>
+            </tr>
+            <tr>
+                <td>13-16, calibration</td>
+                <td><code>05 d2 00 51</code></td>
+                <td><code>00 00 00 00</code></td>
+            </tr>
+            <tr>
+                <td>49, 50, software and hardware version</td>
+                <td><code>e8 71</code></td>
+                <td><code>00 00</code></td>
+            </tr>
+            <tr>
+                <td>67</td>
+                <td>3, unknown</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <td>84, weak flux when read</td>
+                <td>10</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>101, CAN channel and speed</td>
+                <td><code>20</code>, channel A, 250k</td>
+                <td><code>00</code>, would be channel A, 1M</td>
+            </tr>
+            <tr>
+                <td>112-115</td>
+                <td>Leftovers or zeros</td>
+                <td><code>51 00 d2 05</code>, the calibration</td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <p>
+        Metacycle: <E kind="metacycle" />. Block:
+        <E kind="recorded" on="block in MetaHack" src="meta" />. There are two
+        explanations. <E kind="guess" />
+    </p>
+
+    <ul>
+        <li>
+            <b>It is a block that is written.</b> The weak flux value is at 67,
+            the versions are missing, and the block bytes 4 to 7 are those of a
+            request. But the original programs also send the old value at 84, and
+            here it is 0. So it isn't just the serial message in another form.
+        </li>
+        <li>
+            <b>The controller has its own order on CAN,</b> and the cable
+            translates it.
+        </li>
+    </ul>
+
+    <p>
+        MetaHack's own test mode doesn't decide this. It gives the same block
+        back for reading and for writing.
+    </p>
+
     <h3 id="positions">All Positions</h3>
+
+    <p>
+        <b>The column "On CAN" is probably wrong for some bytes.</b> The only
+        known block has other values at 0, 13 to 16, 49, 50, 67, 84, 101 and 112
+        to 115, see <a href="#other-bytes">above</a>.
+    </p>
 
     <ul>
         <li>
@@ -832,24 +1004,24 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
             of an INI file, minus 1.
         </li>
         <li>
-            <b>Serial:</b> page and byte in the 24-byte message. <b>Block:</b>{' '}
+            <b>Serial:</b> page and byte in the 24-byte message. <b>Block:</b>
             byte in the 136 bytes. <b>Frame.byte:</b> where it is on the bus,
             the first frame is 1.
         </li>
         <li>
-            <b>Values:</b> read from a Metacycle through the cable{' '}
-            <E kind="metacycle" />, and the same for CAN, calculated.{' '}
+            <b>Values:</b> read from a Metacycle through the cable
+            <E kind="metacycle" />, and the same for CAN, calculated.
             <E kind="guess" /> Yours are different.
         </li>
         <li>
-            Which values have the low byte first:{' '}
+            Which values have the low byte first:
             <E kind="code" on="MetaHack" src="meta" />
-            <E kind="code" src="nak" />, two lists that were made separately and
-            agree.
+            <E kind="code" src="nak" />, two programs, which agree except for 112 to 115. votol-monitor
+            swaps these too.
         </li>
     </ul>
 
-    <DataTable label="Positions of all settings on serial and CAN" width="48em">
+    <DataTable label="Positions of all settings on serial and CAN" scroll="48em">
         <thead>
             <tr>
                 <th scope="col">Setting</th>
@@ -864,7 +1036,9 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
         <tbody>
             {rows.map(row => (<tr>
                     <td>{row.serial}</td>
-                    <td>{row.page}</td>
+                    <td>
+                    <Link href={`/serial-protocol/#config-settings-${row.page}`}>{row.page}</Link>, {row.byte}
+                </td>
                     <td>{row.block}</td>
                     <td>{row.frame}</td>
                     <td>{row.name}</td>
@@ -887,7 +1061,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
         everywhere. This matters, because a live data request needs it.
     </p>
 
-    <DataTable label="Places of the calibration" width="42em">
+    <DataTable label="Places of the calibration">
         <thead>
             <tr>
                 <th scope="col">Where</th>
@@ -929,9 +1103,11 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
             different. <E kind="guess" />
         </li>
         <li>
-            <b>For reading:</b> look at 13 to 16. When there are zeros, look at
-            112 to 115. Refuse to ask for live data when neither makes sense.{' '}
-            <E kind="code" src="nak" />
+            <b>For reading voltage and current:</b> look at 13 to 16. When there
+            are zeros, look at 112 to 115. Refuse to ask for live data when
+            neither makes sense. <E kind="code" src="nak" /> A live data request
+            also needs the <a href="#weak-flux">weak flux value</a>, which this
+            doesn't solve.
         </li>
         <li>
             <b>For writing:</b> not known. Never write zeros or a guess to both
@@ -944,11 +1120,11 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
     <p>
         <b>Nobody knows yet where this value belongs in the CAN block.</b> On
         serial, there are two places for it: the programs read it from settings
-        byte 84 and write it to byte 67. <E kind="software" src="votol" /> See{' '}
+        byte 84 and write it to byte 67. <E kind="software" src="votol" /> See
         <Link href="/serial-protocol/#weak-flux">the serial page</Link>.
     </p>
 
-    <DataTable label="Bytes 67 and 84" width="36em">
+    <DataTable label="Bytes 67 and 84">
         <thead>
             <tr>
                 <th scope="col">Where</th>
@@ -977,20 +1153,33 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
         </tbody>
     </DataTable>
 
-    <p>
-        The block could be one that is written, which fits the serial rule. Or
-        the controller always has the value at 67 on CAN, and the cable moves
-        it. <E kind="guess" /> Until a recording shows it, a program shouldn't
-        write over CAN.
-    </p>
+    <ul>
+        <li>
+            <b>Over serial, it is clear:</b> the value for a live data request is
+            in byte 84 of this controller.
+            <E kind="software" src="votol" />
+        </li>
+        <li>
+            <b>Don't build a live data request from a block that was read over
+            CAN.</b>
+            If the block looks like the known one, byte 84 has 0, and the
+            controller probably uses the 0 at once. votol-monitor takes byte 84
+            for this. <E kind="code" src="nak" /> First read the same controller
+            over serial, and see which byte of the block has the same value.
+        </li>
+        <li>
+            <b>Don't write over CAN</b> until a recording shows where the value
+            belongs.
+        </li>
+    </ul>
 
     <h3 id="crc">CRC and Example</h3>
 
     <p>
         CRC-16/XMODEM: polynomial <code>1021</code>, start value 0, no
-        reflection, no XOR at the end. The text "123456789" gives{' '}
+        reflection, no XOR at the end. The text "123456789" gives
         <code>31c3</code>. For the block in MetaHack, it is <code>cdc3</code>,
-        and the block has <code>c3 cd</code>.{' '}
+        and the block has <code>c3 cd</code>.
         <E kind="recorded" on="block in MetaHack" src="meta" />
     </p>
 
@@ -1000,7 +1189,10 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
         bytes in each line:
     </p>
 
-    <Frames text={lines} />
+    <Frames
+        label="The 119 settings of a Metacycle in the CAN order"
+        text={lines}
+    />
 
     <p>
         The CRC of these bytes is <code>{crcText}</code>, so the block bytes 131
@@ -1008,7 +1200,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
     </p>
 
     <p>
-        The complete block isn't printed here on purpose. With <code>07</code>{' '}
+        The complete block isn't printed here on purpose. With <code>07</code>
         in front, the same bytes sent to the controller would probably overwrite
         its settings, with a CRC that is right.
     </p>
@@ -1019,12 +1211,12 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
         <p>
             <b>Not ready to be used.</b> Too much is unknown: the place of the
             calibration and of the weak flux value, the bytes 8 and 9, the time
-            between frames, and the answer. Use the{' '}
+            between frames, and the answer. Use the
             <Link href="/programming-cable/">USB cable</Link> to write.
         </p>
     </Notice>
 
-    <DataTable label="Summary of the write command" width="20em">
+    <DataTable label="Summary of the write command">
         <tbody>
             <tr>
                 <th scope="row">Purpose</th>
@@ -1033,8 +1225,8 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
             <tr>
                 <th scope="row">Request</th>
                 <td>
-                    17 frames to <code>3ff</code>, a{' '}
-                    <a href="#block">settings block</a> that starts with{' '}
+                    17 frames to <code>3ff</code>, a
+                    <a href="#block">settings block</a> that starts with
                     <code>07 55</code>
                     <br />
                     <E kind="code" on="MetaHack" src="meta" />
@@ -1045,8 +1237,8 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>
                     <b>Unknown.</b> MetaHack's simulated controller sends a
                     settings block back, but that only shows how the simulator
-                    was made. On serial, there is{' '}
-                    <Link href="/serial-protocol/#p-response">one answer "PN"</Link>{' '}
+                    was made. On serial, there is
+                    <Link href="/serial-protocol/#p-response">one answer "PN"</Link>
                     after the last page. If the controller or the cable makes it
                     isn't known
                 </td>
@@ -1054,7 +1246,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
             <tr>
                 <th scope="row">Timing</th>
                 <td>
-                    MetaHack sends the frames without a pause.{' '}
+                    MetaHack sends the frames without a pause.
                     <E kind="code" on="MetaHack" src="meta" /> The gap that the
                     USB cable uses isn't known
                 </td>
@@ -1069,15 +1261,15 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
             <tr>
                 <th scope="row">Hazard</th>
                 <td>
-                    <b>High.</b> See{' '}
-                    <Link href="/can-bus/#hazards">hazards 5 to 8, 12 and 13</Link>
+                    <b>High.</b> See
+                    <Link href="/can-bus/#hazard-5">hazards 5 to 8, 12 and 13</Link>
                 </td>
             </tr>
         </tbody>
     </DataTable>
 
     <p>
-        When this is understood one day, a careful program would do this.{' '}
+        When this is understood one day, a careful program would do this.
         <E kind="guess" />
     </p>
 
@@ -1104,12 +1296,12 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
     <h2 id="others">Commands Only Known on Serial</h2>
 
     <p>
-        <b>Nobody knows how these look on CAN, or if they are there at all.</b>{' '}
-        Don't try to build them from the rules above. What they do is on the{' '}
+        <b>Nobody knows how these look on CAN, or if they are there at all.</b>
+        Don't try to build them from the rules above. What they do is on the
         <Link href="/serial-protocol/#other-commands">serial page</Link>.
     </p>
 
-    <DataTable label="Commands only known on serial" width="44em">
+    <DataTable label="Commands only known on serial">
         <thead>
             <tr>
                 <th scope="col">Command</th>
@@ -1144,8 +1336,8 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>Calibration button</td>
                 <td>Stores the calibration</td>
                 <td>
-                    Probably byte 10 of the{' '}
-                    <a href="#show-request">live data request</a>.{' '}
+                    Probably byte 10 of the
+                    <a href="#show-request">live data request</a>.
                     <E kind="guess" />
                 </td>
                 <td>A wrong value stays, also after a restart</td>
@@ -1193,7 +1385,7 @@ const rows = settings.map(({ first, last, name, isWord }) => ({
                 <td>Unknown</td>
                 <td>
                     <b>Can't be undone.</b> Could also replace the calibration.
-                    An untested last resort,{' '}
+                    An untested last resort,
                     <Link href="/serial-protocol/#rsfse">read this first</Link>
                 </td>
             </tr>

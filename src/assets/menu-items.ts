@@ -78,6 +78,7 @@ component(
             { href: '/battery/', text: 'Battery' },
             { href: '/battery-activator/', text: 'Battery Activator' },
             { href: '/can-bus/', text: 'CAN Bus' },
+            { href: '/can-bus/listening/', text: 'CAN Bus: Listening' },
             { href: '/can-bus/commands/', text: 'CAN Bus: Commands' },
             { href: '/can-bus/broadcasts/', text: 'CAN Bus: Broadcasts' },
             { href: '/can-bus/sources/', text: 'CAN Bus: Open Questions' },

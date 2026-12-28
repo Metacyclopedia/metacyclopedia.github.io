@@ -19,16 +19,16 @@ const description =
     <p>
         The Metacycle uses CAN bus (Controller Area Network) to communicate
         between components. This is a protocol that runs over 2 wires and is
-        detailed on{' '}
+        detailed on
         <Link href="https://en.wikipedia.org/wiki/CAN_bus">Wikipedia</Link>.
-        These pages are a reference for people who write software for a Votol{' '}
+        These pages are a reference for people who write software for a Votol
         <Link href="/controller/">controller</Link>, and for people who connect
         a CAN adapter to one.
     </p>
 
     <p>
-        If you only want to change settings, you don't need any of this. Use the{' '}
-        <Link href="/programming-cable/">programming cable</Link> and read about{' '}
+        If you only want to change settings, you don't need any of this. Use the
+        <Link href="/programming-cable/">programming cable</Link> and read about
         <Link href="/programming/">programming the controller</Link>.
     </p>
 
@@ -37,11 +37,16 @@ const description =
     <ul>
         <li>
             <b>This page:</b>
-            <a href="#safety">Safety</a>,{' '}
-            <a href="#evidence">how facts are marked</a>, <a href="#bus">bus</a>, <a href="#wiring">wiring</a>,{' '}
-            <a href="#two-protocols">two protocols</a>,{' '}
-            <a href="#devices">battery, charger and display</a>,{' '}
-            <a href="#hazards">hazards</a>, <a href="#tips">tips</a>
+            <a href="#safety">Safety</a>,
+            <a href="#evidence">how facts are marked</a>, <a href="#bus">bus</a>, <a href="#wiring">wiring</a>,
+            <a href="#two-protocols">two protocols</a>,
+            <a href="#devices">battery, charger and display</a>,
+            <a href="#hazards">hazards</a>,
+            <a href="#tips">tips for software</a>
+        </li>
+        <li>
+            <Link href="/can-bus/listening/"><b>Listening</b></Link>: how to record your own bus step by step without disturbing it,
+            and which <Link href="/can-bus/listening/#adapters">adapters</Link> can do that.
         </li>
         <li>
             <Link href="/can-bus/commands/"><b>Commands</b></Link>: how the serial messages travel over CAN, byte by byte. Live data,
@@ -52,8 +57,8 @@ const description =
             batteries and chargers.
         </li>
         <li>
-            <Link href="/can-bus/sources/"><b>Open questions and sources</b></Link>: a plan to find the answers by listening, where sources contradict
-            each other, and who found all of this.
+            <Link href="/can-bus/sources/"><b>Open questions and sources</b></Link>: what nobody knows yet, where sources contradict each
+            other, and who found all of this.
         </li>
         <li>
             <Link href="/serial-protocol/"><b>Serial protocol</b></Link>: what the messages and settings mean.
@@ -70,26 +75,62 @@ const description =
         </p>
         <ul>
             <li>
-                <b>Listen first, in listen-only mode.</b> Send nothing until you
-                have recorded and understood what is on your bus.
+                <b>Safe as far as we know:</b> listening to a parked vehicle at
+                250 kbit/s, with an adapter that is really silent. Follow the
+                <Link href="/can-bus/listening/#steps">list of steps</Link>.
             </li>
             <li>
-                <b>Park it and lift the driven wheel</b> before you send
-                anything. Never send while riding.
+                <b>Not tried yet on a Metacycle:</b> asking for live data and
+                reading the settings with your own adapter.
             </li>
             <li>
-                <b>Save all settings</b> with the cable before you try anything
-                over CAN.
+                <b>Don't:</b> writing settings and everything else.
+            </li>
+        </ul>
+        <p>
+            <b>Before you connect</b>
+        </p>
+        <ul>
+            <li>
+                <b>Check that your adapter is really silent.</b> Some say that
+                they only listen, but take part in the bus, such as a CANable 2
+                with its original firmware. See
+                <Link href="/can-bus/listening/#adapters">adapters</Link>.
+            </li>
+            <li>
+                <b>The USB port of a Metacycle isn't USB.</b> Never plug it into
+                a computer.
+            </li>
+            <li>
+                Turn off the 120 Ω resistor of your adapter. The bus has its own.
+            </li>
+            <li>
+                Use an isolated adapter, which has no electrical connection
+                between its two sides, or a laptop that runs on its battery. See
+                <a href="#hazard-14">hazard 14</a>.
+            </li>
+        </ul>
+        <p>
+            <b>If you send anything</b>
+        </p>
+        <ul>
+            <li>
+                <b>Park it and lift the driven wheel</b> before. Never send while
+                riding.
+            </li>
+            <li>
+                <b>Save all settings</b> with the USB cable before you try
+                anything over CAN.
             </li>
             <li>
                 <b>Never copy a live data request</b> from this or any other
                 page. It has calibration values, and the controller uses them at
-                once. Build it from the values of your own controller. See
-                <a href="#hazards">hazard 1</a>.
+                once. Build it from the values of your own controller, read with
+                the USB cable. See <a href="#hazard-1">hazard 1</a>.
             </li>
             <li>
                 <b>Don't send</b> remote control, saving of the calibration, the
-                firmware command <code>BLOOD</code>, the unknown command{' '}
+                firmware command <code>BLOOD</code>, the unknown command
                 <code>SWTCE</code> or the factory reset <code>RSFSE</code> over
                 CAN. Nobody has shown how they look there or what they do, and
                 some can't be undone.
@@ -109,7 +150,7 @@ const description =
         see the source, if it has a link.
     </p>
 
-    <DataTable label="Meaning of the marks" width="20em">
+    <DataTable label="Meaning of the marks">
         <thead>
             <tr>
                 <th scope="col">Mark</th>
@@ -181,12 +222,40 @@ const description =
         </li>
         <li>
             <b>Calculated</b> examples were built with the described rule from
-            real bytes, but were not seen on a bus. The script that makes them
-            is a part of this website.
+            real bytes, but were not seen on a bus. They are made by
+            <Link href="https://github.com/Metacyclopedia/metacyclopedia.github.io/blob/master/src/lib/votol.ts">a script of this website</Link>.
         </li>
         <li>
-            General rules of CAN, such as what an error frame does, have no
-            mark.
+            Rows without a mark repeat a fact that is marked in its own section.
+            General rules of CAN have no mark either.
+        </li>
+    </ul>
+
+    <h3 id="numbers">How Numbers Are Written</h3>
+
+    <ul>
+        <li>
+            <b>Numbers in <code>this type</code> are hexadecimal,</b> also the
+            IDs. All others are decimal. So <code>10</code> is 16.
+        </li>
+        <li>
+            <b>Bytes are counted from 0.</b> "CAN byte 9" is the tenth byte of a
+            whole message, which can have several frames of 8 bytes.
+        </li>
+        <li>
+            <b>Bits are named by their value,</b> which is called a mask. Bit
+            <code>20</code> is on when the byte has <code>20</code> in it, so in
+            <code>20</code>, <code>21</code> and <code>30</code>, but not in
+            <code>10</code>.
+        </li>
+        <li>
+            <b>Words:</b> a <i>frame</i> is one package on the bus with up to 8
+            bytes. An <i>error frame</i> is a signal that destroys the frame of
+            another device, because something was wrong with it. An adapter that
+            only listens (<i>listen-only</i> or <i>silent</i> mode) sends
+            nothing, not even the short signal that confirms a frame. A
+            <i>transceiver</i> is the chip between the two wires and the rest of
+            an adapter. The <i>BMS</i> is the computer in the battery.
         </li>
     </ul>
 
@@ -202,7 +271,7 @@ const description =
         </thead>
         <tbody>
             <tr>
-                <td rowspan="4">Speed</td>
+                <td>Speed</td>
                 <td>
                     <b>250 kbit/s</b>
                 </td>
@@ -216,6 +285,7 @@ const description =
                 </td>
             </tr>
             <tr>
+                <td>Speed, other sources</td>
                 <td>250 kbit/s on an EM260 and a Polytron Fox R</td>
                 <td>
                     <E kind="code" on="EM260" src="ban" />
@@ -223,16 +293,17 @@ const description =
                 </td>
             </tr>
             <tr>
+                <td>Speed, other sources</td>
                 <td>125 kbit/s on an Unu scooter</td>
                 <td>
                     <E kind="code" on="Unu" src="sco" />
                 </td>
             </tr>
             <tr>
-                <td>
-                    500 kbit/s in the source code of MetaHack, which works on a
-                    Metacycle. This is probably 250 kbit/s in reality, see{' '}
-                    <a href="#esp32">the ESP32 trap</a>
+                <td>Speed, other sources</td>
+                <td> 500 kbit/s in the source code of MetaHack, which works on a
+                    Metacycle. This is probably 250 kbit/s in reality, see
+                    <Link href="/can-bus/listening/#esp32">the ESP32 trap</Link>
                 </td>
                 <td>
                     <E kind="code" on="MetaHack" src="meta" />
@@ -241,7 +312,7 @@ const description =
             <tr>
                 <td>Length of the IDs</td>
                 <td>
-                    11 bits for the commands (<code>3ff</code> and{' '}
+                    11 bits for the commands (<code>3ff</code> and
                     <code>3fe</code>), 29 bits for the broadcasts. An adapter
                     has to accept both
                 </td>
@@ -261,9 +332,11 @@ const description =
             <tr>
                 <td>Choosing the speed</td>
                 <td>
-                    <Link href="/serial-protocol/#config-settings-6">Settings byte 101</Link>: bits 0 to 3 are the channel (0 = A to 7 = H), bits 4 and 5
-                    the speed (0 = 1M, 1 = 500k, 2 = 250k, 3 = 125k), bit 7 is
-                    automatic
+                    <Link href="/serial-protocol/#config-settings-6">Settings byte 101</Link>. The second digit is the channel, from <code>0</code> = A to
+                    <code>7</code> = H. The bits <code>30</code> are the speed:
+                    <code>00</code> = 1M, <code>10</code> = 500k,
+                    <code>20</code> = 250k, <code>30</code> = 125k. Bit
+                    <code>80</code> is automatic
                 </td>
                 <td>
                     <E kind="software" src="votol" />
@@ -282,7 +355,7 @@ const description =
             <tr>
                 <td>Choosing the ID</td>
                 <td>
-                    A port with one of the functions <code>78</code> to{' '}
+                    A port with one of the functions <code>78</code> to
                     <code>7f</code> (H_CAN_ID to A_CAN_ID). How this and byte
                     101 work together isn't known
                 </td>
@@ -294,8 +367,8 @@ const description =
             <tr>
                 <td>Termination</td>
                 <td>
-                    Nobody says where the two 120 Ω resistors are. An adapter
-                    joins a bus that already works, so it should have none
+                    A CAN bus has a 120 Ω resistor at each of its two ends. Nobody
+                    says where they are on a Metacycle. An adapter joins a bus that already works, so it should have none
                 </td>
                 <td>
                     <E kind="guess" />
@@ -315,11 +388,11 @@ const description =
 
     <p>
         A Metacycle uses channel A. The cable chooses another one by the fifth
-        byte of the serial{' '}
+        byte of the serial
         <Link href="/serial-protocol/#show-request">SHOW request</Link>.
     </p>
 
-    <DataTable label="CAN IDs of the channels" width="30em">
+    <DataTable label="CAN IDs of the channels">
         <thead>
             <tr>
                 <th scope="col">Channel</th>
@@ -345,8 +418,8 @@ const description =
             <tr>
                 <td>B to H</td>
                 <td>
-                    <code>3fd</code>, <code>3fb</code>, <code>3f9</code>,{' '}
-                    <code>3f7</code>, <code>3f5</code>, <code>3f3</code>,{' '}
+                    <code>3fd</code>, <code>3fb</code>, <code>3f9</code>,
+                    <code>3f7</code>, <code>3f5</code>, <code>3f3</code>,
                     <code>3f1</code>
                 </td>
                 <td>
@@ -377,7 +450,7 @@ const description =
         <tbody>
             <tr>
                 <td>
-                    Metacycle,{' '}
+                    Metacycle,
                     <Link href="/connect-through-usb-port/">USB port</Link> in
                     the storage compartment
                 </td>
@@ -390,8 +463,8 @@ const description =
             </tr>
             <tr>
                 <td>
-                    Metacycle,{' '}
-                    <Link href="/connect-with-20-pin-cable/">20-pin plug</Link>{' '}
+                    Metacycle,
+                    <Link href="/connect-with-20-pin-cable/">20-pin plug</Link>
                     of the display
                 </td>
                 <td>11</td>
@@ -457,10 +530,11 @@ const description =
         <li>
             With everything turned off, measure the resistance between CAN H and
             CAN L. About 60 Ω means that both ends are terminated, 120 Ω means
-            only one.
+            only one. This is a general rule of CAN. Nobody has written down the
+            value of a Metacycle.
         </li>
         <li>
-            For the ground, see <a href="#hazards">hazard 14</a>. The USB cable
+            For the ground, see <a href="#hazard-14">hazard 14</a>. The USB cable
             works on a Metacycle with only CAN H and CAN L connected.
             <E kind="metacycle" />
         </li>
@@ -471,7 +545,7 @@ const description =
     <DataTable label="Comparison of the two protocols">
         <thead>
             <tr>
-                <th scope="col"></th>
+                <th scope="col">Topic</th>
                 <th scope="col">Commands</th>
                 <th scope="col">Broadcasts</th>
             </tr>
@@ -494,7 +568,10 @@ const description =
             <tr>
                 <th scope="row">Sent</th>
                 <td>Only as an answer to a request</td>
-                <td>Always, about every 60 ms</td>
+                <td>
+                    Always, about every 60 ms
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
             </tr>
             <tr>
                 <th scope="row">Numbers</th>
@@ -536,32 +613,32 @@ const description =
     <ul>
         <li>
             The battery of a Metacycle uses CAN, but its messages aren't known.
-            No public description was found.{' '}
-            <Link href="https://www.reddit.com/r/metacycle/comments/ztytv7/metacycle_general_information_oem_parts_mods_etc/">It is reported</Link>{' '}
+            No public description was found.
+            <Link href="https://www.reddit.com/r/metacycle/comments/ztytv7/metacycle_general_information_oem_parts_mods_etc/">It is reported</Link>
             that it is built by Greenway, that the BMS is custom for Sondors,
-            and that it uses the standard Greenway protocol.{' '}
+            and that it uses the standard Greenway protocol.
             <E kind="claim" on="Reddit" />
         </li>
         <li>
             <b>"Greenway" doesn't tell which messages to expect.</b> The
             Greenway battery of a Talaria motorcycle uses 11-bit IDs at 250
             kbit/s and says nothing until it is asked. It sends voltage, cell
-            voltages, temperatures and charge as <code>101</code>,{' '}
-            <code>201</code>, <code>301</code> and <code>401</code>.{' '}
+            voltages, temperatures and charge as <code>101</code>,
+            <code>201</code>, <code>301</code> and <code>401</code>.
             <E kind="recorded" on="Talaria battery" src="tal" />
         </li>
         <li>
-            The battery of the Polytron Fox R, from an unknown maker, sends{' '}
-            <Link href="/can-bus/broadcasts/#fox-battery">29-bit messages</Link>{' '}
+            The battery of the Polytron Fox R, from an unknown maker, sends
+            <Link href="/can-bus/broadcasts/#fox-battery">29-bit messages</Link>
             without a request. <E kind="code" on="Fox R" src="zex" />
         </li>
         <li>
             <b>Turning the battery on:</b> a Metacycle's battery is activated by
-            12 V at the charging port, see{' '}
-            <Link href="/battery-activator/">Battery Activator</Link>.{' '}
+            12 V at the charging port, see
+            <Link href="/battery-activator/">Battery Activator</Link>.
             <E kind="metacycle" /> That needs no CAN message. If there is one
             that does the same isn't known. For the Talaria battery, 182
-            messages were tried and none did.{' '}
+            messages were tried and none did.
             <E kind="recorded" on="Talaria battery" src="tal" />
         </li>
         <li>
@@ -577,11 +654,11 @@ const description =
     <ul>
         <li>
             The stock charger of a Metacycle uses CAN, though it also charges
-            when the communication fails. <E kind="metacycle" /> See{' '}
+            when the communication fails. <E kind="metacycle" /> See
             <Link href="/charger/">Charger</Link>. Its messages aren't known.
         </li>
         <li>
-            The original charger of the Fox R shows its presence with{' '}
+            The original charger of the Fox R shows its presence with
             <code>10261041</code>. Without that message, its controller doesn't
             change to the state "charging", but the battery is charged anyway.
             <E kind="code" on="Fox R" src="zex" />
@@ -592,40 +669,40 @@ const description =
 
     <ul>
         <li>
-            MetaHack was made for the Metacycle and reads the odometer from{' '}
-            <code>1026105A</code>, see{' '}
+            MetaHack was made for the Metacycle and reads the odometer from
+            <code>1026105A</code>, see
             <Link href="/can-bus/broadcasts/#display">Broadcasts</Link>.
             <E kind="code" on="MetaHack" src="meta" />
         </li>
         <li>
             It isn't known if the <Link href="/display-unit/">display</Link> of
             a Metacycle gets its speed from CAN or from the one-LIN wire. The
-            setting for the speedometer output is on one-LIN.{' '}
+            setting for the speedometer output is on one-LIN.
             <E kind="metacycle" />
         </li>
     </ul>
 
     <h2 id="hazards">Hazards</h2>
 
-    <DataTable label="Hazards on the CAN bus" width="38em">
+    <DataTable label="Hazards on the CAN bus">
         <thead>
             <tr>
-                <th scope="col">#</th>
+                <th scope="col">Hazard</th>
                 <th scope="col">What</th>
                 <th scope="col">What happens, and what to do</th>
                 <th scope="col">Evidence</th>
             </tr>
         </thead>
         <tbody>
-            <tr>
+            <tr id="hazard-1">
                 <td>1</td>
                 <td>Live data request with wrong calibration values</td>
                 <td>
                     <b>The controller uses them at once.</b> After requests with
                     0, the voltage went from 93.0 V to 0 V and the undervoltage
                     fault came. The motor didn't turn at 100 % throttle. While
-                    riding, this would be a sudden loss of power. Read the
-                    settings first, use only this controller's values, and stop
+                    riding, this would be a sudden loss of power. Read the settings with the USB cable first, use only this
+                    controller's values, and stop
                     when its voltage falls after the first request. If it
                     recovers by itself isn't known
                 </td>
@@ -633,7 +710,7 @@ const description =
                     <E kind="recorded" on="93 V bike" src="nak" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-2">
                 <td>2</td>
                 <td>Slightly wrong calibration values</td>
                 <td>
@@ -646,7 +723,7 @@ const description =
                     <E kind="guess" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-3">
                 <td>3</td>
                 <td>
                     Live data request with <code>55</code> in CAN byte 5
@@ -654,7 +731,7 @@ const description =
                 <td>
                     <b>
                         Remote control. The next bytes are throttle, gear and
-                        brake, so the motor can turn.</b>{' '}
+                        brake, so the motor can turn.</b>
                     Let your program refuse to build it. Only <code>aa</code> is
                     allowed there
                 </td>
@@ -664,13 +741,13 @@ const description =
                     Place on CAN: <E kind="guess" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-4">
                 <td>4</td>
                 <td>
                     Live data request with <code>55</code> in CAN byte 10
                 </td>
                 <td>
-                    Probably stores the calibration values permanently. Only{' '}
+                    Probably stores the calibration values permanently. Only
                     <code>aa</code> is allowed there
                 </td>
                 <td>
@@ -679,19 +756,19 @@ const description =
                     Effect: <E kind="guess" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-5">
                 <td>5</td>
                 <td>Mixing up the first byte of reading and writing</td>
                 <td>
                     <code>0a</code> reads and <code>07</code> writes. One
-                    document has them the wrong way around. A "read" with{' '}
+                    document has them the wrong way around. A "read" with
                     <code>07</code> could start a write
                 </td>
                 <td>
                     <E kind="code" on="MetaHack" src="meta" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-6">
                 <td>6</td>
                 <td>A lost frame while writing</td>
                 <td>
@@ -703,7 +780,7 @@ const description =
                     <E kind="guess" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-7">
                 <td>7</td>
                 <td>Forgetting to swap the 16-bit values</td>
                 <td>
@@ -715,21 +792,23 @@ const description =
                     <E kind="guess" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-8">
                 <td>8</td>
                 <td>Replacing unknown bytes</td>
                 <td>
-                    The calibration was at{' '}
-                    <Link href="/can-bus/commands/#calibration">another place</Link>{' '}
+                    The calibration was at
+                    <Link href="/can-bus/commands/#calibration">another place</Link>
                     in the CAN block than on serial, and the weak flux value may
                     be too. Send back everything that you don't understand
-                    exactly as you read it
+                    exactly as you read it. The programs EMsport-SIA-1 and sport-9
+                    even <Link href="/serial-protocol/#rotation">invert the motor
+                    rotation</Link> with every write
                 </td>
                 <td>
                     <E kind="guess" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-9">
                 <td>9</td>
                 <td>Two programs that ask at the same time</td>
                 <td>
@@ -741,7 +820,7 @@ const description =
                     <E kind="code" src="nak" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-10">
                 <td>10</td>
                 <td>Pretending to be another device</td>
                 <td>
@@ -753,7 +832,7 @@ const description =
                     <E kind="guess" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-11">
                 <td>11</td>
                 <td>An adapter in normal mode, although you only listen</td>
                 <td>
@@ -765,19 +844,19 @@ const description =
                     <E kind="claim" on="Fox R" src="zex" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-12">
                 <td>12</td>
                 <td>Changing a port to a CAN ID, or byte 101</td>
                 <td>
                     The controller may move to another ID or speed and seem
-                    dead. See{' '}
+                    dead. See
                     <Link href="/serial-protocol/#can-id">Losing Contact</Link>
                 </td>
                 <td>
                     <E kind="guess" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-13">
                 <td>13</td>
                 <td>Reading or writing settings while riding</td>
                 <td>
@@ -788,13 +867,14 @@ const description =
                     <E kind="guess" />
                 </td>
             </tr>
-            <tr>
+            <tr id="hazard-14">
                 <td>14</td>
                 <td>Ground</td>
                 <td>
                     The ground for CAN isn't always the negative side of the
-                    battery. It is isolated on EM200SP and EM300P, but the
-                    maker's cable for the EM200SP joins both. Use an isolated
+                    battery. It is a separate, isolated ground on EM200SP and EM300P, but the
+                    maker's cables for both models join it with the negative side
+                    of the battery. Use an isolated
                     adapter, or a computer that runs on its own battery
                 </td>
                 <td>
@@ -806,30 +886,27 @@ const description =
 
     <p>
         Settings themselves can be dangerous as well, for example a port that
-        starts self-learning and turns the motor. See the{' '}
+        starts self-learning and turns the motor. See the
         <Link href="/serial-protocol/#hazards">hazards on the serial page</Link>.
     </p>
 
-    <h2 id="tips">Tips and Tricks</h2>
+    <h2 id="tips">Tips for Writing Software</h2>
 
-    <h3 id="listening">Listening</h3>
+    <p>
+        Tips for recording and about adapters are on the page about
+        <Link href="/can-bus/listening/">listening</Link>. How to put an answer
+        together from its frames is on the
+        <Link href="/can-bus/commands/#receiving">commands page</Link>.
+    </p>
 
     <ul>
         <li>
-            <b>Use the cable as your teacher.</b> Record the bus while the USB
-            cable reads the settings. You see the requests of the original cable
-            with the right calibration, and the answers. This is the safest way
-            to learn what your controller speaks. See the{' '}
-            <Link href="/can-bus/sources/#test-plan">test plan</Link>.
-        </li>
-        <li>
-            <b>Finding the speed:</b> listen for 1.2 seconds each at 250, 500,
-            125 and 1000 kbit/s, in listen-only mode.{' '}
-            <E kind="code" src="nak" />
+            <b>Collect the frames of an answer by their ID.</b> Broadcasts come
+            in between. <E kind="recorded" on="93 V bike" src="nak" />
         </li>
         <li>
             <b>
-                With <code>100955A0</code> on the bus, you need few requests.</b>{' '}
+                With <code>100955A0</code> on the bus, you need few requests.</b>
             Voltage, current, rpm and temperatures come 16 times a second by
             themselves. Only the complete faults and the state need a request,
             twice a second is enough.
@@ -837,30 +914,20 @@ const description =
         </li>
         <li>
             <b>Compare the temperatures.</b> They are sent with three different
-            offsets: 50 in the live data, 40 in <code>100955A0</code>, none in{' '}
+            offsets: 50 in the live data, 40 in <code>100955A0</code>, none in
             <code>10261023</code>. All three gave the same 32 °C and 25 °C. If
-            yours don't agree, a formula is wrong.{' '}
+            yours don't agree, a formula is wrong.
             <E kind="recorded" on="93 V bike" src="nak" />
         </li>
         <li>
-            <b>96 °C right after turning on isn't real.</b> See{' '}
-            <Link href="/serial-protocol/#start-temperature">the serial page</Link>. Don't sound an alarm for it.{' '}
+            <b>96 °C right after turning on probably isn't real.</b> See
+            <Link href="/serial-protocol/#start-temperature">the serial page</Link>. Don't sound an alarm for it.
             <E kind="recorded" on="two vehicles" src="lau" />
         </li>
         <li>
-            To record in a browser, there is the{' '}
-            <Link href="https://revvia.github.io/">Revvia</Link> app. Its
-            Capture page saves the frames with your remarks, such as "brake on".
-            On a computer, SavvyCAN, cangaroo and can-utils (Linux) are common.
-        </li>
-    </ul>
-
-    <h3 id="software">Writing Software</h3>
-
-    <ul>
-        <li>
-            <b>Collect the frames of an answer by their ID.</b> Broadcasts come
-            in between. <E kind="recorded" on="93 V bike" src="nak" />
+            In slcan, the text protocol of many adapters, <code>S5</code> is 250
+            kbit/s, <code>t</code> is an 11-bit frame and <code>T</code> a 29-bit
+            frame. <E kind="code" src="canable" />
         </li>
         <li>
             <b>Recognize a settings block by its CRC,</b> and don't only count
@@ -886,62 +953,9 @@ const description =
             <E kind="code" on="MetaHack" src="meta" />
         </li>
         <li>
-            Linux shows 29-bit IDs with a flag on top: <code>90261022</code> is
-            the ID <code>10261022</code> plus <code>80000000</code>.
-        </li>
-        <li>
             Some drivers give your own sent frames back as received ones. Don't
             take them for an answer. <E kind="code" on="ESP32" src="zex" />
         </li>
     </ul>
 
-    <h3 id="adapters">Adapters</h3>
-
-    <ul>
-        <li>
-            <b>
-                CANable 2 with its original slcan firmware can't really listen
-                silently.</b>{' '}
-            It accepts the command for silent mode (<code>M1</code>), but sets
-            normal mode again when the channel opens. So it confirms the frames
-            of others and takes part in the bus. This is in{' '}
-            <Link href="https://github.com/normaldotcom/canable2-fw/blob/b158aa7ab106bc018715cd4d5f02f544f9de1830/src/can.c#L92">line 92 of <code>can.c</code></Link>, commit <code>b158aa7</code>. <E kind="code" src="canable" /> At
-            the right speed this mostly does no harm, at a wrong speed it does.
-        </li>
-        <li>
-            For such an adapter, look at other firmware with a silent mode, such
-            as{' '}
-            <Link href="https://github.com/Elmue/CANable-2.5-firmware-Slcan-and-Candlelight">CANable 2.5</Link>{' '}
-            or{' '}
-            <Link href="https://github.com/candle-usb/candleLight_fw">candleLight</Link>. We haven't tested it. To check any adapter: connect it to only one
-            other device that sends. If that device reports errors because
-            nobody confirms its frames, your adapter is really silent.
-        </li>
-        <li>
-            In slcan, <code>S5</code> is 250 kbit/s, <code>t</code> is an 11-bit
-            frame and <code>T</code> a 29-bit frame.
-        </li>
-        <li id="esp32">
-            <b>The ESP32 trap:</b> an old Arduino library for CAN runs at{' '}
-            <b>half the speed</b> on newer ESP32 chips. It turns on all
-            interrupts with one register, and on these chips one bit of it
-            halves the clock. So a program that says 500k uses 250k. This
-            explains why MetaHack says 500k. <E kind="guess" /> Use the TWAI
-            driver of the chip's maker instead, with 250k.
-        </li>
-        <li>
-            Transceivers: a TJA1050 needs 5 V and doesn't work with 3.3 V. The
-            SN65HVD230 is for 3.3 V. <E kind="claim" on="Fox R" src="fox1" />
-        </li>
-        <li>
-            A{' '}
-            <Link href="/connect-via-bluetooth/">Bluetooth to CAN bridge</Link>{' '}
-            is being built, but it isn't ready yet.{' '}
-            <Link href="/metahack/">MetaHack</Link> can be bought.
-        </li>
-        <li>
-            Votol's own Bluetooth adapter speaks serial. It doesn't work on CAN
-            wires. <E kind="metacycle" />
-        </li>
-    </ul>
 </DefaultLayout>
