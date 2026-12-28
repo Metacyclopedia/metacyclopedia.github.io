@@ -1,0 +1,43 @@
+---
+// A table that scrolls by itself on a narrow screen, so the page doesn't.
+interface Props {
+    label: string; // Says what is in the table, for screen readers.
+    width?: string; // The table gets no narrower than this.
+}
+
+const { label, width = '36em' } = Astro.props;
+---
+
+<div class="table" role="region" aria-label={label} tabindex="0">
+    <table style={`min-width: ${width}`}>
+        <slot />
+    </table>
+</div>
+
+<style is:global>
+    .table {
+        margin: 1em 0;
+        overflow-x: auto;
+    }
+
+    .table table {
+        margin: 0 auto;
+        border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.4em 0.5em;
+        border: 1px solid #ccc;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .table th {
+        background-color: #eee;
+    }
+
+    .table code {
+        white-space: nowrap;
+    }
+</style>

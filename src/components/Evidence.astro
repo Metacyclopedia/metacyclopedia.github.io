@@ -1,0 +1,79 @@
+---
+// Says how a fact on the CAN pages is known. The legend is on /can-bus/#evidence.
+interface Props {
+    kind: 'metacycle' | 'recorded' | 'software' | 'code' | 'claim' | 'guess';
+    on?: string; // The vehicle or controller, or who claims it.
+    src?: string; // Row of the table of sources: its id without "src-".
+}
+
+const labels = {
+    metacycle: 'Metacycle',
+    recorded: 'Recorded elsewhere',
+    software: 'Votol software',
+    code: 'Code only',
+    claim: 'Claim',
+    guess: 'Guess',
+};
+// Programs that are often named as the source.
+const programs: Record<string, string> = {
+    nak: 'votol-monitor',
+    meta: 'MetaHack',
+    studio: 'votol-studio',
+    lib: 'Unu',
+};
+const { kind, src } = Astro.props;
+const on = Astro.props.on ?? (kind === 'code' && src && programs[src]);
+const text = on ? `${labels[kind]}: ${on}` : labels[kind];
+---
+
+{src ? (
+    <a class:list={['evidence', kind]} href={`/can-bus/sources/#src-${src}`}>
+        {text}
+    </a>
+) : (
+    <span class:list={['evidence', kind]}>{text}</span>
+)}
+
+<style>
+    .evidence {
+        display: inline-block;
+        padding: 0 0.5em;
+        border: 2px solid;
+        border-radius: 0.6em;
+        font-size: 0.8em;
+        font-weight: bold;
+        line-height: 1.5;
+        background-color: white;
+    }
+
+    a.evidence:hover,
+    a.evidence:focus {
+        background-color: #eee;
+    }
+
+    .metacycle {
+        color: #0b5d1e;
+    }
+
+    .recorded {
+        color: #0b4a8f;
+    }
+
+    .software {
+        color: #5b2a86;
+    }
+
+    .code {
+        color: #7a4a00;
+    }
+
+    .claim {
+        color: #555;
+        border-style: dashed;
+    }
+
+    .guess {
+        color: #a30f24;
+        border-style: dashed;
+    }
+</style>

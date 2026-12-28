@@ -1,0 +1,19 @@
+---
+// CAN frames or messages, one a line. Long lines scroll by themselves.
+interface Props {
+    text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<pre tabindex="0"><code>{text}</code></pre>
+
+<style>
+    pre {
+        padding: 0.8em;
+        overflow-x: auto;
+        background-color: #ddd;
+        line-height: 1.5;
+    }
+</style>
