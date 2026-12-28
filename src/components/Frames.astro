@@ -2,12 +2,14 @@
 // CAN frames or messages, one a line. Long lines scroll by themselves.
 interface Props {
     text: string;
+    label: string; // Says what the bytes are, for screen readers.
 }
 
-const { text } = Astro.props;
+const { text, label } = Astro.props;
+const isWide = text.split('\n').some(line => line.length > 34);
 ---
 
-<pre tabindex="0"><code>{text}</code></pre>
+<pre role="group" aria-label={label} tabindex={isWide ? 0 : undefined}><code>{text}</code></pre>
 
 <style>
     pre {

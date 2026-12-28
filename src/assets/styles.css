@@ -6,7 +6,13 @@ h3 {
     text-align: center;
 }
 
-/* Keeps the menu button from covering a heading that a link points to. */
-:is(h2, h3, h4)[id] {
+/* The site has no dark mode, so don't leave this to the browser. */
+body {
+    background-color: white;
+    color: black;
+}
+
+/* Keeps the menu button from covering what a link points to. */
+[id] {
     scroll-margin-top: 4rem;
 }

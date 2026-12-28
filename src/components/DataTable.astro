@@ -1,18 +1,27 @@
 ---
-// A table that scrolls by itself on a narrow screen, so the page doesn't.
+// A table that shows each row as a block on a narrow screen, so that nothing
+// is hidden at the side. Tables that are only for looking up numbers can
+// scroll instead.
+import { labelCells } from '@/lib/table';
+
 interface Props {
     label: string; // Says what is in the table, for screen readers.
-    width?: string; // The table gets no narrower than this.
+    scroll?: string; // Scrolls instead, and gets no narrower than this.
 }
 
-const { label, width = '36em' } = Astro.props;
+const { label, scroll } = Astro.props;
+const html = await Astro.slots.render('default');
 ---
 
-<div class="table" role="region" aria-label={label} tabindex="0">
-    <table style={`min-width: ${width}`}>
-        <slot />
-    </table>
-</div>
+{scroll ? (
+    <div class="table" role="region" aria-label={label} tabindex="0">
+        <table style={`min-width: ${scroll}`} set:html={html} />
+    </div>
+) : (
+    <div class="table">
+        <table class="blocks" role="table" aria-label={label} set:html={labelCells(html)} />
+    </div>
+)}
 
 <style is:global>
     .table {
@@ -39,5 +48,54 @@ const { label, width = '36em' } = Astro.props;
 
     .table code {
         white-space: nowrap;
+    }
+
+    .table tr:target > * {
+        background-color: #fff3b0;
+    }
+
+    @media (max-width: 60em) {
+        .table .blocks,
+        .table .blocks tbody,
+        .table .blocks tr,
+        .table .blocks th,
+        .table .blocks td {
+            display: block;
+        }
+
+        .table .blocks thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+
+        .table .blocks tr {
+            margin-bottom: 0.8em;
+            border: 2px solid #999;
+        }
+
+        .table .blocks th,
+        .table .blocks td {
+            border: 0;
+        }
+
+        .table .blocks td:first-child {
+            background-color: #eee;
+        }
+
+        .table .blocks td:empty {
+            display: none;
+        }
+
+        .table .blocks td[data-label]::before {
+            content: attr(data-label) ': ';
+            font-weight: bold;
+        }
+
+        .table .blocks code {
+            white-space: normal;
+        }
     }
 </style>

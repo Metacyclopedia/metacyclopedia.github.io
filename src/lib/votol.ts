@@ -1,5 +1,5 @@
-// The rules of the Votol messages, used to calculate the examples on the CAN
-// pages, so that none of them is typed by hand.
+// The rules of the Votol messages. The CAN pages use them for every example that
+// is called calculated. Recorded frames are typed on the pages as they were.
 
 /** XOR of all bytes, the check byte of the serial messages. */
 export function xor(bytes: number[]): number {
@@ -69,6 +69,11 @@ export function answerToSerial(can: number[]): number[] {
     return [...message, xor(message), 0x0d];
 }
 
+/** The 24 bytes on the CAN bus that became a serial answer, the other way. */
+export function answerToCan(serial: number[]): number[] {
+    return [...parseHex('09 55 aa aa 00 00 00'), ...serial.slice(5, 22)];
+}
+
 /** Settings bytes, 0 to 118. `isWord`: 16 bits, the other way around on CAN. */
 export interface Setting {
     first: number;
@@ -96,17 +101,17 @@ function bytes(first: number, names: string[]): Setting[] {
 
 export const settings: Setting[] = [
     ...bytes(0, ['Model', 'Brand and nominal voltage']),
-    ...words(2, ['Overvoltage', 'Soft undervoltage']),
-    ...bytes(6, ['Undervoltage variation']),
+    ...words(2, ['Overvoltage, 0.1 V', 'Soft undervoltage, 0.1 V']),
+    ...bytes(6, ['Undervoltage variation, 0.1 V']),
     ...words(7, [
-        'Busbar current limit (regenerative current)',
-        'Phase current',
-        'Undervoltage',
+        'Busbar current limit (regenerative current), 1 A',
+        'Phase current, unit unknown',
+        'Undervoltage, 0.1 V',
         'Voltage calibration',
         'Current calibration',
-        'Current limit of sport mode',
+        'Current limit of sport mode, 1 A',
     ]),
-    ...bytes(19, ['Low gear RPM', 'Mid gear RPM', 'High gear RPM']),
+    ...bytes(19, ['Low gear RPM, %', 'Mid gear RPM, %', 'High gear RPM, %']),
     ...words(22, [
         'Flux weakening',
         'KP of the motor',
@@ -114,46 +119,46 @@ export const settings: Setting[] = [
     ]),
     ...bytes(28, [
         'Flags: speed limiter, default gear and others',
-        'Speed limit',
-        'Soft start grade',
-        'Sport mode timer',
-        'Sport mode recovery timer',
+        'Speed limit, %',
+        'Soft start grade, 1 to 16',
+        'Sport mode timer, 1 s',
+        'Sport mode recovery timer, 1 s',
         'Flux weakening compensation',
     ]),
-    ...words(34, ['Hall shift angle']),
+    ...words(34, ['Hall shift angle, 1°, signed']),
     ...bytes(36, [
-        'Motor temperature, first reduction',
-        'Motor temperature, second reduction',
-        'Motor temperature, stop',
+        'Motor temperature, first reduction, 1 °C',
+        'Motor temperature, second reduction, 1 °C',
+        'Motor temperature, stop, 1 °C',
     ]),
     ...words(39, [
-        'TC1, controller temperature',
+        'TC1, controller temperature, 1 °C',
         'TC2, damping',
         'Speed output correction',
     ]),
     ...bytes(45, [
-        'Reverse RPM',
+        'Reverse RPM, %',
         'Flags: hill hold, wires, direction and others',
         'Pole pairs',
-        'EBS',
-        'Software version',
-        'Hardware version',
+        'EBS, %',
+        'Software version, 0.01',
+        'Hardware version, 0.01',
         'Flags: booster, cruise control and others',
     ]),
     ...words(52, [
-        'Moving vehicle booster, speed',
+        'Moving vehicle booster, speed, 32768 is 100 %',
         'Moving vehicle booster, torque',
-        'Hill descent control, RPM',
+        'Hill descent control, 1 rpm',
     ]),
     ...bytes(58, [
-        'Low gear current',
-        'Mid gear current',
-        'Overrating speed (KD)',
+        'Low gear current, %',
+        'Mid gear current, %',
+        'Overrating speed (KD), %',
     ]),
     ...words(61, [
         'Flux weakening (KI)',
         'Upper limit of the phase current',
-        'Phase current protection time',
+        'Phase current protection time, unit unknown',
     ]),
     ...bytes(67, ['Unknown when read. Weak flux calibration when written']),
     ...words(68, [
@@ -220,3 +225,43 @@ export const metacycleSettings = parseHex(`
     c0 00 c0 0f c0 8a c2 09 c1 10 c2 07 c0 00 cb 92 20
     3a c7 0f df 52 ff 00 00 00 00 00 00 00 00 00 00 00
 `);
+
+export interface Fault {
+    mask: number; // In the 32 bits of the live data answer.
+    name: string;
+}
+
+/** From the spreadsheet with fault codes. Bits that aren't here are unknown. */
+export const faults: Fault[] = [
+    { mask: 0x1, name: 'Brake is on. This is normal while braking' },
+    { mask: 0x2, name: 'Overcurrent, found by the hardware' },
+    { mask: 0x4, name: 'Undervoltage' },
+    { mask: 0x8, name: 'Hall sensors of the motor' },
+    { mask: 0x10, name: 'Overvoltage' },
+    { mask: 0x20, name: 'Controller error' },
+    { mask: 0x40, name: 'Motor blocked' },
+    { mask: 0x80, name: 'Throttle error' },
+    { mask: 0x100, name: 'Runaway' },
+    { mask: 0x200, name: 'Writing to the memory (EEPROM) failed' },
+    { mask: 0x800, name: 'Check at the start failed' },
+    { mask: 0x1000, name: 'Controller too hot' },
+    { mask: 0x2000, name: 'Overcurrent, found by the software' },
+    { mask: 0x4000, name: 'Throttle failure' },
+    { mask: 0x8000, name: 'Current sensor 1' },
+    { mask: 0x10000, name: 'Current sensor 2' },
+    { mask: 0x20000, name: 'Brake failure' },
+    { mask: 0x40000, name: 'Selection of the Hall sensors' },
+    { mask: 0x80000, name: 'Driver of the power transistors' },
+    { mask: 0x100000, name: 'Short circuit in a transistor on the high side' },
+    { mask: 0x200000, name: 'Phase wire not connected' },
+    { mask: 0x400000, name: 'Phase wire short circuit' },
+    { mask: 0x800000, name: 'Chip of the controller failed' },
+    { mask: 0x1000000, name: 'Pre-charge failed' },
+    { mask: 0x8000000, name: 'Motor too hot' },
+    { mask: 0x80000000, name: 'State of charge is 0' },
+];
+
+/** A fault mask as its 4 bytes in the message. */
+export function faultBytes({ mask }: Fault): string {
+    return toHex([24, 16, 8, 0].map(shift => (mask >>> shift) & 0xff));
+}

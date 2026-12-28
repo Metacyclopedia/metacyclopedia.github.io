@@ -33,6 +33,20 @@ function resolves(fromFile: string, url: string): boolean {
     return existsSync(target);
 }
 
+function ids(file: string): Set<string> {
+    const html = readFileSync(file, 'utf8');
+
+    return new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+}
+
+function anchorExists(fromFile: string, url: string): boolean {
+    const [path, anchor] = url.split('#');
+    const start = path.startsWith('/') ? join(dist, path) : join(dirname(fromFile), path);
+    const target = path ? join(normalize(start), 'index.html') : fromFile;
+
+    return existsSync(target) && ids(target).has(decodeURIComponent(anchor));
+}
+
 describe.skipIf(!existsSync(dist))('built site', () => {
     const pages = existsSync(dist) ? htmlFiles(dist) : [];
 
@@ -46,6 +60,17 @@ describe.skipIf(!existsSync(dist))('built site', () => {
             const html = readFileSync(page, 'utf8');
             const broken = localTargets(html).filter(url => !resolves(page, url));
             expect(broken).toEqual([]);
+        }
+    );
+
+    test.each(pages.map(page => [page.slice(dist.length), page]))(
+        '%s links only to anchors that exist',
+        (_, page) => {
+            const html = readFileSync(page, 'utf8');
+            const urls = [...html.matchAll(/\shref="([^"]*#[^"]+)"/g)]
+                .map(m => (m[1].startsWith(site) ? m[1].slice(site.length) : m[1]))
+                .filter(url => !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url));
+            expect(urls.filter(url => !anchorExists(page, url))).toEqual([]);
         }
     );
 

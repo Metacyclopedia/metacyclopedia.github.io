@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 import {
+    answerToCan,
     answerToSerial,
     crc16,
+    faultBytes,
+    faults,
     metacycleSettings,
     parseHex,
     settings,
@@ -56,6 +59,7 @@ describe('live data', () => {
         expect(toHex(answerToSerial(can))).toBe(
             'c0 14 0d 59 42 03 03 00 00 00 00 00 00 00 00 00 32 32 00 00 49 00 8b 0d',
         );
+        expect(answerToCan(answerToSerial(can))).toEqual(can);
     });
 });
 
@@ -68,12 +72,61 @@ describe('settings', () => {
         expect(metacycleSettings).toHaveLength(119);
     });
 
-    test('swapping changes only the 16-bit values, and twice changes nothing', () => {
+    // Written by hand, so that a mistake in the list of settings is found.
+    test('exactly these values have two bytes, swapped on CAN', () => {
+        expect(swappedWords).toEqual([
+            2, 4, 7, 9, 11, 13, 15, 17, 22, 24, 26, 34, 39, 41, 43, 52, 54, 56,
+            61, 63, 65, 68, 70, 72, 74, 76, 78, 80, 82, 85, 87, 89, 91, 93, 95,
+            97, 99, 108, 110,
+        ]);
+    });
+
+    test('swapping changes only those, and twice changes nothing', () => {
         const numbers = Array.from({ length: 119 }, (_, i) => i);
         const swapped = swapWords(numbers);
+        expect(swapped.slice(0, 10)).toEqual([0, 1, 3, 2, 5, 4, 6, 8, 7, 10]);
         expect(numbers.filter(i => swapped[i] !== i)).toEqual(
             swappedWords.flatMap(first => [first, first + 1]),
         );
         expect(swapWords(swapped)).toEqual(numbers);
+    });
+
+    test.each([
+        [13, 'Voltage calibration'],
+        [15, 'Current calibration'],
+        [34, 'Hall shift angle'],
+        [46, 'direction'],
+        [67, 'Weak flux calibration when written'],
+        [84, 'Weak flux calibration when read'],
+        [101, 'CAN channel and speed'],
+        [108, 'Starting torque'],
+    ])('byte %i is %s', (first, name) => {
+        expect(settings.find(s => s.first === first)?.name).toContain(name);
+    });
+
+    test('the ports are in the order of the messages', () => {
+        const ports = settings.filter(({ name }) => name.startsWith('Port '));
+        expect(ports.map(({ name }) => name.slice(5)).join(' ')).toBe(
+            'PD0 JTCK SWD PA11 PB3 PD1 PA12 PC15 PA0 PB9 PB4 PA15 PB2 PC14 PB5 PD15',
+        );
+    });
+
+    test('the settings of a Metacycle are the captured ones', () => {
+        expect(crc16(swapWords(metacycleSettings))).toBe(0xe483);
+    });
+});
+
+describe('faults', () => {
+    test('every fault is another single bit', () => {
+        const bits = faults.map(({ mask }) => Math.log2(mask));
+        expect(bits).toEqual([
+            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+            20, 21, 22, 23, 24, 27, 31,
+        ]);
+    });
+
+    test('a mask is shown like in the message', () => {
+        expect(faults.map(faultBytes)).toContain('00 00 02 00');
+        expect(faultBytes(faults[faults.length - 1])).toBe('80 00 00 00');
     });
 });

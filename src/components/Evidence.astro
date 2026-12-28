@@ -7,7 +7,7 @@ interface Props {
 }
 
 const labels = {
-    metacycle: 'Metacycle',
+    metacycle: 'Measured: Metacycle',
     recorded: 'Recorded elsewhere',
     software: 'Votol software',
     code: 'Code only',
@@ -24,18 +24,22 @@ const programs: Record<string, string> = {
 const { kind, src } = Astro.props;
 const on = Astro.props.on ?? (kind === 'code' && src && programs[src]);
 const text = on ? `${labels[kind]}: ${on}` : labels[kind];
+// Screen readers don't show the border, so they say what the words are.
 ---
 
 {src ? (
     <a class:list={['evidence', kind]} href={`/can-bus/sources/#src-${src}`}>
-        {text}
+        <span class="hidden">Evidence: </span>{text}
     </a>
 ) : (
-    <span class:list={['evidence', kind]}>{text}</span>
+    <span class:list={['evidence', kind]}>
+        <span class="hidden">Evidence: </span>{text}
+    </span>
 )}
 
 <style>
     .evidence {
+        position: relative;
         display: inline-block;
         padding: 0 0.5em;
         border: 2px solid;
@@ -44,6 +48,14 @@ const text = on ? `${labels[kind]}: ${on}` : labels[kind];
         font-weight: bold;
         line-height: 1.5;
         background-color: white;
+    }
+
+    .hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
     }
 
     a.evidence:hover,
