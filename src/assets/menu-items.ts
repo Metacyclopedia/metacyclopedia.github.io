@@ -140,8 +140,8 @@ component(
             {
                 text: 'Hardware',
                 children: [
-                    { href: '/programming-cable/', text: 'Programming Cable' },
                     { href: '/metahack/', text: 'MetaHack' },
+                    { href: '/programming-cable/', text: 'Programming Cable' },
                 ],
             },
             { href: '/motor/', text: 'Motor' },
