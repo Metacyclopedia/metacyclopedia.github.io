@@ -69,13 +69,30 @@ const description = 'Solutions for common Metacycle issues.';
         </li>
     </ul>
 
+    <h4 id="throttle-error-after-remote-control">Throttle Symbol or "Hall Fault" After Using Remote Control</h4>
+
+    <p>
+        This is normal after software such as EM_V3-40 or Revvia used remote control.
+        If the vehicle is safely on a stand, shift to drive and tap the throttle
+        slightly to clear the error. Otherwise, simply drive forward a tiny bit. Or turn
+        the vehicle off for 10 seconds and on again.
+    </p>
+
+    <p>
+        If the error doesn't clear, or appears without remote control, don't ride and
+        check the throttle. <Link href="/serial-protocol/#hall-fault-light"
+            >Why this happens</Link
+        >.
+    </p>
+
     <h4>"Hall Fault", "Motor Hall" or a Hall Sensor Error Is Shown</h4>
 
     <ul>
         <li>
             <b>Hall Fault</b> in EM_V3-40 is the throttle error, not the motor's
-            sensors. Right after using remote control, this is normal, and it stays
-            visible until the motor starts. See <Link
+            sensors. Right after using remote control, this is normal: <a
+                href="#throttle-error-after-remote-control">how to clear it</a
+            >. See also <Link
                 href="/serial-protocol/#hall-fault-light">when it is a real problem</Link
             >.
         </li>
