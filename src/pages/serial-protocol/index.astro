@@ -5,6 +5,7 @@ import CodeBlock from '@/components/CodeBlock.astro';
 import DataTable from '@/components/DataTable.astro';
 import E from '@/components/Evidence.astro';
 import Notice from '@/components/Notice.astro';
+import { faultBytes, faults } from '@/lib/votol';
 
 const description =
     'The serial protocol used by the VOTOL programming cable and USB adapter.';
@@ -64,6 +65,16 @@ const description =
         </li>
     </ul>
 
+    <Notice>
+        <p>
+            <b>Some messages and settings can turn the motor, or leave a
+            controller that doesn't answer.</b> Read the <a href="#hazards"
+                >hazards</a
+            > first. Lift the driven wheel and save your settings before you send
+            anything but LDGET.
+        </p>
+    </Notice>
+
     <h2 id="contents">Contents</h2>
 
     <ul>
@@ -74,7 +85,9 @@ const description =
                 >RESET</a
             >, <a href="#clerr-request">CLERR</a>, <a href="#restt-request"
                 >RESTT</a
-            >, <a href="#show-request">SHOW</a> (live data), <a
+            >, <a href="#show-request">SHOW</a> (live data, <a href="#faults"
+                >faults</a
+            >),  <a
                 href="#other-commands">other commands</a
             >
         </li>
@@ -140,7 +153,7 @@ const description =
             Negative numbers are saved as two's complement. <code>ff</code> is -1,
             <code>fe</code> is -2, <code>fd</code> is -3. To convert to a two-byte
             negative number, take the first overflow value (256 for one byte, 65536
-            for two bytes) and add the negative number. 65535 + (-2) is 65534, which
+            for two bytes) and add the negative number. 65536 + (-2) is 65534, which
             is <code>ff fe</code>. Convert back from hex by checking if the high
             bit is set. If so, take the number and subtract the overflow value; <code
                 >ff fe</code
@@ -205,7 +218,8 @@ const description =
     <p>
         7 responses are provided to the LDGET request. A Metacycle sends them
         about 100 ms apart, starting with page 7 and ending with page 1. The
-        first one comes after about 35 ms.
+        first one comes after about 35 ms, or about 108 ms when the settings were
+        read just before.
     </p>
 
     <CodeBlock>
@@ -306,7 +320,7 @@ const description =
             when you read again.
         </li>
         <li>
-            Fault bit 9 (<code>00 00 02 00</code>, "EEPROM write") could be
+            Fault <code>00 00 02 00</code> ("EEPROM write") could be
             normal after writing, until the controller is restarted. One author
             notes that it needs a reset then. <E
                 kind="claim"
@@ -393,7 +407,13 @@ const description =
 
     <h4 id="restt-request">RESTT Request</h4>
 
-    <p>Resets the debugging line.</p>
+    <p>
+        Resets the debugging line. votol-studio describes it as resetting the
+        USB adapter, which is what CLERR seems to do here. <E
+            kind="code"
+            src="studio"
+        />
+    </p>
 
     <CodeBlock>
         c9 14 <b>02 52 45 53 54 54 00 00 00 00 00 00 00 00 00 00 00 00 00 00</b> 9b
@@ -586,13 +606,20 @@ const description =
         0d
     </CodeBlock>
 
+    {/* Replace this sample and the note by a captured message with rpm. */}
     <p>
-        This sample is put together from two messages, so its checksum <code
-            >01</code
-        > is wrong. With these values, it would be <code>5a</code>. It is good to
-        explain the values, but don't test a program with it. This one was captured
-        on a parked Metacycle and is complete: 77.1 V, 0 A, 0° C, mid gear,
-        parked, side stand down.
+        This sample was probably put together from two messages, so its checksum
+        <code>01</code> is wrong. With these values, it would be <code>5a</code
+        >. The RPM of 696, both temperatures (43° C and 25° C) and <code
+            >22 d6</code
+        > are the same as in an example from a forum, and not from a Metacycle.
+        The sample is good to explain the values, but don't test a program with
+        it.
+    </p>
+
+    <p>
+        This one was captured on a parked Metacycle and is complete: 77.1 V, 0 A,
+        0° C, mid gear, parked, side stand down.
     </p>
 
     <CodeBlock>
@@ -625,7 +652,7 @@ const description =
         <li>
             When requesting axis amperage, this is fixed-point Q-axis amperage. <code
                 >ffff</code
-            > = -1, which is probably -0.01 A.
+            > = -1, which may be -0.01 A. <E kind="guess" />
         </li>
     </ul>
 
@@ -649,12 +676,12 @@ const description =
         <li>
             When requesting axis amperage, this is fixed-point D-axis amperage. <code
                 >fff8</code
-            > is -8, which is probably -0.08 A.
+            > is -8, which may be -0.08 A. <E kind="guess" />
         </li>
     </ul>
 
     <p id="axis-values">
-        <b>Axis values seem to have two decimals,</b> while battery values have one.
+        <b>Axis voltages seem to have two decimals,</b> while battery values have one.
         This isn't proven. The manuals of Votol say that the Q-axis voltage should
         be 2000 to 3000. That fits 20 to 30 V. With one decimal, it would be 200
         to 300 V, more than the battery has. <E
@@ -662,16 +689,17 @@ const description =
             on="Votol manual"
             src="ever"
         /> A log of an EM-100S at 50 V shows 9 to 11 V at about 200 RPM with two
-        decimals. <E kind="recorded" on="EM-100S" src="aio" /> An earlier version
-        of this page had one decimal.
+        decimals. <E kind="recorded" on="EM-100S" src="aio" /> For the
+        amperage there is no evidence yet, only that the voltage has two. An
+        earlier version of this page had one decimal for both.
     </p>
 
     <p><code>01</code> - Unknown.</p>
 
     <p>
-        <code>00 00 00 00</code> - Fault code bitmask. See the tabs in
-        <Link href="/Downloads/Fault Codes.xlsx">this spreadsheet</Link>
-        for fault codes for an explanation of the fault code bits.
+        <code>00 00 00 00</code> - Fault code bitmask. See <a href="#faults"
+            >the list of faults</a
+        >.
     </p>
 
     <p>
@@ -692,11 +720,13 @@ const description =
 
     <p id="start-temperature">
         Right after turning on, a controller can send <code>92</code>, which is
-        96° C, for a moment. This isn't a real temperature. It was seen in this
+        96° C. This probably isn't a real temperature, but a value from before the
+        first measurement. <E kind="guess" /> It was seen in this
         message on one vehicle and in the <Link
             href="/can-bus/broadcasts/#100955A0">CAN broadcasts</Link
         > of another. <E kind="recorded" on="serial" src="lau" />
-        <E kind="recorded" on="93 V bike" src="nak" />
+        <E kind="recorded" on="93 V bike" src="nak" /> On the second one, it stayed
+        for at least 0.8 seconds, until the first live data request.
     </p>
 
     <p>
@@ -709,7 +739,7 @@ const description =
         Metacycle at 0° C sent <code>00 00</code>.
     </p>
 
-    <p><code>80</code> - Bitmask.</p>
+    <p id="gear-flags"><code>80</code> - Bitmask.</p>
     <ul>
         <li>
             Bits <code>01</code>, <code>02</code>: Current gear. <code>0</code> is
@@ -747,7 +777,32 @@ const description =
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4 id="firmware">Firmware Download</h4>
+    <h3 id="faults">Faults</h3>
+
+    <p>
+        These are the 4 bytes of the fault bitmask in the SHOW response. Several
+        faults can be there together. Then their bits are added: <code
+            >00 00 00 84</code
+        > is <code>80</code> and <code>04</code>. The list is from <Link
+            href="/Downloads/Fault Codes.xlsx">this spreadsheet</Link
+        >, which also says what to check. Bits that aren't in the list have no
+        known meaning.
+    </p>
+
+    <DataTable label="Bits of the fault mask">
+        <thead>
+            <tr>
+                <th scope="col">Bytes</th><th scope="col">Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            {faults.map(fault => (
+                <tr><td><code>{faultBytes(fault)}</code></td><td>{fault.name}</td></tr>
+            ))}
+        </tbody>
+    </DataTable>
+
+    <h3 id="firmware">Firmware Download</h3>
 
     <p>
         The "Download" button in EM_V3-40 starts with a message that has "BLOOD"
@@ -757,7 +812,7 @@ const description =
         controller that you need.
     </p>
 
-    <h4 id="other-commands">Other Commands</h4>
+    <h3 id="other-commands">Other Commands</h3>
 
     <p>
         These commands were not seen on a Metacycle. They are only known from <Link
@@ -769,7 +824,7 @@ const description =
         What the controller answers isn't known. Nobody reports having tried them.
     </p>
 
-    <DataTable label="Commands from votol-studio" width="36em">
+    <DataTable label="Commands from votol-studio">
         <thead>
             <tr>
                 <th scope="col">Text</th><th scope="col">Bytes</th><th
@@ -793,7 +848,7 @@ const description =
         </tbody>
     </DataTable>
 
-    <h4 id="rsfse">RSFSE, the Factory Reset</h4>
+    <h3 id="rsfse">RSFSE, the Factory Reset</h3>
 
     <Notice>
         <p>
@@ -1273,7 +1328,8 @@ const description =
         <li>
             Controllers without CAN can have a leftover from memory here. On an
             EM-50 and an EM-100, it is the same as the last byte of Config
-            Settings 1. <E kind="recorded" on="EM-100" src="far" />
+            Settings 1. <E kind="recorded" on="EM-50" src="hack" />
+            <E kind="recorded" on="EM-100" src="far" />
         </li>
     </ul>
 
@@ -1323,8 +1379,7 @@ const description =
     <p><code>00 00</code> - Torque smoothing factor.</p>
 
     <p>
-        <code>00 00 00 00 00 00 00</code> - Unused / reserved. Sometimes has values
-        that come from Config Settings 1. When written as INI files, these could
+        <code>00 00 00 00 00 00 00</code> - Unused / reserved. Sometimes has values that come from other config settings, usually 1. When written as INI files, these could
         also have random data even if the controller's settings do not change.
     </p>
 
@@ -1332,8 +1387,8 @@ const description =
         This was captured on a Metacycle: the first reading had only zeros here.
         A second reading right after it had <code>e8 02 26 05 d2 00 51</code>.
         These are the last 7 bytes of Config Settings 1, which was the message
-        before, and they are at the same place in the message. So the controller
-        doesn't clear its memory between two messages. Ignore these bytes when
+        before, and they are at the same place in the message. So the controller or the
+        cable doesn't clear its memory between two messages. <E kind="guess" /> Ignore these bytes when
         you compare two readings.
     </p>
 
@@ -1391,11 +1446,15 @@ const description =
 
     <p>
         Bytes are counted from 0 to 118 over all 7 pages here, so page 1 has 0
-        to 16. This is the line in an INI file, minus 1. All programs of Votol
-        that were disassembled do the same. <E kind="software" src="votol" />
+        to 16. This is the line in an INI file, minus 1. The programs
+        EM_V3-40, V3-50, EMsport-SIA-1 and sport-9 were disassembled. All of
+        them read the weak flux value at 84 and write it at 67. <E
+            kind="software"
+            src="votol"
+        />
     </p>
 
-    <DataTable label="Bytes that differ between reading and writing" width="40em">
+    <DataTable label="Bytes that differ between reading and writing">
         <thead>
             <tr>
                 <th scope="col">Byte</th><th scope="col">Page, byte in message</th
@@ -1418,7 +1477,10 @@ const description =
             <tr>
                 <td>101</td><td>6, 21</td>
                 <td>CAN bus settings</td>
-                <td>Sent back as it was read</td>
+                <td>
+                    Sent back as it was read. EMsport-SIA-1 and sport-9 don't use
+                    it
+                </td>
             </tr>
             <tr>
                 <td>112-118</td><td>7, 15 to 21</td>
@@ -1426,17 +1488,63 @@ const description =
                 <td>Sent back as they were read</td>
             </tr>
             <tr>
-                <td>All other bytes</td><td></td>
-                <td colspan="2">
-                    The same place. But the software always writes <code>c</code
-                    > into the high half of every port, also where a Metacycle has
-                    <code>5</code> (PC15)
+                <td>46, motor rotation</td><td>3, 17</td>
+                <td>Bit <code>80</code> on = reverse</td>
+                <td>
+                    The same with V3-40 and V3-50. <b
+                        >EMsport-SIA-1 and sport-9 invert this bit with every
+                        write,</b
+                    > see <a href="#rotation">below</a>
                 </td>
+            </tr>
+            <tr>
+                <td>46 and 51, unknown bits</td><td>3, 17 and 4, 5</td>
+                <td>
+                    Bits <code>01</code>, <code>02</code>, <code>04</code> of 46,
+                    and <code>80</code> of 51
+                </td>
+                <td>Always 0</td>
+            </tr>
+            <tr>
+                <td>52-53, booster speed</td><td>4, 6 and 7</td>
+                <td>Any number</td>
+                <td>Rounded to a whole percent</td>
+            </tr>
+            <tr>
+                <td>68-83, 85-100, ports</td><td>5 and 6</td>
+                <td>
+                    The high half of the first byte is mostly <code>c</code>, but
+                    <code>5</code> for PC15 on a Metacycle
+                </td>
+                <td>The high half is always <code>c</code></td>
+            </tr>
+            <tr>
+                <td>All other bytes</td><td></td>
+                <td>The same place</td>
+                <td>The same place</td>
             </tr>
         </tbody>
     </DataTable>
 
-    <h4 id="weak-flux">The Two Places of the Weak Flux Calibration</h4>
+    <h3 id="rotation">Two Programs That Invert the Motor Rotation</h3>
+
+    <Notice>
+        <p>
+            <b>Every write with EM_V3-EMsport-SIA-1 or EM_V3-sport-9 inverts the
+            bit for the motor rotation</b> (byte 46, bit <code>80</code>), even
+            when you changed something else. They show the bit correctly when they
+            read it, but write the opposite. <E kind="software" src="votol" />
+        </p>
+        <p>
+            <b>The motor may turn the other way afterwards.</b> <E
+                kind="guess"
+            /> Better use EM_V3-40 or V3-50, which don't do this. If you used one
+            of the two, read again after every write, check "Motor rotation
+            changing", and lift the wheel for the first test.
+        </p>
+    </Notice>
+
+    <h3 id="weak-flux">The Two Places of the Weak Flux Calibration</h3>
 
     <p>
         <b>A program that writes back exactly what it read sends 3 instead of 10
@@ -1446,28 +1554,42 @@ const description =
 
     <ul>
         <li>
-            The programs of Votol read byte 84 and write byte 67. This was
-            found twice, independently. <E kind="software" src="votol" />
+            The programs of Votol read byte 84 and write byte 67. This is our own
+            analysis. <E kind="software" src="votol" /> votol-monitor, which was
+            made by somebody else, reads byte 84 too, but this doesn't tell
+            where to write it. <E kind="code" src="nak" />
         </li>
         <li>
-            Two saved files of an EM-100 fit this. In the first, byte 67 is 3
-            and byte 84 is 30, so a change from 30 to 3 was prepared. In the
-            second, five days later, both are 3. <E
+            The <Link href="/Downloads/Factory 2021 Metacycle Settings.ini"
+                >factory settings of a Metacycle</Link
+            >, saved with EM_V3-40, have 10 at both bytes. This fits, because the
+            software puts the value at 67 when it saves a file. A reading from
+            the controller has 3 at 67.
+        </li>
+        <li>
+            Two saved files of an EM-100 fit as well. In the first, byte 67 is 3
+            and byte 84 is 30. In the second, five days later, both are 3. <E
                 kind="recorded"
                 on="EM-100"
                 src="far"
-            /> But nobody described how these files were made.
+            /> Perhaps a change from 30 to 3 was prepared in the first one. <E
+                kind="guess"
+            /> But nobody described how these files were made. The calibration is
+            also different (<code>05 a3 00 44</code> and <code>05 b3 00 45</code
+            >), so they may be from two controllers.
         </li>
         <li>
             <b>Not proven:</b> what a controller does with the two bytes. The test
             is to change the value from 10 to 11 with the original software, read
-            it again, and set it back to 10. Nobody has done that yet.
+            it again, and set it back to 10. Nobody has done that yet. See <Link
+                href="/can-bus/listening/#step-10">the steps</Link
+            >.
         </li>
     </ul>
 
     <h2 id="hazards">Hazards</h2>
 
-    <DataTable label="Hazards of messages and settings" width="40em">
+    <DataTable label="Hazards of messages and settings">
         <thead>
             <tr>
                 <th scope="col">What</th><th scope="col">What can happen</th><th
@@ -1492,7 +1614,9 @@ const description =
             <tr>
                 <td>SHOW with <code>55</code> before the calibration</td>
                 <td>Probably stores the calibration permanently</td>
-                <td><E kind="software" src="votol" /></td>
+                <td>
+                    <E kind="software" src="votol" /> Effect: <E kind="guess" />
+                </td>
             </tr>
             <tr>
                 <td>A port with a self-learning function, then a restart</td>
@@ -1500,6 +1624,47 @@ const description =
                     <b>The motor turns by itself.</b> Lift the wheel, and set the
                     port back afterwards
                 </td>
+                <td><E kind="claim" on="Votol manual" src="ever" /></td>
+            </tr>
+            <tr>
+                <td>
+                    Writing with <a href="#rotation"
+                        >EM_V3-EMsport-SIA-1 or EM_V3-sport-9</a
+                    >
+                </td>
+                <td>
+                    Inverts the bit for the motor rotation every time. <b
+                        >The motor may turn the other way</b
+                    >
+                </td>
+                <td>
+                    <E kind="software" src="votol" /> Effect: <E kind="guess" />
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Remote control and lock together, then a restart, with
+                    firmware for a magnetic encoder
+                </td>
+                <td><b>Starts self-learning, and the motor turns</b></td>
+                <td><E kind="claim" on="Votol manual" src="ever" /></td>
+            </tr>
+            <tr>
+                <td>5 V or the thick plus wire on the serial plug</td>
+                <td>Burns the port of the controller</td>
+                <td><E kind="claim" on="Votol manual" src="ever" /></td>
+            </tr>
+            <tr>
+                <td>Another battery with the old regenerative current</td>
+                <td>
+                    The new battery may not accept it. Turn regeneration off first
+                    (bytes 7 and 8 = 0)
+                </td>
+                <td><E kind="claim" on="Votol manual" src="ever" /></td>
+            </tr>
+            <tr>
+                <td>Hill descent control with a hub motor</td>
+                <td>Can loosen the axle</td>
                 <td><E kind="claim" on="Votol manual" src="ever" /></td>
             </tr>
             <tr>
@@ -1540,11 +1705,11 @@ const description =
     </DataTable>
 
     <p>
-        The controller doesn't check if a value makes sense. An EM-100 accepted
+        The controller doesn't always check if a value makes sense. An EM-100 accepted
         10.0 V as its undervoltage. <E kind="recorded" on="EM-100" src="far" />
     </p>
 
-    <h4 id="can-id">Losing Contact After Changing a CAN ID</h4>
+    <h3 id="can-id">Losing Contact After Changing a CAN ID</h3>
 
     <p>
         When a port is set to one of the CAN ID functions by accident, the

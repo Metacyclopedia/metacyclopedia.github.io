@@ -40,6 +40,16 @@ const description =
     </p>
 
     <p>
+        <b>Don't write with EM_V3-sport-9 or EM_V3-EMsport-SIA-1.</b> They invert
+        the motor rotation with every write, whatever you change, so the motor may
+        turn the other way afterwards. EM_V3-40 and V3-50 don't do this. See <Link
+            href="/serial-protocol/#rotation">what to check</Link
+        > if you used one of them. At the end of this page are <a
+            href="#other-programs">programs by other people</a
+        >.
+    </p>
+
+    <p>
         To start programming <Link href="/controller/">the controller</Link>,
         you need to have the controller powered on.
     </p>
@@ -49,47 +59,6 @@ const description =
             href="https://endless-sphere.com/sphere/threads/votol-em-100-em-150-controllers.95969/"
             >lengthy thread discussing many parts</Link
         >.
-    </p>
-
-    <h2 id="other-programs">Other Programs</h2>
-
-    <h3 id="votol-studio">votol-studio</h3>
-
-    <p>
-        <Link href="https://github.com/Musabbarel/votol-studio">votol-studio</Link
-        > is a free program (GPL-3.0) by Ömer Musab Barel for Windows, macOS and Linux.
-        The project describes itself as a replacement for Votol's EM_V60. It reads
-        and writes the settings, makes backups, shows live data and records it. The
-        screens are in Turkish.
-    </p>
-
-    <ul>
-        <li>
-            <b>As far as we know, nobody has tried it on a Metacycle.</b>
-        </li>
-        <li>
-            <b>Use it only for reading for now.</b> It reads and writes the weak
-            flux value at byte 67. The programs of Votol that were disassembled read
-            byte 84 and write byte 67. A Metacycle has 3 at byte 67 and 10 at byte
-            84. So writing any setting with it could change this value from 10 to
-            3. <Link href="/serial-protocol/#weak-flux"
-                >What is known about this</Link
-            >.
-        </li>
-        <li>
-            It also has a button for a <Link href="/serial-protocol/#rsfse"
-                >factory reset</Link
-            >. Don't press it. Nobody reports having tried it.
-        </li>
-    </ul>
-
-    <h3 id="em-v60">EM_V60</h3>
-
-    <p>
-        This is a newer program from Votol. It was seen in a <Link
-            href="https://github.com/Ever17lab/votol">collection of Votol files</Link
-        > on GitHub, also in a version with Russian hints. It isn't offered here,
-        and we haven't examined or tried it.
     </p>
 
     <h2>Disclaimer</h2>
@@ -883,5 +852,44 @@ const description =
         See the field explanation on the <Link href="/serial-protocol/"
             >serial protocol</Link
         > page.
+    </p>
+
+    <h2 id="other-programs">Other Programs</h2>
+
+    <h3 id="votol-studio">votol-studio</h3>
+
+    <p>
+        <Link href="https://github.com/Musabbarel/votol-studio">votol-studio</Link
+        > is a free program (GPL-3.0) by Ömer Musab Barel for Windows, macOS and Linux.
+        The project describes itself as a replacement for Votol's EM_V60. It reads
+        and writes the settings, makes backups, shows live data and records it. The
+        screens are in Turkish.
+    </p>
+
+    <ul>
+        <li>
+            <b>As far as we know, nobody has tried it on a Metacycle.</b>
+        </li>
+        <li>
+            <b>Use it only for reading for now.</b> It writes the weak flux
+            value in another way than the programs of Votol, so writing any
+            setting with it could change this value without notice. <Link href="/serial-protocol/#weak-flux"
+                >What is known about this</Link
+            >.
+        </li>
+        <li>
+            It also has a button for a <Link href="/serial-protocol/#rsfse"
+                >factory reset</Link
+            >. Don't press it. Nobody reports having tried it.
+        </li>
+    </ul>
+
+    <h3 id="em-v60">EM_V60</h3>
+
+    <p>
+        This is a newer program from Votol. It was seen in a <Link
+            href="https://github.com/Ever17lab/votol">collection of Votol files</Link
+        > on GitHub, also in a version with Russian hints. It isn't offered here,
+        and we haven't examined or tried it.
     </p>
 </DefaultLayout>
