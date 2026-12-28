@@ -810,11 +810,8 @@ const description =
         (<code>00 04 00 00</code>) has <a href="#hall-fault">another name here</a>.
         <code>00 00 02 00</code> came after every recorded write over CAN, although the
         settings were stored, and went away after a restart.
-        <E kind="metacycle" /> The meanings of
-        <code>00 80 00 00</code> and <code>01 00 00 00</code> aren't certain,
-        because Votol's spreadsheet and the <Link href="/software/#wechat"
-            >WeChat mini apps</Link
-        > disagree. Bits that aren't in the list have no known meaning.
+        <E kind="metacycle" /> For some bits, <a href="#disputed-faults">the names
+        disagree</a>. Bits that aren't in the list have no known meaning.
     </p>
 
     <DataTable label="Bits of the fault mask" isNarrow>
@@ -894,10 +891,75 @@ const description =
         function. <E kind="firmware" /> The <Link href="/software/#wechat"
             >WeChat mini apps</Link
         > call it "main contactor". It may mean that the relay was
-        already closed, for example because it is stuck. <E kind="guess" /> We know
-        of no recording with this bit in live data, so it isn't known if a controller ever sends
-        it.
+        already closed, for example because it is stuck. <E kind="guess" /> The program
+        can pass this bit on to the live data, but only while the motor stands
+        still. <E kind="firmware" /> We know of no recording with it.
     </p>
+
+    <h4 id="disputed-faults">Faults With Different Names</h4>
+
+    <p>
+        Votol's spreadsheet and the <Link href="/software/#wechat"
+            >WeChat mini apps</Link
+        > give some bits different names. This is what the controller's program does
+        in versions 30 and 94. Which version a Metacycle has is not known.
+        <E kind="firmware" />
+    </p>
+
+    <DataTable label="Faults with different names">
+        <thead>
+            <tr>
+                <th scope="col">Bytes</th>
+                <th scope="col">Spreadsheet</th>
+                <th scope="col">Mini apps</th>
+                <th scope="col">In the program</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>00 00 00 20</code>, bit 5</td>
+                <td>Controller error</td>
+                <td>Programming</td>
+                <td>
+                    Version 30 sets it at the start when the zero point of the
+                    current sensors is wrong. Version 94 never sets it
+                </td>
+            </tr>
+            <tr>
+                <td><code>00 04 00 00</code>, bit 18</td>
+                <td>Hall error</td>
+                <td>Main contactor</td>
+                <td>Main relay, see <a href="#hall-fault">above</a></td>
+            </tr>
+            <tr>
+                <td><code>00 40 00 00</code>, bit 22</td>
+                <td>Phase wire short circuit</td>
+                <td>Driver or chip power supply</td>
+                <td>We found no place that sets it</td>
+            </tr>
+            <tr>
+                <td><code>00 80 00 00</code>, bit 23</td>
+                <td>Controller failure</td>
+                <td>Pre-charge</td>
+                <td>
+                    A measured value inside the controller is out of range. Probably
+                    the supply voltage of its chip <E kind="guess" />
+                </td>
+            </tr>
+            <tr>
+                <td><code>01 00 00 00</code>, bit 24</td>
+                <td>Pre-charge failure</td>
+                <td>SPI communication</td>
+                <td>Pre-charging</td>
+            </tr>
+            <tr>
+                <td><code>02 00 00 00</code>, bit 25</td>
+                <td>Not in the list</td>
+                <td>Magnetic encoder</td>
+                <td>We found no place that sets it</td>
+            </tr>
+        </tbody>
+    </DataTable>
 
     <h3 id="firmware">Firmware Download</h3>
 
