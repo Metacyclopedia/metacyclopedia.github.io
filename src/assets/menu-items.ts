@@ -96,19 +96,19 @@ component(
             { href: '/controller/', text: 'Controller' },
             { href: '/display-unit/', text: 'Display Unit' },
             { href: '/files/', text: 'Files' },
-            { href: '/metahack/', text: 'MetaHack' },
+            { href: '/programming-cable/', text: 'Hardware: Programming Cable' },
+            { href: '/metahack/', text: 'Hardware: MetaHack' },
             { href: '/motor/', text: 'Motor' },
             { href: '/parts/', text: 'Parts' },
             { href: '/problems/', text: 'Problems' },
             { href: '/programming/', text: 'Programming' },
-            { href: '/programming-cable/', text: 'Programming Cable' },
             { href: '/registration/', text: 'Registration & VIN' },
             { href: '/removing-alarm-system/', text: 'Removing Alarm System' },
             { href: '/serial-protocol/', text: 'Serial Protocol' },
             { href: '/software/', text: 'Software' },
+            { href: '/windows-software/', text: 'Software: EM-v3' },
             { href: '/tools/', text: 'Tools' },
             { href: '/tutorials/', text: 'Tutorials' },
-            { href: '/windows-software/', text: 'Windows Software' },
         ];
     }
 );

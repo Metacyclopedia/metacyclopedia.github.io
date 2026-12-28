@@ -1317,7 +1317,10 @@ ${frames('3ff   ', requestOnCan)}`}
                     <code>PN</code> (answer)
                 </td>
                 <td>Confirms that settings were written</td>
-                <td>Unknown. It could be made by the cable</td>
+                <td>
+                    Made by the cable, not the controller (bench test). A CAN
+                    program should not wait for it on the bus
+                </td>
                 <td>A program that waits for it could wait forever</td>
             </tr>
             <tr>
@@ -1326,7 +1329,8 @@ ${frames('3ff   ', requestOnCan)}`}
                 </td>
                 <td>Restarts the controller</td>
                 <td>
-                    Unknown. Turning the vehicle off and on also restarts it
+                    Goes out as <code>02 55 aa aa</code> on <code>3ff</code>
+                    (bench test). Turning the vehicle off and on also restarts it
                 </td>
                 <td>
                     Not while riding. Starts self-learning if a port is set to
@@ -1347,11 +1351,10 @@ ${frames('3ff   ', requestOnCan)}`}
                 <td>
                     <code>CLERR</code>
                 </td>
-                <td>Clears faults, or resets the cable</td>
+                <td>Clears the controller's faults</td>
                 <td>
-                    Unknown. Maybe it is only for the cable and never on the
-                    bus.
-                    <E kind="guess" />
+                    Goes out as <code>06 55 aa aa</code> on <code>3ff</code>, to
+                    the controller (bench test). It does not reset the cable
                 </td>
                 <td>Could hide a fault that is still important</td>
             </tr>
@@ -1361,7 +1364,7 @@ ${frames('3ff   ', requestOnCan)}`}
                 </td>
                 <td>Clears faults without CAN</td>
                 <td>
-                    Probably not used. <E kind="guess" />
+                    Nothing on the bus, and no answer (bench test)
                 </td>
                 <td>Same</td>
             </tr>
@@ -1369,9 +1372,9 @@ ${frames('3ff   ', requestOnCan)}`}
                 <td>
                     <code>RESTT</code>
                 </td>
-                <td>Restarts the debug line</td>
+                <td>Restarts the cable</td>
                 <td>
-                    Unknown. Maybe only for the cable. <E kind="guess" />
+                    Nothing on the bus; it restarts the cable itself (bench test)
                 </td>
                 <td>None known</td>
             </tr>
@@ -1416,7 +1419,7 @@ ${frames('3ff   ', requestOnCan)}`}
                     Comes at the start and after <code>RESTT</code>
                 </td>
                 <td>
-                    Probably made by the cable. <E kind="guess" />
+                    Made by the cable, not the controller (bench test)
                 </td>
                 <td>None</td>
             </tr>

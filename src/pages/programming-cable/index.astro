@@ -44,6 +44,18 @@ const description =
 
     <p>When communicating, this operates at 115200 baud.</p>
 
+    <p>
+        Inside, the cable is a WCH USB-to-serial chip (USB ID
+        <code>1a86:55d8</code>), so it shows up as a COM port. It doesn't just
+        pass the bytes through: it bridges the <Link href="/serial-protocol/"
+            >serial protocol</Link
+        > to the controller's <Link href="/can-bus/">CAN bus</Link>, sending to
+        CAN ID <code>3ff</code> and reading <code>3fe</code> back. The cable also
+        carries a Bluetooth module. See the <Link href="/can-bus/commands/"
+            >CAN bus commands</Link
+        > page for how the messages look on the bus.
+    </p>
+
     <ImageText src="/Images/usb-votol-cable.jpg" alt="Programming cable">
         <h4>VOTOL EM200-2SP Programming Cable</h4>
 

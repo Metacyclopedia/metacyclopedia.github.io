@@ -108,8 +108,8 @@ const description =
             >, <a href="#can-id">losing contact</a>
         </li>
         <li>
-            <Link href="/can-bus/">CAN bus</Link>: how the same messages look
-            behind the cable, for people with a CAN adapter
+            <Link href="/can-bus/commands/">CAN bus commands</Link>: how the
+            same messages look behind the cable, for people with a CAN adapter
         </li>
     </ul>
 
@@ -290,15 +290,11 @@ const description =
     </p>
 
     <p>
-        The next 17 bytes are probably live data, at the same places as in the <a
-            href="#show-response">SHOW response</a
-        >. The sample makes sense that way: <code>03 4d</code> is 84.5 V, <code
-            >ff f8</code
-        > is -0.8 A, no faults, <code>41</code> is 15° C, <code>3e</code> is 12°
-        C, <code>49</code> is mid gear, parked, with the side stand down. The
-        two other known answers, from an EM-100S, fit as well. <E
-            kind="guess"
-        />
+        <b>The cable makes this "PN" answer,</b> after the controller confirms the
+        written block. A bench test of the cable with a stand-in controller showed
+        this. The <b>17 bytes after <code>4e</code> are leftovers of the cable's
+        last serial message,</b> not live data of that moment. An earlier version
+        of this page read them as live data; they are not.
     </p>
 
     <p>The last two bytes are the envelope.</p>
@@ -315,9 +311,19 @@ const description =
             after writing. <E kind="software" src="votol" />
         </li>
         <li>
-            What a controller answers when it refuses something isn't known.
-            Some don't accept every setting. Then the old value is still there
-            when you read again.
+            <b>Send page 7 soon after page 6.</b> A bench test found that the
+            cable commits the write about 205 ms after page 6 and answers
+            <code>PN</code> either way. A page 7 that arrived more than about 200
+            ms after page 6 was too late, and the cable kept the page 7 from
+            before. The pages have to come in order, 1 to 7, with a short gap
+            between them.
+        </li>
+        <li>
+            <b>When the cable refuses or gets no confirmation, it answers
+            <code>0d 4e 45</code> ("NE"),</b> either at once or after about 2.2
+            seconds with no answer. A bench test of the cable showed this, and the
+            bytes after it are leftovers too. Some controllers also don't accept
+            every setting; then the old value is still there when you read again.
         </li>
         <li>
             Fault <code>00 00 02 00</code> ("EEPROM write") could be
@@ -337,7 +343,12 @@ const description =
     </ul>
 
     <h4 id="init-response">Init Response</h4>
-    <p>Controller was initialized</p>
+    <p>
+        A message that looks like the controller was initialized. <b>But the
+        cable sends exactly this message after a <a href="#restt-request">RESTT</a>
+        too,</b> so it doesn't prove that a controller started. A bench test of
+        the cable showed this.
+    </p>
 
     <CodeBlock>
         c0 14 <b>0d fe</b> ef 55 aa 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 37
@@ -383,11 +394,14 @@ const description =
     <h4 id="clerr-request">CLERR Request</h4>
 
     <p>
-        Resets the USB adapter, which is what the CLR DTC button does in the
-        advanced debug panel. Two other programs use it to clear the faults of
+        <b>CLERR goes out on the CAN bus to the controller, not to the cable.</b>
+        In a bench test of the cable with a stand-in controller, it went out as
+        <code>06 55 aa aa ...</code> and did not reset the cable, and the cable
+        sent it again when nothing answered. The CLR DTC button in the advanced
+        debug panel sends it, and two other programs use it to clear the faults of
         the controller. <E kind="code" src="studio" />
-        <E kind="code" src="nak" /> Both can be true, because the USB adapter has
-        a chip of its own.
+        <E kind="code" src="nak" /> <b>Don't send it to a vehicle</b> until what a
+        real controller does with it is known.
     </p>
 
     <CodeBlock>
@@ -408,8 +422,9 @@ const description =
     <h4 id="restt-request">RESTT Request</h4>
 
     <p>
-        Resets the debugging line. votol-studio describes it as resetting the
-        USB adapter, which is what CLERR seems to do here. <E
+        <b>This is the one that restarts the cable itself.</b> In a bench test,
+        <code>RESTT</code> restarted the cable and nothing went out on the CAN
+        bus. votol-studio describes it as resetting the USB adapter. <E
             kind="code"
             src="studio"
         />
@@ -689,9 +704,15 @@ const description =
             on="Votol manual"
             src="ever"
         /> A log of an EM-100S at 50 V shows 9 to 11 V at about 200 RPM with two
-        decimals. <E kind="recorded" on="EM-100S" src="aio" /> For the
-        amperage there is no evidence yet, only that the voltage has two. An
-        earlier version of this page had one decimal for both.
+        decimals. <E kind="recorded" on="EM-100S" src="aio" /> A Metacycle at
+        speed fits the same way: a Q-axis reading that would be about 195 V with
+        one decimal is impossible from a 76 V battery, while 19.5 V with two
+        decimals is reasonable. <E kind="metacycle" /> For the amperage there is
+        no evidence yet, only that the voltage has two. An earlier version of
+        this page had one decimal for both.
+        {/* TODO(owner): a firmware reading suggests the raw value may not be volts
+        at all, so these could be better shown without a unit. Confirm before
+        rewording. */}
     </p>
 
     <p><code>01</code> - Unknown.</p>
@@ -1165,6 +1186,14 @@ const description =
         <code>71</code> - Hardware version stored as a fixed precision integer. <code
             >71</code
         > = 113, which is version 1.13.
+    </p>
+
+    <p>
+        <b>These two version bytes may come from the cable, not the controller.</b>
+        In a bench test, the cable always put <code>e8</code> and <code>71</code>
+        here whatever the stand-in controller sent, along with fixed values at a
+        few other bytes. So on a Metacycle, <code>e8 71</code> may be constants of
+        the cable rather than the real software and hardware version.
     </p>
 
     <h4 id="config-settings-4">Config Settings 4</h4>

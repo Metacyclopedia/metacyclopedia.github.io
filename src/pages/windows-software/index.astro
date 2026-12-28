@@ -8,7 +8,7 @@ const description =
 ---
 
 <DefaultLayout
-    title="Windows Software"
+    title="Software: EM-v3"
     description={description}
     urlFragment="windows-software/"
     color="white"
@@ -44,8 +44,8 @@ const description =
         the motor rotation with every write, whatever you change, so the motor may
         turn the other way afterwards. EM_V3-40 and V3-50 don't do this. See <Link
             href="/serial-protocol/#rotation">what to check</Link
-        > if you used one of them. At the end of this page are <a
-            href="#other-programs">programs by other people</a
+        > if you used one of them. For other programs, see <Link href="/software/"
+            >Software</Link
         >.
     </p>
 
@@ -754,6 +754,26 @@ const description =
 
     <h2>Advanced Settings</h2>
 
+    <p>
+        Several pages and the debug panel hide extra controls until you unlock
+        them. To reveal them:
+    </p>
+
+    <ol>
+        <li>Clear the <b>error_count</b> field so that it is empty (remove the 0).</li>
+        <li>
+            Switch Windows to an English keyboard layout. The key below is not
+            recognized with other layouts.
+        </li>
+        <li>Hold <b>Shift</b> and press the tilde (<b>~</b>) key twice.</li>
+    </ol>
+
+    <p>
+        The advanced settings described below then appear. These change how the
+        controller behaves and can make it unrideable if set wrong, so make a
+        backup of your settings first.
+    </p>
+
     <h4>Page 1</h4>
 
     <FeaturedImage
@@ -876,18 +896,11 @@ const description =
 
     <h2 id="other-programs">Other Programs</h2>
 
-    {/* The id is for old links, from when votol-studio was described here. */}
+    {/* #votol-studio and #em-v60 are kept for old links. */}
     <p id="votol-studio">
         See <Link href="/software/#others">software by other people</Link>, for
-        Windows and other systems.
-    </p>
-
-    <h3 id="em-v60">EM_V60</h3>
-
-    <p>
-        This is a newer program from Votol. It was seen in a <Link
-            href="https://github.com/Ever17lab/votol">collection of Votol files</Link
-        > on GitHub, also in a version with Russian hints. It isn't offered here,
-        and we haven't examined or tried it.
+        Windows and other systems, including <span id="em-v60"
+            >Votol's newer EM_V60</span
+        >.
     </p>
 </DefaultLayout>
