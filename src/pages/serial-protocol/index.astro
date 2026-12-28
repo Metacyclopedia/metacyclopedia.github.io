@@ -2,6 +2,9 @@
 import DefaultLayout from '@/layouts/DefaultLayout.astro';
 import Link from '@/components/Link.astro';
 import CodeBlock from '@/components/CodeBlock.astro';
+import DataTable from '@/components/DataTable.astro';
+import E from '@/components/Evidence.astro';
+import Notice from '@/components/Notice.astro';
 
 const description =
     'The serial protocol used by the VOTOL programming cable and USB adapter.';
@@ -61,7 +64,52 @@ const description =
         </li>
     </ul>
 
-    <h2>Serial Message Format</h2>
+    <h2 id="contents">Contents</h2>
+
+    <ul>
+        <li>
+            <b>Messages:</b>
+            <a href="#envelope">envelope</a>, <a href="#ldget-request">LDGET</a>
+            (read), <a href="#p-request">P</a> (write), <a href="#reset-request"
+                >RESET</a
+            >, <a href="#clerr-request">CLERR</a>, <a href="#restt-request"
+                >RESTT</a
+            >, <a href="#show-request">SHOW</a> (live data), <a
+                href="#other-commands">other commands</a
+            >
+        </li>
+        <li>
+            <b>Settings:</b>
+            <a href="#config-settings-1">1</a>, <a href="#config-settings-2">2</a
+            >, <a href="#config-settings-3">3</a>, <a href="#config-settings-4"
+                >4</a
+            >, <a href="#config-settings-5">5</a>, <a href="#config-settings-6"
+                >6</a
+            >, <a href="#config-settings-7">7</a>, <a href="#port-settings"
+                >ports</a
+            >
+        </li>
+        <li>
+            <a href="#read-write">Differences between reading and writing</a>, <a
+                href="#hazards">hazards</a
+            >, <a href="#can-id">losing contact</a>
+        </li>
+        <li>
+            <Link href="/can-bus/">CAN bus</Link>: how the same messages look
+            behind the cable, for people with a CAN adapter
+        </li>
+    </ul>
+
+    <p>
+        What has no mark here was captured on a Metacycle, unless the text says
+        otherwise. A <Link href="/can-bus/#evidence">mark</Link> such as <E
+            kind="software"
+            src="votol"
+        /> or <E kind="recorded" on="EM-100" src="far" /> shows that something comes
+        from another place.
+    </p>
+
+    <h2 id="format">Serial Message Format</h2>
 
     <p>
         The following is a very low-level dive into the controller's message
@@ -100,7 +148,7 @@ const description =
         </li>
     </ul>
 
-    <h4>Message Envelope Structure</h4>
+    <h4 id="envelope">Message Envelope Structure</h4>
 
     <p>
         This applies to all messages, incoming and outgoing. Each message, both
@@ -134,7 +182,7 @@ const description =
 
     <p><code>0d</code> - The last byte is always <code>0d</code>.</p>
 
-    <h4>LDGET Request</h4>
+    <h4 id="ldget-request">LDGET Request</h4>
 
     <p>Gets the current controller settings.</p>
 
@@ -153,10 +201,11 @@ const description =
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4>LDGET Response Header</h4>
+    <h4 id="ldget-response">LDGET Response Header</h4>
     <p>
         7 responses are provided to the LDGET request. A Metacycle sends them
-        about 100 ms apart, starting with page 7 and ending with page 1.
+        about 100 ms apart, starting with page 7 and ending with page 1. The
+        first one comes after about 35 ms.
     </p>
 
     <CodeBlock>
@@ -179,7 +228,7 @@ const description =
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4>P Request</h4>
+    <h4 id="p-request">P Request</h4>
 
     <p>Program the controller</p>
 
@@ -203,7 +252,7 @@ const description =
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4>P Response</h4>
+    <h4 id="p-response">P Response</h4>
 
     <p>
         Controller settings were updated; sent after all 7 configuration
@@ -226,7 +275,17 @@ const description =
         here.
     </p>
 
-    <p>The next 17 bytes are unknown.</p>
+    <p>
+        The next 17 bytes are probably live data, at the same places as in the <a
+            href="#show-response">SHOW response</a
+        >. The sample makes sense that way: <code>03 4d</code> is 84.5 V, <code
+            >ff f8</code
+        > is -0.8 A, no faults, <code>41</code> is 15° C, <code>3e</code> is 12°
+        C, <code>49</code> is mid gear, parked, with the side stand down. The
+        two other known answers, from an EM-100S, fit as well. <E
+            kind="guess"
+        />
+    </p>
 
     <p>The last two bytes are the envelope.</p>
 
@@ -235,7 +294,35 @@ const description =
         refuses to write until the settings were read once.
     </p>
 
-    <h4>Init Response</h4>
+    <ul>
+        <li>
+            <b>The software says that writing was successful, even without this
+            answer.</b> It doesn't read the settings back. So read them again yourself
+            after writing. <E kind="software" src="votol" />
+        </li>
+        <li>
+            What a controller answers when it refuses something isn't known.
+            Some don't accept every setting. Then the old value is still there
+            when you read again.
+        </li>
+        <li>
+            Fault bit 9 (<code>00 00 02 00</code>, "EEPROM write") could be
+            normal after writing, until the controller is restarted. One author
+            notes that it needs a reset then. <E
+                kind="claim"
+                on="VotolAIO"
+                src="aio"
+            /> It is in none of the three known answers. If it is still there after
+            a restart, the memory has a problem. <E kind="guess" />
+        </li>
+        <li>
+            The pages aren't exactly the same for reading and writing, see <a
+                href="#read-write">below</a
+            >.
+        </li>
+    </ul>
+
+    <h4 id="init-response">Init Response</h4>
     <p>Controller was initialized</p>
 
     <CodeBlock>
@@ -253,11 +340,15 @@ const description =
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4>RESET Request</h4>
+    <h4 id="reset-request">RESET Request</h4>
 
     <p>
         Restarts the controller. After writing configuration, the controller
-        needs to reboot and this is one way to do that.
+        needs to reboot and this is one way to do that. Turning the vehicle off
+        and on also works. <b
+            >If a port is set to self-learning, the motor turns after the restart.</b
+        >
+        <E kind="claim" on="Votol manual" src="ever" />
     </p>
 
     <CodeBlock>
@@ -275,11 +366,14 @@ const description =
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4>CLERR Request</h4>
+    <h4 id="clerr-request">CLERR Request</h4>
 
     <p>
         Resets the USB adapter, which is what the CLR DTC button does in the
-        advanced debug panel.
+        advanced debug panel. Two other programs use it to clear the faults of
+        the controller. <E kind="code" src="studio" />
+        <E kind="code" src="nak" /> Both can be true, because the USB adapter has
+        a chip of its own.
     </p>
 
     <CodeBlock>
@@ -297,7 +391,7 @@ const description =
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4>RESTT Request</h4>
+    <h4 id="restt-request">RESTT Request</h4>
 
     <p>Resets the debugging line.</p>
 
@@ -316,7 +410,7 @@ const description =
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4>RESTT Responses</h4>
+    <h4 id="restt-responses">RESTT Responses</h4>
 
     <p>
         Debug line was reset. After this is received, an AT command (<code
@@ -341,7 +435,7 @@ const description =
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4>SHOW Request</h4>
+    <h4 id="show-request">SHOW Request</h4>
 
     <CodeBlock>
         c9 14 <b>02 53 48 4f 57 00 00 00 00 00 aa 00 00 00 0a aa 05 d2 00 51</b> 50
@@ -401,7 +495,8 @@ const description =
 
     <p>
         <code>00 00</code> - Throttle remote. Divide by 5945 (unverified through capture)
-        to get throttle voltage.
+        to get throttle voltage. <b>With <code>55</code> before it, this can turn
+        the motor.</b>
     </p>
 
     <p><code>00</code> - Bitmask</p>
@@ -439,7 +534,10 @@ const description =
     </ul>
 
     <p>
-        <code>0a</code> - Weak flux calibration, from Config Settings 2.
+        <code>0a</code> - Weak flux calibration. The software takes it from the last
+        byte of <a href="#config-settings-5">Config Settings 5</a> (byte 84 of all
+        settings). <E kind="software" src="votol" /> The last byte of Config Settings
+        2 is also <code>0a</code> on a Metacycle, but that is another setting.
     </p>
 
     <p>
@@ -458,13 +556,24 @@ const description =
     </p>
 
     <p>
+        <b>The controller uses these calibration values at once, for its own
+        measurements.</b> After requests with zeros, a controller went from 93.0 V
+        to 0 V and reported undervoltage. <E
+            kind="recorded"
+            on="93 V bike"
+            src="nak"
+        /> So read the settings before the first SHOW, and never use the values from
+        a sample.
+    </p>
+
+    <p>
         <code>00 51</code> - Current calibration. <code>0051</code> is 81. This is
         the same value as what's from Config Settings 1.
     </p>
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4>SHOW Response</h4>
+    <h4 id="show-response">SHOW Response</h4>
 
     <p>
         Multiple types of responses are possible. It depends on the SHOW request
@@ -474,6 +583,20 @@ const description =
 
     <CodeBlock>
         c0 14 <b>0d 59 42 03 46 ff f8 01 00 00 00 00 02 b8 5d 4b 22 d6 80 03</b> 01
+        0d
+    </CodeBlock>
+
+    <p>
+        This sample is put together from two messages, so its checksum <code
+            >01</code
+        > is wrong. With these values, it would be <code>5a</code>. It is good to
+        explain the values, but don't test a program with it. This one was captured
+        on a parked Metacycle and is complete: 77.1 V, 0 A, 0° C, mid gear,
+        parked, side stand down.
+    </p>
+
+    <CodeBlock>
+        c0 14 <b>0d 59 42 03 03 00 00 00 00 00 00 00 00 00 32 32 00 00 49 00</b> 8b
         0d
     </CodeBlock>
 
@@ -496,13 +619,13 @@ const description =
         <li>
             When requesting axis voltage, this is fixed-point Q-axis voltage. <code
                 >0004</code
-            > = 4, which is 0.4 V.
+            > = 4, which is probably 0.04 V, see <a href="#axis-values">below</a>.
         </li>
 
         <li>
             When requesting axis amperage, this is fixed-point Q-axis amperage. <code
                 >ffff</code
-            > = -1, which is -0.1 A.
+            > = -1, which is probably -0.01 A.
         </li>
     </ul>
 
@@ -520,15 +643,28 @@ const description =
         <li>
             When requesting axis voltage, this is fixed-point D-axis voltage. <code
                 >fff1</code
-            > is -15, which is -1.5 V.
+            > is -15, which is probably -0.15 V.
         </li>
 
         <li>
             When requesting axis amperage, this is fixed-point D-axis amperage. <code
                 >fff8</code
-            > is -8, which is -0.8 A.
+            > is -8, which is probably -0.08 A.
         </li>
     </ul>
+
+    <p id="axis-values">
+        <b>Axis values seem to have two decimals,</b> while battery values have one.
+        This isn't proven. The manuals of Votol say that the Q-axis voltage should
+        be 2000 to 3000. That fits 20 to 30 V. With one decimal, it would be 200
+        to 300 V, more than the battery has. <E
+            kind="claim"
+            on="Votol manual"
+            src="ever"
+        /> A log of an EM-100S at 50 V shows 9 to 11 V at about 200 RPM with two
+        decimals. <E kind="recorded" on="EM-100S" src="aio" /> An earlier version
+        of this page had one decimal.
+    </p>
 
     <p><code>01</code> - Unknown.</p>
 
@@ -538,13 +674,29 @@ const description =
         for fault codes for an explanation of the fault code bits.
     </p>
 
-    <p><code>02 b8</code> - RPM.</p>
+    <p>
+        <code>02 b8</code> - RPM. <code>02b8</code> = 696. It is a signed number:
+        a motor that was turned by hand gave <code>ffc5</code>, which is -59. <E
+            kind="recorded"
+            on="93 V bike"
+            src="nak"
+        />
+    </p>
 
     <p>
         <code>5d</code> - Controller temp + 50. <code>5d</code> = 93, minus 50 = 43°
         C. This was checked on a parked Metacycle that sent <code>32</code> (0° C) for
         both temperatures while an infrared thermometer showed 31 to 32.5° F (about
         0° C) around the bike.
+    </p>
+
+    <p id="start-temperature">
+        Right after turning on, a controller can send <code>92</code>, which is
+        96° C, for a moment. This isn't a real temperature. It was seen in this
+        message on one vehicle and in the <Link
+            href="/can-bus/broadcasts/#100955A0">CAN broadcasts</Link
+        > of another. <E kind="recorded" on="serial" src="lau" />
+        <E kind="recorded" on="93 V bike" src="nak" />
     </p>
 
     <p>
@@ -595,7 +747,7 @@ const description =
 
     <p>The last two bytes are the envelope.</p>
 
-    <h4>Firmware Download</h4>
+    <h4 id="firmware">Firmware Download</h4>
 
     <p>
         The "Download" button in EM_V3-40 starts with a message that has "BLOOD"
@@ -605,7 +757,77 @@ const description =
         controller that you need.
     </p>
 
-    <h4>Config Settings 1</h4>
+    <h4 id="other-commands">Other Commands</h4>
+
+    <p>
+        These commands were not seen on a Metacycle. They are only known from <Link
+            href="/windows-software/#votol-studio">votol-studio</Link
+        >, a rebuild of Votol's newer program EM_V60. <E
+            kind="code"
+            src="studio"
+        /> They have the same form as the others: the text, zeros, and the envelope.
+        What the controller answers isn't known. Nobody reports having tried them.
+    </p>
+
+    <DataTable label="Commands from votol-studio" width="36em">
+        <thead>
+            <tr>
+                <th scope="col">Text</th><th scope="col">Bytes</th><th
+                    scope="col">Description there</th
+                >
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>CLESR</td><td><code>43 4c 45 53 52</code></td>
+                <td>Clears faults without CAN. With CAN, it is CLERR</td>
+            </tr>
+            <tr>
+                <td>RSFSE</td><td><code>52 53 46 53 45</code></td>
+                <td><b>Factory reset, can't be undone.</b> See below</td>
+            </tr>
+            <tr>
+                <td>SWTCE</td><td><code>53 57 54 43 45</code></td>
+                <td>"SW switch", in a factory menu. Meaning unknown. Don't send it</td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <h4 id="rsfse">RSFSE, the Factory Reset</h4>
+
+    <Notice>
+        <p>
+            <b>An untested last resort.</b> Restoring your own backup is always the
+            better way.
+        </p>
+        <ul>
+            <li>
+                <b>It is known from one program only.</b> Nobody reports having tried
+                it. The answer and the effect are unknown.
+            </li>
+            <li>
+                <b>"Factory" is probably not Sondors.</b> Nobody knows which settings
+                come back. They are probably general ones from Votol, for another
+                motor and another battery. <E kind="guess" />
+            </li>
+            <li>
+                <b>The calibration could be lost too.</b> It belongs to your own
+                controller, and no file of somebody else has it. <E
+                    kind="guess"
+                />
+            </li>
+            <li>
+                <b>You need a complete backup before it, and have to write it back
+                after it,</b> before you ride. Keep the file on two devices.
+            </li>
+            <li>
+                It can't help when the controller doesn't receive anything, for
+                example after a failed firmware download. <E kind="guess" />
+            </li>
+        </ul>
+    </Notice>
+
+    <h4 id="config-settings-1">Config Settings 1</h4>
 
     <p>Explanation of data fields in LDGET or P.</p>
 
@@ -703,7 +925,7 @@ const description =
         <code>00 51</code> - Current calibration. <code>0051</code> is 81.
     </p>
 
-    <h4>Config Settings 2</h4>
+    <h4 id="config-settings-2">Config Settings 2</h4>
 
     <p>Explanation of data fields in LDGET or P.</p>
 
@@ -789,7 +1011,7 @@ const description =
         <code>0a</code> = 10.
     </p>
 
-    <h4>Config Settings 3</h4>
+    <h4 id="config-settings-3">Config Settings 3</h4>
 
     <p>Explanation of data fields in LDGET or P.</p>
 
@@ -884,7 +1106,7 @@ const description =
         > = 113, which is version 1.13.
     </p>
 
-    <h4>Config Settings 4</h4>
+    <h4 id="config-settings-4">Config Settings 4</h4>
 
     <p>Explanation of data fields in LDGET or P.</p>
 
@@ -963,9 +1185,14 @@ const description =
         flux-weakening value". <code>0028</code> = 40. The unit is not known.
     </p>
 
-    <p><code>03</code> - Weak flux calibration. <code>03</code> = 3.</p>
+    <p>
+        <code>03</code> - Unknown when reading. The software doesn't show it. When
+        writing, the weak flux calibration goes here, see <a href="#weak-flux"
+            >the two places</a
+        >. <E kind="software" src="votol" />
+    </p>
 
-    <h4>Config Settings 5</h4>
+    <h4 id="config-settings-5">Config Settings 5</h4>
 
     <p>Explanation of data fields in LDGET or P.</p>
 
@@ -991,10 +1218,15 @@ const description =
     <p><code>58 00</code> - PC15 - see Port Settings.</p>
 
     <p>
-        <code>0a</code> - Unknown / reserved. Suspected to be a random byte from memory.
+        <code>0a</code> - Weak flux calibration when reading. <code>0a</code> = 10.
+        The software shows this byte and uses it in every <a href="#show-request"
+            >SHOW request</a
+        >. When writing, it goes to another place, see <a href="#weak-flux"
+            >the two places</a
+        >. <E kind="software" src="votol" />
     </p>
 
-    <h4>Config Settings 6</h4>
+    <h4 id="config-settings-6">Config Settings 6</h4>
 
     <p>Explanation of data fields in LDGET or P.</p>
 
@@ -1020,10 +1252,32 @@ const description =
     <p><code>cb 92</code> - PD15 - see Port Settings.</p>
 
     <p>
-        <code>20</code> - Unknown / reserved. Suspected to be a random byte from memory.
+        <code>20</code> - CAN bus settings. <E kind="software" src="votol" />
     </p>
 
-    <h4>Config Settings 7</h4>
+    <ul>
+        <li>
+            Bits <code>01</code>, <code>02</code>, <code>04</code>, <code
+                >08</code
+            >: Channel, from 0 = A to 7 = H.
+        </li>
+        <li>
+            Bits <code>10</code>, <code>20</code>: Speed. <code>00</code> = 1M, <code
+                >10</code
+            > = 500k, <code>20</code> = 250k, <code>30</code> = 125k.
+        </li>
+        <li>Bit <code>80</code>: Automatic.</li>
+        <li>
+            <code>20</code> is channel A at 250k, which is what a Metacycle uses.
+        </li>
+        <li>
+            Controllers without CAN can have a leftover from memory here. On an
+            EM-50 and an EM-100, it is the same as the last byte of Config
+            Settings 1. <E kind="recorded" on="EM-100" src="far" />
+        </li>
+    </ul>
+
+    <h4 id="config-settings-7">Config Settings 7</h4>
 
     <p>Explanation of data fields in LDGET or P.</p>
 
@@ -1070,12 +1324,20 @@ const description =
 
     <p>
         <code>00 00 00 00 00 00 00</code> - Unused / reserved. Sometimes has values
-        that appear to come from other config settings. When written as INI files,
-        these could also have random data even if the controller's settings do not
-        change.
+        that come from Config Settings 1. When written as INI files, these could
+        also have random data even if the controller's settings do not change.
     </p>
 
-    <h4>Port Settings</h4>
+    <p>
+        This was captured on a Metacycle: the first reading had only zeros here.
+        A second reading right after it had <code>e8 02 26 05 d2 00 51</code>.
+        These are the last 7 bytes of Config Settings 1, which was the message
+        before, and they are at the same place in the message. So the controller
+        doesn't clear its memory between two messages. Ignore these bytes when
+        you compare two readings.
+    </p>
+
+    <h4 id="port-settings">Port Settings</h4>
 
     <p>
         These are the checkboxes, radios, and drop-down lists to describe what's
@@ -1125,7 +1387,164 @@ const description =
         </li>
     </ul>
 
-    <h4>Losing Contact After Changing a CAN ID</h4>
+    <h2 id="read-write">Differences Between Reading and Writing</h2>
+
+    <p>
+        Bytes are counted from 0 to 118 over all 7 pages here, so page 1 has 0
+        to 16. This is the line in an INI file, minus 1. All programs of Votol
+        that were disassembled do the same. <E kind="software" src="votol" />
+    </p>
+
+    <DataTable label="Bytes that differ between reading and writing" width="40em">
+        <thead>
+            <tr>
+                <th scope="col">Byte</th><th scope="col">Page, byte in message</th
+                ><th scope="col">When reading</th><th scope="col"
+                    >When writing</th
+                >
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>67</td><td>4, 21</td>
+                <td>Unknown, 3 on a Metacycle</td>
+                <td><b>Weak flux calibration</b></td>
+            </tr>
+            <tr>
+                <td>84</td><td>5, 21</td>
+                <td><b>Weak flux calibration</b>, 10 on a Metacycle</td>
+                <td>Sent back as it was read, also after a change</td>
+            </tr>
+            <tr>
+                <td>101</td><td>6, 21</td>
+                <td>CAN bus settings</td>
+                <td>Sent back as it was read</td>
+            </tr>
+            <tr>
+                <td>112-118</td><td>7, 15 to 21</td>
+                <td>Leftovers from memory</td>
+                <td>Sent back as they were read</td>
+            </tr>
+            <tr>
+                <td>All other bytes</td><td></td>
+                <td colspan="2">
+                    The same place. But the software always writes <code>c</code
+                    > into the high half of every port, also where a Metacycle has
+                    <code>5</code> (PC15)
+                </td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <h4 id="weak-flux">The Two Places of the Weak Flux Calibration</h4>
+
+    <p>
+        <b>A program that writes back exactly what it read sends 3 instead of 10
+        on a Metacycle.</b> This could change the value without anybody noticing.
+        What is known:
+    </p>
+
+    <ul>
+        <li>
+            The programs of Votol read byte 84 and write byte 67. This was
+            found twice, independently. <E kind="software" src="votol" />
+        </li>
+        <li>
+            Two saved files of an EM-100 fit this. In the first, byte 67 is 3
+            and byte 84 is 30, so a change from 30 to 3 was prepared. In the
+            second, five days later, both are 3. <E
+                kind="recorded"
+                on="EM-100"
+                src="far"
+            /> But nobody described how these files were made.
+        </li>
+        <li>
+            <b>Not proven:</b> what a controller does with the two bytes. The test
+            is to change the value from 10 to 11 with the original software, read
+            it again, and set it back to 10. Nobody has done that yet.
+        </li>
+    </ul>
+
+    <h2 id="hazards">Hazards</h2>
+
+    <DataTable label="Hazards of messages and settings" width="40em">
+        <thead>
+            <tr>
+                <th scope="col">What</th><th scope="col">What can happen</th><th
+                    scope="col">Evidence</th
+                >
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SHOW with a wrong calibration</td>
+                <td>
+                    The controller measures wrongly at once, reports
+                    undervoltage and stops
+                </td>
+                <td><E kind="recorded" on="93 V bike" src="nak" /></td>
+            </tr>
+            <tr>
+                <td>SHOW with <code>55</code> for remote control</td>
+                <td><b>The motor can turn</b></td>
+                <td><E kind="software" src="votol" /></td>
+            </tr>
+            <tr>
+                <td>SHOW with <code>55</code> before the calibration</td>
+                <td>Probably stores the calibration permanently</td>
+                <td><E kind="software" src="votol" /></td>
+            </tr>
+            <tr>
+                <td>A port with a self-learning function, then a restart</td>
+                <td>
+                    <b>The motor turns by itself.</b> Lift the wheel, and set the
+                    port back afterwards
+                </td>
+                <td><E kind="claim" on="Votol manual" src="ever" /></td>
+            </tr>
+            <tr>
+                <td>Currents above the limit of the model</td>
+                <td>Burnt controller</td>
+                <td><E kind="claim" on="Votol manual" src="ever" /></td>
+            </tr>
+            <tr>
+                <td>Regenerative current above what the battery accepts</td>
+                <td>The battery turns off, and the controller can burn</td>
+                <td><E kind="claim" on="Votol manual" src="ever" /></td>
+            </tr>
+            <tr>
+                <td>Too much flux weakening</td>
+                <td>Damages magnets and controller</td>
+                <td><E kind="claim" on="Votol manual" src="ever" /></td>
+            </tr>
+            <tr>
+                <td>Another CAN ID or speed</td>
+                <td>
+                    The controller doesn't answer any more, see <a href="#can-id"
+                        >below</a
+                    >
+                </td>
+                <td><E kind="guess" /></td>
+            </tr>
+            <tr>
+                <td><a href="#rsfse">RSFSE</a></td>
+                <td>Replaces settings, can't be undone</td>
+                <td><E kind="code" src="studio" /></td>
+            </tr>
+            <tr>
+                <td><a href="#firmware">Firmware download</a></td>
+                <td>The controller can become unusable</td>
+                <td><E kind="guess" /></td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <p>
+        The controller doesn't check if a value makes sense. An EM-100 accepted
+        10.0 V as its undervoltage. <E kind="recorded" on="EM-100" src="far" />
+    </p>
+
+    <h4 id="can-id">Losing Contact After Changing a CAN ID</h4>
 
     <p>
         When a port is set to one of the CAN ID functions by accident, the
