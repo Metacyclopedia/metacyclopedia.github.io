@@ -1,0 +1,559 @@
+---
+import DataTable from '@/components/DataTable.astro';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import E from '@/components/Evidence.astro';
+import Link from '@/components/Link.astro';
+
+const description =
+    'What is still unknown about the CAN bus of Votol controllers, how to find out by listening, where sources disagree, and who found the known facts.';
+const github = 'https://github.com/';
+const sources = [
+    {
+        id: 'nak',
+        repo: 'nakon1122/votol-monitor',
+        commit: '7fe9ca4',
+        license: 'none',
+        text: 'The only published recording of the broadcasts and of answers on a bike, 93 V. The effect of a wrong calibration, the exact read request, CRC and byte order. Branch "bms"',
+    },
+    {
+        id: 'meta',
+        repo: 'virgilm/votol_bt_interface',
+        commit: '31b40b6',
+        license: 'CC BY-NC-SA 4.0',
+        text: 'MetaHack, made for the Metacycle: a settings block with real values, the first bytes, the display ID',
+    },
+    {
+        id: 'ban',
+        repo: 'bananu7/votol',
+        commit: '1d41c8f',
+        license: 'none',
+        text: 'Recorded request and answer of an EM260 (EM260SGTP)',
+    },
+    {
+        id: 'lib',
+        repo: 'librescoot/ecu-service',
+        commit: '470b039',
+        license: 'CC BY-NC-SA 4.0',
+        text: 'Names, senders and periods of the broadcasts, for the Unu scooter. Votol support was removed later, this is the last version with it',
+    },
+    {
+        id: 'sco',
+        repo: 'scootie-org/scootie',
+        commit: '72de429',
+        license: 'own license',
+        text: '125 kbit/s on the Unu scooter. Its Votol part is a copy of the one above',
+    },
+    {
+        id: 'zex',
+        repo: 'zexry619/votol-esp32-can-bus',
+        commit: '83fbbe0',
+        license: 'none',
+        text: 'Polytron Fox R: controller, battery and charger. Copied by many others',
+    },
+    {
+        id: 'fox1',
+        repo: 'atzarhika/jamFoxRS-MCP-OledBLE',
+        commit: '5d9ca64',
+        license: 'none',
+        text: 'Fox R: bits of the gear byte, transceivers',
+    },
+    {
+        id: 'tal',
+        repo: 'svyourmom/Talaria-Greenway-BMS-Protocol-Reference',
+        commit: '39bda43',
+        license: 'none',
+        text: 'Greenway battery of a Talaria, measured very carefully',
+    },
+    {
+        id: 'far',
+        repo: 'AhmedFarag3/EM-100-Votol-Motror-driver',
+        commit: '3ee0590',
+        license: 'none',
+        text: 'Drawings of the maker with pins, two saved settings files of an EM-100',
+    },
+    {
+        id: 'ever',
+        repo: 'Ever17lab/votol',
+        commit: 'ea290d1',
+        license: 'none',
+        text: 'Collection of Votol manuals. The marks "Votol manual" are from these',
+    },
+    {
+        id: 'aio',
+        repo: 'Ming2k8-Coder/VotolAIO',
+        commit: 'b16ed1c',
+        license: 'GPL-3.0',
+        text: 'Serial recordings of an EM-100S, among them a complete write, and a log with axis values',
+    },
+    {
+        id: 'lau',
+        repo: 'laurencecrew/elead_dash',
+        commit: '56ed11e',
+        license: 'none',
+        text: 'Serial messages of a vehicle, 96 °C at the start',
+    },
+    {
+        id: 'studio',
+        repo: 'Musabbarel/votol-studio',
+        commit: '7169fee',
+        license: 'GPL-3.0',
+        text: 'Rebuild of EM_V60: the serial commands CLESR, RSFSE and SWTCE',
+    },
+    {
+        id: 'bak',
+        repo: 'Amine8GHRIBI/App-bako-motors',
+        commit: '8ed9716',
+        license: 'none',
+        text: 'Two of the same IDs on Bako vehicles',
+    },
+    {
+        id: 'his',
+        repo: 'Hisyamfaiz/F103RG_BMS10S13P',
+        commit: '385ae8f',
+        license: 'none',
+        text: 'A battery that stays awake while it sees 1026105A',
+    },
+    {
+        id: 'canable',
+        repo: 'normaldotcom/canable2-fw',
+        commit: 'b158aa7',
+        license: 'see its files',
+        text: 'Firmware of the CANable 2 adapter',
+    },
+];
+---
+
+<DefaultLayout
+    title="CAN Bus: Open Questions and Sources"
+    color="black"
+    backgroundImage="/Heading Backgrounds/can-bus.png"
+    description={description}
+    urlFragment="can-bus/sources/"
+>
+    <p>
+        What is still unknown about the <Link href="/can-bus/">CAN bus</Link>,
+        how to find it out without sending anything, and where all of this comes
+        from.
+    </p>
+
+    <h2 id="contents">Contents</h2>
+
+    <ul>
+        <li>
+            <a href="#test-plan">Test plan: only listening</a>
+        </li>
+        <li>
+            <a href="#questions">Open questions</a>
+        </li>
+        <li>
+            <a href="#contradictions">Contradictions</a>
+        </li>
+        <li>
+            <a href="#sources">Sources and thanks</a>
+        </li>
+        <li>
+            <a href="#forums">Forum threads</a>
+        </li>
+    </ul>
+
+    <h2 id="test-plan">Test Plan: Only Listening</h2>
+
+    <p>
+        A recording of the bus while the{' '}
+        <Link href="/programming-cable/">USB cable</Link> works answers most of
+        the questions below. Nothing new is sent to the controller in the steps
+        1 to 5.
+    </p>
+
+    <p>
+        <b>You need:</b>
+    </p>
+
+    <ul>
+        <li>
+            A CAN adapter that can <b>really</b> only listen, see{' '}
+            <Link href="/can-bus/#adapters">adapters</Link>, set to 250 kbit/s,
+            for 11-bit and 29-bit IDs
+        </li>
+        <li>
+            A way to connect it and the USB cable at the same time, such as a
+            split cable at the{' '}
+            <Link href="/connect-through-usb-port/">USB port</Link>, or one of
+            them at the{' '}
+            <Link href="/connect-with-20-pin-cable/">20-pin plug</Link>
+        </li>
+        <li>A multimeter to check both cables before</li>
+        <li>The motorcycle parked, the driven wheel lifted, settings saved</li>
+    </ul>
+
+    <ol>
+        <li>
+            <b>Turn on and wait, 60 seconds, without the USB cable.</b> Start to
+            record before you turn on. Shows which broadcasts exist, their
+            periods and the order at the start.
+        </li>
+        <li>
+            <b>Change one thing at a time</b> and write down when: brake, side
+            stand, park, gears, lights. Compare the temperatures and the
+            odometer with the display. Then turn the lifted wheel slowly by
+            hand. Shows the meaning of the bytes.
+        </li>
+        <li>
+            <b>Connect the charger</b> and take it off again. Shows the messages
+            of charger and battery.
+        </li>
+        <li>
+            <b>Read the settings with the USB cable,</b> twice. Shows the read
+            request, the answer, the bytes 4 to 11 of the block, and the places
+            of the calibration, of the weak flux value and of byte 101. Compare
+            with the same settings on serial.
+        </li>
+        <li>
+            <b>Show live data with the USB cable,</b> also with axis values.
+            Shows the request with the right calibration and if the broadcasts
+            change.
+        </li>
+        <li>
+            <b>Only when a change of settings is needed anyway:</b> record while
+            the original program writes something harmless, such as the soft
+            start. Shows the write, the time between the frames and the answer.
+            This step changes the controller, so save the settings before.
+        </li>
+        <li>
+            <b>Much later:</b> change the weak flux value from 10 to 11 in the
+            same way, read it back, and set it back to 10. Shows which of the
+            bytes 67 and 84 the controller uses.
+        </li>
+    </ol>
+
+    <p>
+        Don't try to find out what a controller does with a wrong calibration, a
+        wrong CRC or a missing frame. That can't be answered by listening, and
+        isn't worth a controller.
+    </p>
+
+    <h2 id="questions">Open Questions</h2>
+
+    <DataTable label="Open questions" width="38em">
+        <thead>
+            <tr>
+                <th scope="col">Question</th>
+                <th scope="col">Answered by step</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    Which broadcasts exist on a Metacycle? What do battery and
+                    display send?
+                </td>
+                <td>1, 2</td>
+            </tr>
+            <tr>
+                <td>
+                    Does the display get its speed from CAN or from the one-LIN
+                    wire?
+                </td>
+                <td>1, 2, partly</td>
+            </tr>
+            <tr>
+                <td>
+                    What does the charger send, and what does the battery
+                    answer?
+                </td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>What does the cable send to read, and what comes back?</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>
+                    Where are calibration, weak flux value and byte 101 in the
+                    block?
+                </td>
+                <td>4 for reading, 6 and 7 for writing</td>
+            </tr>
+            <tr>
+                <td>What are the bytes 4 to 11 of the block?</td>
+                <td>4, 6</td>
+            </tr>
+            <tr>
+                <td>What answers a write? Does "PN" exist on CAN?</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td>How do RESET, CLERR and RESTT look on CAN, if at all?</td>
+                <td>Recording while the original program uses them</td>
+            </tr>
+            <tr>
+                <td>
+                    What happens after a write with a missing frame or a wrong
+                    CRC?
+                </td>
+                <td>Not by listening</td>
+            </tr>
+            <tr>
+                <td>
+                    Does the voltage come back by itself after a wrong
+                    calibration?
+                </td>
+                <td>Not by listening</td>
+            </tr>
+            <tr>
+                <td>
+                    What does <code>10262001</code> contain?
+                </td>
+                <td>1, if it exists</td>
+            </tr>
+            <tr>
+                <td>
+                    Does the controller need messages of the battery to work?
+                </td>
+                <td>Not by listening</td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <h2 id="contradictions">Contradictions</h2>
+
+    <DataTable label="Contradictions between sources" width="46em">
+        <thead>
+            <tr>
+                <th scope="col">Topic</th>
+                <th scope="col">One side</th>
+                <th scope="col">Other side</th>
+                <th scope="col">Our opinion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Speed on a Metacycle</td>
+                <td>
+                    250 kbit/s <E kind="metacycle" />
+                </td>
+                <td>
+                    500 kbit/s <E kind="code" on="MetaHack" src="meta" />
+                </td>
+                <td>
+                    250. Both can be right because of{' '}
+                    <Link href="/can-bus/#esp32">the ESP32 trap</Link>
+                </td>
+            </tr>
+            <tr>
+                <td>Speed on an EM260</td>
+                <td>
+                    1 Mbit/s <E kind="claim" on="its text" src="ban" />
+                </td>
+                <td>
+                    250 kbit/s <E kind="code" on="same source" src="ban" />
+                </td>
+                <td>250, because that program got the answers</td>
+            </tr>
+            <tr>
+                <td>First byte to read and write</td>
+                <td>
+                    Read <code>0a</code>, write <code>07</code>
+                    <E kind="code" on="MetaHack" src="meta" />
+                    <E kind="code" src="nak" />
+                </td>
+                <td>
+                    The other way around{' '}
+                    <E kind="claim" on="MetaHack, a document" src="meta" />
+                </td>
+                <td>
+                    The code. <b>Check it with a recording</b>
+                </td>
+            </tr>
+            <tr>
+                <td>Bytes 8-9 of the block</td>
+                <td>
+                    <code>37 5a</code>, in the block with real values
+                </td>
+                <td>
+                    <code>37 55</code>, in MetaHack's simulated controller
+                </td>
+                <td>Open. Perhaps one for each direction</td>
+            </tr>
+            <tr>
+                <td>Place of the calibration</td>
+                <td>
+                    Settings 13-16 <E kind="metacycle" />
+                </td>
+                <td>
+                    Settings 112-115{' '}
+                    <E kind="recorded" on="block in MetaHack" src="meta" />
+                </td>
+                <td>Open. Serial and CAN could differ</td>
+            </tr>
+            <tr>
+                <td>Frames of a live data answer</td>
+                <td>
+                    3 <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+                <td>
+                    2 <E kind="claim" on="its text" src="ban" />
+                </td>
+                <td>3, also in the recording of the second source</td>
+            </tr>
+            <tr>
+                <td>
+                    Sender of <code>1026105A</code>
+                </td>
+                <td>
+                    Display <E kind="code" on="Unu" src="lib" />
+                    <E kind="code" on="MetaHack" src="meta" />
+                </td>
+                <td>
+                    Controller <E kind="code" on="battery project" src="his" />
+                </td>
+                <td>Display is likelier</td>
+            </tr>
+            <tr>
+                <td>
+                    Contents of <code>1026105A</code>
+                </td>
+                <td>
+                    Odometer in 0-1, speed in 5 <E kind="code" src="lib" />
+                </td>
+                <td>
+                    Odometer in 0 and 3 <E kind="code" src="meta" />
+                </td>
+                <td>Open. The second one is only test data</td>
+            </tr>
+            <tr>
+                <td>
+                    Bytes 4-5 of <code>10261022</code>
+                </td>
+                <td>
+                    Voltage <E kind="code" src="lib" />
+                </td>
+                <td>
+                    Not named <E kind="code" src="nak" />
+                </td>
+                <td>Open</td>
+            </tr>
+            <tr>
+                <td>
+                    Faults in <code>10261023</code>
+                </td>
+                <td>
+                    Bit <code>04</code> together with undervoltage{' '}
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+                <td>
+                    Bit <code>04</code> is the throttle{' '}
+                    <E kind="code" on="Unu" src="lib" />
+                </td>
+                <td>The recording</td>
+            </tr>
+            <tr>
+                <td>
+                    Gear byte <code>30</code>
+                </td>
+                <td>
+                    Low gear, forward{' '}
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+                <td>
+                    Reverse <E kind="code" on="Fox R" src="zex" />
+                </td>
+                <td>The recording, at least for its family</td>
+            </tr>
+            <tr>
+                <td>Greenway battery</td>
+                <td>
+                    11-bit IDs, only after a request{' '}
+                    <E kind="recorded" on="Talaria" src="tal" />
+                </td>
+                <td>
+                    29-bit IDs without a request, unknown maker{' '}
+                    <E kind="code" on="Fox R" src="zex" />
+                </td>
+                <td>Different batteries. Nothing follows for the Metacycle</td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <h2 id="sources">Sources and Thanks</h2>
+
+    <p>
+        These people published what they found, and made these pages possible.
+        <b>Thank you!</b> The facts are described in our own words. No code was
+        copied. "License: none" means that you may read the code, but have to
+        ask the author before you use it.
+    </p>
+
+    <DataTable label="Sources" width="40em">
+        <thead>
+            <tr>
+                <th scope="col">Repository, commit</th>
+                <th scope="col">Good for</th>
+                <th scope="col">License</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr id="src-votol">
+                <td>Votol programs</td>
+                <td>
+                    EM_V3-40, V3-50, EMsport and others, see{' '}
+                    <Link href="/files/">Files</Link>. Disassembled for these
+                    pages and for{' '}
+                    <Link href="https://revvia.github.io/">Revvia</Link>. All of
+                    them build their messages in the same way
+                </td>
+                <td>Not open</td>
+            </tr>
+            {sources.map(({ id, repo, commit, text, license }) => (<tr id={`src-${id}`}>
+                    <td>
+                        <Link href={`${github}${repo}/tree/${commit}`}>{repo}</Link>
+                        <code>{commit}</code>
+                    </td>
+                    <td>{text}</td>
+                    <td>{license}</td>
+                </tr>
+            ))}
+            <tr id="src-es">
+                <td>Forum posts</td>
+                <td>
+                    Endless Sphere. We only saw short parts in search results.
+                    The marks "forum post" are from these. See{' '}
+                    <a href="#forums">below</a>
+                </td>
+                <td></td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <p>
+        <b>Not independent:</b> the example with the calibration{' '}
+        <code>05 d2 00 20</code>, the layout of the live data and the example
+        with 696 rpm are in many projects. They all come from the same forum
+        threads. The IDs of the Fox R are from one project.
+    </p>
+
+    <h2 id="forums">Forum Threads</h2>
+
+    <p>
+        These threads probably hold more. They were not evaluated for these
+        pages, because the forum doesn't allow automated reading.
+    </p>
+
+    <ul>
+        <li>
+            <Link href="https://endless-sphere.com/sphere/threads/votol-em100-canbus-protocols.114159/#post-1745608">Votol EM100 CAN bus protocols</Link>: where the request for live data was first described
+        </li>
+        <li>
+            <Link href="https://endless-sphere.com/sphere/threads/127350/">MetaHack</Link>
+        </li>
+        <li>
+            <Link href="https://endless-sphere.com/sphere/threads/130455/">Problems with an EM200-2</Link>
+        </li>
+        <li>
+            <Link href="https://endless-sphere.com/sphere/threads/131087/">A locked EM180</Link>
+        </li>
+        <li>
+            <Link href="https://endless-sphere.com/sphere/threads/votol-serial-communication-protocol.112970/">Votol serial communication protocol</Link>
+        </li>
+    </ul>
+</DefaultLayout>
