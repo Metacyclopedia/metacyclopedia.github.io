@@ -105,6 +105,7 @@ component(
             { href: '/registration/', text: 'Registration & VIN' },
             { href: '/removing-alarm-system/', text: 'Removing Alarm System' },
             { href: '/serial-protocol/', text: 'Serial Protocol' },
+            { href: '/software/', text: 'Software' },
             { href: '/tools/', text: 'Tools' },
             { href: '/tutorials/', text: 'Tutorials' },
             { href: '/windows-software/', text: 'Windows Software' },

@@ -49,15 +49,13 @@ const description =
         >.
     </p>
 
-    {/* REVVIA-WRITING: change this when Revvia can write settings. */}
     <p>
-        If you only want to look at the settings and live data, <Link
-            href="https://revvia.github.io/"
-            >Revvia</Link
-        > does that in a browser, without Windows and without installing anything.
-        It can't change settings in the controller yet. See <Link
-            href="/programming/#revvia">what it needs</Link
-        >.
+        <Link href="https://revvia.github.io/">Revvia</Link> shows the settings and
+        live data in a browser, without Windows and without installing anything.
+        It can also write settings, but this was only tested with a simulated
+        controller so far. See <Link href="/programming/#revvia"
+            >what it needs</Link
+        >, or <Link href="/software/">software for other systems</Link>.
     </p>
 
     <p>
@@ -878,33 +876,10 @@ const description =
 
     <h2 id="other-programs">Other Programs</h2>
 
-    <h3 id="votol-studio">votol-studio</h3>
-
     <p>
-        <Link href="https://github.com/Musabbarel/votol-studio">votol-studio</Link
-        > is a free program (GPL-3.0) by Ömer Musab Barel for Windows, macOS and Linux.
-        The project describes itself as a replacement for Votol's EM_V60. It reads
-        and writes the settings, makes backups, shows live data and records it. The
-        screens are in Turkish.
+        See <Link href="/software/#others">software by other people</Link>, for
+        Windows and other systems.
     </p>
-
-    <ul>
-        <li>
-            <b>As far as we know, nobody has tried it on a Metacycle.</b>
-        </li>
-        <li>
-            <b>Use it only for reading for now.</b> It writes the weak flux
-            value in another way than the programs of Votol, so writing any
-            setting with it could change this value without notice. <Link href="/serial-protocol/#weak-flux"
-                >What is known about this</Link
-            >.
-        </li>
-        <li>
-            It also has a button for a <Link href="/serial-protocol/#rsfse"
-                >factory reset</Link
-            >. Don't press it. Nobody reports having tried it.
-        </li>
-    </ul>
 
     <h3 id="em-v60">EM_V60</h3>
 

@@ -1,0 +1,309 @@
+---
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import DataTable from '@/components/DataTable.astro';
+import Link from '@/components/Link.astro';
+import Notice from '@/components/Notice.astro';
+
+const description =
+    'Software for Votol controllers: in a browser, on Windows, macOS, Linux, Android and iPhone, and inside WeChat.';
+
+// The facts are from the page behind each link, read on 2026-12-28.
+const programs = [
+    {
+        name: 'votol-studio',
+        href: 'https://github.com/Musabbarel/votol-studio',
+        platforms: 'Windows, macOS, Linux',
+        connection: 'Cable',
+        does: 'Reads, writes, live data. Only read with it for now, see below',
+        language: 'Turkish',
+        license: 'Free, open source (GPL-3.0)',
+        state: 'Version 3.2, December 2026',
+    },
+    {
+        name: 'Votol Configurator',
+        href: 'https://github.com/HackMan37/votol-configurator',
+        platforms: 'Linux, Android. Maybe Windows and macOS',
+        connection: 'Cable or Bluetooth',
+        does: 'Reads, writes, live data. Only read with it for now, see below. There is nothing ready to install, you have to build it yourself. Mostly written by AI, says its author, who tested it with two EM-50s',
+        language: 'Not checked',
+        license: 'Free, open source (MIT with an extra notice)',
+        state: 'March 2026',
+    },
+    {
+        name: 'MK Votol Studio',
+        href: 'https://mikefernandz.github.io/Votol_Web/',
+        platforms: 'Windows, Android',
+        connection: 'Cable or Bluetooth',
+        does: 'The free demo reads and shows live data. Writing needs a paid license',
+        language: 'Spanish, English',
+        license: 'Closed, paid',
+        state: 'Version 1.5.0, December 2026',
+    },
+    {
+        name: 'Votol Tuning Pro',
+        href: 'https://github.com/Frankosmel/votol-tuning-pro',
+        platforms: 'Android',
+        connection: 'Cable or Bluetooth',
+        does: 'Settings and live data, and an AI that gives advice. Made for vehicles in Cuba',
+        language: 'Spanish',
+        license: 'Closed, free',
+        state: 'Version 1.2.0, September 2026',
+    },
+    {
+        name: 'Worthless Controls',
+        href: 'https://play.google.com/store/apps/details?id=worthless.control',
+        also: 'https://apps.apple.com/us/app/worthless-controls/id6797546239',
+        platforms: 'Android, iPhone',
+        connection: 'Bluetooth',
+        does: 'Changes settings, live data. Also for controllers of other makers',
+        language: 'English, Turkish, Spanish and others',
+        license: 'Closed, free, some extras are paid',
+        state: 'December 2026',
+    },
+    {
+        name: 'VotolLoli',
+        href: 'https://github.com/lolikawai210/votolloli-release',
+        platforms: 'Android, iPhone (not in the App Store)',
+        connection: 'Bluetooth',
+        does: 'Described only as a tuning tool',
+        language: 'Not checked. The project page is partly Vietnamese',
+        license: 'Closed, free, asks for donations',
+        state: 'Version 1.1.9, November 2026',
+    },
+    {
+        name: 'Samudra EV Link',
+        href: 'https://play.google.com/store/apps/details?id=appinventor.ai_wsyuda.SAMUDRA_EV_CONTROLLER',
+        platforms: 'Android',
+        connection: 'Not stated',
+        does: 'Changes settings',
+        language: 'Not checked',
+        license: 'Closed, free to install',
+        state: 'October 2026',
+    },
+    {
+        name: 'R-Speedo',
+        href: 'https://r-speedo.app/',
+        platforms: 'Browser, Android',
+        connection: 'Bluetooth',
+        does: 'A dashboard with live data and trips. Can also change some settings',
+        language: 'Not checked. The website is Indonesian',
+        license: 'Closed. The Android app needs a paid license',
+        state: 'Version 1.0.53, September 2026',
+    },
+    {
+        name: 'GuzziOnBoard',
+        href: 'https://github.com/ahardkore/GuzziOnBoard',
+        platforms: 'Command line on Windows, macOS, Linux',
+        connection: 'None for this',
+        does: 'The command "votol-ini" checks, compares and changes settings files. It doesn\'t connect to a Votol controller',
+        language: 'English',
+        license: 'Free, open source (AGPL-3.0)',
+        state: 'Version 0.5.0, December 2026',
+    },
+];
+---
+
+<DefaultLayout
+    title="Software"
+    description={description}
+    urlFragment="software/"
+    color="white"
+    backgroundImage="/Heading Backgrounds/programming-header.png"
+>
+    <p>
+        This page lists software that reads or changes the settings of a Votol
+        controller, such as the one in the Metacycle.
+    </p>
+
+    <ul>
+        <li>
+            <b>Any computer or Android phone:</b> <a href="#revvia">Revvia</a>, in
+            the browser
+        </li>
+        <li>
+            <b>Windows:</b> <Link href="/windows-software/"
+                >Votol's Windows software</Link
+            >, explained screen by screen
+        </li>
+        <li>
+            <b>macOS, Linux, Android, iPhone, command line:</b> <a href="#others"
+                >programs by other people</a
+            >
+        </li>
+        <li>
+            <b>WeChat:</b> <a href="#wechat">mini apps in Chinese</a>
+        </li>
+    </ul>
+
+    <Notice>
+        <p>
+            <b>Wrong settings can damage the vehicle or make it dangerous.</b>
+        </p>
+        <ul>
+            <li>Read and save your settings before you change anything.</li>
+            <li>
+                Lift the driven wheel for the first test after a change.
+            </li>
+            <li>
+                Leave firmware updates alone. The wrong file can break the
+                controller.
+            </li>
+        </ul>
+    </Notice>
+
+    <h2 id="revvia">Revvia</h2>
+
+    <p>
+        <b><Link href="https://revvia.github.io/">Open Revvia</Link></b>. It is a
+        free, open source web page for Votol controllers. There is nothing to
+        install, and it works offline after the first visit.
+    </p>
+
+    <ul>
+        <li>
+            <b>Runs on:</b> Windows, macOS and Linux with Chrome or Edge, and Android
+            with Chrome. iPhones and iPads can only open settings files.
+        </li>
+        <li>
+            <b>Reads:</b> all settings, with an explanation of each, and live data
+            with graphs. It also records rides, and opens and saves the <code
+                >.ini</code
+            > files of the Windows software.
+        </li>
+        <li>
+            <b>Writes:</b> settings, since December 27, 2026. <b
+                >This was only tested with a simulated controller, not with a real
+                one yet.</b
+            >
+        </li>
+        <li><b>Languages:</b> English and Turkish.</li>
+        <li>
+            <b>On the Metacycle:</b> it needs the <Link href="/programming-cable/"
+                >programming cable</Link
+            >. See <Link href="/programming/#revvia">what else it needs</Link>.
+        </li>
+    </ul>
+
+    <h2 id="metahack">MetaHack</h2>
+
+    <p>
+        <Link href="/metahack/">MetaHack</Link> is an app for Android and iPhone
+        that is made for the Metacycle. It needs its own Bluetooth adapter, which
+        plugs into the USB port.
+    </p>
+
+    <h2 id="others">Programs by Other People</h2>
+
+    <p>
+        <b>We haven't tried any of these.</b> The table mostly repeats what their
+        authors say. Scan a download for viruses before you open it.
+    </p>
+
+    <p>
+        <b>On the Metacycle, look for "Cable".</b> The usual Bluetooth adapters
+        for Votol controllers <Link href="/connect-via-bluetooth/#votol-adapter"
+            >don't work on its USB port</Link
+        >.
+    </p>
+
+    <DataTable label="Programs for Votol controllers by other people">
+        <thead>
+            <tr>
+                <th scope="col">Program</th>
+                <th scope="col">Runs on</th>
+                <th scope="col">Connects by</th>
+                <th scope="col">What it does</th>
+                <th scope="col">Language</th>
+                <th scope="col">License</th>
+                <th scope="col">Last change</th>
+            </tr>
+        </thead>
+        <tbody>
+            {programs.map(program => (<tr>
+                    <td>
+                        <Link href={program.href}>{program.name}</Link>
+                        {program.also && <Link href={program.also}>(iPhone)</Link>}
+                    </td>
+                    <td>{program.platforms}</td>
+                    <td>{program.connection}</td>
+                    <td>{program.does}</td>
+                    <td>{program.language}</td>
+                    <td>{program.license}</td>
+                    <td>{program.state}</td>
+                </tr>))}
+        </tbody>
+    </DataTable>
+
+    <h3 id="votol-studio">votol-studio</h3>
+
+    <p>
+        <Link href="https://github.com/Musabbarel/votol-studio">votol-studio</Link
+        > is a Python program by Ömer Musab Barel for Windows, macOS and Linux. The
+        project describes itself as a replacement for Votol's EM_V60. It reads and
+        writes the settings, makes backups, shows live data and records it. The screens
+        are in Turkish.
+    </p>
+
+    <ul>
+        <li>
+            <b>As far as we know, nobody has tried it on a Metacycle.</b>
+        </li>
+        <li>
+            <b>Use it only for reading for now.</b> It writes the weak flux
+            value in another way than the programs of Votol, so writing any
+            setting with it could change this value without notice. <Link
+                href="/serial-protocol/#weak-flux"
+                >What is known about this</Link
+            >. The code of Votol Configurator, in the table above, does the
+            same.
+        </li>
+        <li>
+            It also has a button for a <Link href="/serial-protocol/#rsfse"
+                >factory reset</Link
+            >. Don't press it. Nobody reports having tried it.
+        </li>
+    </ul>
+
+    <h2 id="wechat">WeChat Mini Apps</h2>
+
+    <p>
+        WeChat is a Chinese messenger that can run small apps inside it. Search
+        for "votol" in WeChat to find the ones for Votol controllers:
+    </p>
+
+    <ul>
+        <li>
+            <b>The official VOTOL app</b> has a red diamond with a V as its logo.
+            It wants an account for some functions.
+        </li>
+        <li>
+            <b>Generic tools</b> are named <span lang="zh-Hans">蓝牙调试工具</span>
+            (Bluetooth debugging tool).
+        </li>
+    </ul>
+
+    <p>
+        They are in Chinese and partly in English. They connect through a
+        Bluetooth adapter, so the usual one doesn't help on the Metacycle's USB
+        port.
+    </p>
+
+    <Notice>
+        <p>
+            <b>Don't press buttons that you don't understand.</b> These apps can
+            write settings and update the firmware.
+        </p>
+        <p>
+            <b
+                >Don't write with the page <span lang="zh-Hans">专业</span>
+                ("professional") of the official app.</b
+            > It sends an unusual value in place of the undervoltage limit. Afterwards
+            it stores a motor calibration with a fixed number, which isn't from your
+            motor.
+        </p>
+        <p>
+            We read this in the code of version 1.0.8. We didn't try it on a
+            controller.
+        </p>
+    </Notice>
+</DefaultLayout>
