@@ -525,6 +525,15 @@ const description =
 
     <FeaturedImage src="/Screenshots - EM V3-40/Page 4.png" alt="Page 4" />
 
+    <p>
+        <b>Press Connect and read the settings before you open this page.</b>
+        Otherwise the software sends 0 as the calibration, and the controller uses
+        that at once. It can measure 0 V then and stop the motor. This comes from
+        the program code, and the effect was recorded on another vehicle. See <Link
+            href="/serial-protocol/#hazards">the hazards</Link
+        >.
+    </p>
+
     <p><b>RPM:</b> The motor's current rotational speed.</p>
 
     <p>
@@ -842,7 +851,9 @@ const description =
 
     <p>
         The weak flux value is on line 85, and also on line 68 when the software
-        saved the file. When it opens a file, it uses line 85. This comes from
+        saved the file. When it opens a file, it uses line 85.
+        A saved file shows what the software would write, and not what it read, so
+        line 83 (PC15) can also differ from the controller. This comes from
         the program code. See <Link href="/serial-protocol/#read-write"
             >the differences between reading and writing</Link
         >.

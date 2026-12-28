@@ -7,9 +7,10 @@ import { labelCells } from '@/lib/table';
 interface Props {
     label: string; // Says what is in the table, for screen readers.
     scroll?: string; // Scrolls instead, and gets no narrower than this.
+    isNarrow?: boolean; // Fits on a phone as it is, so rows stay rows.
 }
 
-const { label, scroll } = Astro.props;
+const { label, scroll, isNarrow } = Astro.props;
 const html = await Astro.slots.render('default');
 ---
 
@@ -19,7 +20,7 @@ const html = await Astro.slots.render('default');
     </div>
 ) : (
     <div class="table">
-        <table class="blocks" role="table" aria-label={label} set:html={labelCells(html)} />
+        <table class:list={{ blocks: !isNarrow }} role="table" aria-label={label} set:html={labelCells(html)} />
     </div>
 )}
 

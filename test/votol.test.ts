@@ -125,6 +125,16 @@ describe('faults', () => {
         ]);
     });
 
+    test.each([
+        [0x4, 'Undervoltage'],
+        [0x10, 'Overvoltage'],
+        [0x80, 'Throttle error'],
+        [0x1000, 'Controller too hot'],
+        [0x8000000, 'Motor too hot'],
+    ])('bit %i is %s', (mask, name) => {
+        expect(faults.find(fault => fault.mask === mask)?.name).toBe(name);
+    });
+
     test('a mask is shown like in the message', () => {
         expect(faults.map(faultBytes)).toContain('00 00 02 00');
         expect(faultBytes(faults[faults.length - 1])).toBe('80 00 00 00');

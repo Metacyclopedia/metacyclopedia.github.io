@@ -49,7 +49,7 @@ const description =
         <li><a href="#adapters">Adapters that can really listen</a></li>
         <li><a href="#prepare">Before you connect</a></li>
         <li><a href="#steps">Steps: only listening and reading</a></li>
-        <li><a href="#write-steps">Steps that change the controller</a></li>
+        
         <li><a href="#share">Sharing your recording</a></li>
         <li><a href="#tips">Tips</a></li>
     </ul>
@@ -111,12 +111,16 @@ const description =
         </li>
         <li>
             <b>To check any adapter,</b> connect it on a desk to only one other
-            CAN device that sends. If that device reports errors because nobody
-            confirms its messages, your adapter is really silent.
+            CAN device that sends, and put a 120 Ω resistor at both ends for this
+            test. First use the adapter in normal mode: there must be no errors.
+            Then use the silent mode: now the other device has to report errors,
+            because nobody confirms its messages. <b>Only this difference proves
+            it.</b> Without the resistors, there are errors with every adapter.
+            Turn the resistor of the adapter off again afterwards.
         </li>
         <li>
             <b>The resistor:</b> many adapters have a 120 Ω resistor that can be
-            turned on with a switch or a small plug. Turn it off, because the bus
+            turned on with a switch or a small plug. Turn it off before you connect to a vehicle, because the bus
             already works without it.
         </li>
         <li id="esp32">
@@ -194,87 +198,60 @@ const description =
             <b>Change one thing at a time,</b> with 5 seconds between: each brake
             lever, side stand, park, gears, headlight, turn signals. Write down
             the battery level, the temperatures and the odometer of the display.
-            Shows the meaning of the bits.
+            <b>Don't touch the throttle in this step. End in park.</b> Shows the
+            meaning of the bits.
         </li>
         <li id="step-4">
-            <b>Let the free wheel turn</b> slowly at a steady speed for 20
-            seconds, then a little faster for 20 seconds, then let go. Write down
+            <b>Let the motor turn the free wheel.</b> Side stand up if the
+            controller needs it, low gear, and turn the throttle only a little.
+            Hold a slow, steady speed for 20 seconds, then a little faster for 20
+            seconds. Then let go, wait until the wheel stands still, and go back
+            to park. Write down
             the speed on the display. <b>Keep hands, clothes and cables away from
             the wheel.</b> Shows speed, current and throttle.
         </li>
         <li id="step-5">
-            <b>Read the settings with the USB cable,</b> twice, while the wheel
-            stands still. Save them as a file. Shows the request, the answer, and
+            <b>Read the settings with the USB cable,</b> twice, in park, while the wheel stands still. Save them as a file. Shows the request, the answer, and
             the places of the calibration, of the weak flux value and of byte
             101.
         </li>
         <li id="step-6">
-            <b>Show live data with the USB cable,</b> first with the battery
-            values, then with the axis values. Let the wheel turn slowly for 20
-            seconds in both, and write down the values of the Q axis and of the
-            battery. Shows the request with the right calibration, and the
+            <b>Show live data with the USB cable.</b>
+            <ul>
+                <li>
+                    <b>Read the settings in the same program first,</b> also if
+                    you read them with another one before. In EM_V3-40, press
+                    Connect before you open its Display page. Otherwise it sends
+                    0 as the calibration, and the controller uses that at once.
+                    <E kind="software" src="votol" /> If the voltage falls to 0,
+                    close the program and turn the vehicle off.
+                </li>
+                <li>
+                    Show the battery values first. Let the motor turn the wheel as
+                    in step 4, slowly, for 20 seconds. Then let go, wait until the
+                    wheel stands still, and go back to park.
+                </li>
+                <li>
+                    Now turn on the axis values. In EM_V3-40, open the debug panel
+                    and change only "Switch". <b>Don't touch anything else
+                    there,</b> such as throttle, gear, "Vol cal" or "Cur cal". In
+                    Revvia, turn on the axis values of the motor.
+                </li>
+                <li>
+                    Let the wheel turn once more in the same way, and go back to
+                    park. Write down the values of the Q axis and of the battery.
+                </li>
+            </ul>
+            Shows the request with the right calibration, and the
             decimals of the
             <Link href="/serial-protocol/#axis-values">axis values</Link>.
         </li>
         <li id="step-7">
-            <b>Connect the charger</b> and take it off again, with the USB cable
-            unused. Shows the messages of charger and battery.
+            <b>Connect the charger</b> and take it off again, in park, with the
+            program for the USB cable closed. Shows the messages of charger and battery.
         </li>
         <li id="step-8">
             <b>Stop the recording and save it,</b> before you turn anything off.
-        </li>
-    </ol>
-
-    <h2 id="write-steps">Steps That Change the Controller</h2>
-
-    <Notice>
-        <p>
-            <b>These steps write settings.</b> They are only for people who want
-            to write with the USB cable anyway. Nothing here is needed to use a
-            vehicle. Keep the wheel off the ground until everything is checked.
-        </p>
-    </Notice>
-
-    <p>
-        Never write with your CAN adapter. The cable and its program write, and
-        the adapter only records. Don't use
-        <Link href="/serial-protocol/#rotation">EMsport-SIA-1 or sport-9</Link>
-        for this, because they invert the motor rotation with every write. Don't
-        use <Link href="/windows-software/#votol-studio">votol-studio</Link>
-        either, because it writes the weak flux value in another way.
-    </p>
-
-    <ol start="9">
-        <li id="step-9">
-            <b>A harmless setting.</b> Read, change the soft start by one step,
-            write. Turn the vehicle off for 10 seconds and on, read again, and
-            compare all lines of the two files. Only this one may be different.
-            Then set it back in the same way. Shows how a write looks, the time
-            between the frames, and the answer.
-        </li>
-        <li id="step-10">
-            <b>The weak flux value,</b> only if step 9 went well. Don't turn the
-            motor until the old value is back.
-            <ol type="a">
-                <li>
-                    Read and save a file. Change the weak flux calibration by 1,
-                    for example from 10 to 11, and nothing else. Write.
-                </li>
-                <li>
-                    Read and save a file. Turn the vehicle off and on, read and
-                    save another one.
-                </li>
-                <li>
-                    Look at line 85 of the files, which is settings byte 84. If it
-                    has the new value, the controller took it from byte 67, as
-                    <Link href="/serial-protocol/#weak-flux">described</Link>. If
-                    it still has the old one, the description is wrong.
-                </li>
-                <li>
-                    Set the old value again, write, turn off and on, read, and
-                    compare with the first file.
-                </li>
-            </ol>
         </li>
     </ol>
 
@@ -282,6 +259,11 @@ const description =
         Don't try to find out what a controller does with a wrong calibration, a
         wrong CRC or a missing frame. That can't be answered by listening, and
         isn't worth a controller.
+    </p>
+
+    <p>
+        These steps only listen and read. How writing settings looks on the bus
+        hasn't been recorded yet.
     </p>
 
     <h2 id="share">Sharing Your Recording</h2>
@@ -298,8 +280,9 @@ const description =
 
     <ul>
         <li>
-            <b>Use the cable as your teacher.</b> You see the requests of the
-            original cable with the right calibration, and the answers. This is
+            <b>Use the cable as your teacher.</b> You see the requests of the original cable and the answers. The
+            calibration in them is right when the program has read the settings
+            before. This is
             the safest way to learn what your controller speaks.
         </li>
         <li>

@@ -22,8 +22,9 @@ const sources = [
         license: 'CC BY-NC-SA 4.0',
         text: 'MetaHack, made for the Metacycle: a settings block with real values, the first bytes, the display ID',
         also: {
+            branch: 'simulator',
             commit: '33f8b25',
-            text: 'Its branch "simulator" has the list of swapped values, the CRC, the simulated controller with 37 55, and the document that has reading and writing the wrong way around.',
+            text: 'has the list of swapped values, the CRC, a simulated controller, and the document that has reading and writing the wrong way around.',
         },
     },
     {
@@ -211,15 +212,15 @@ const sources = [
                     Where are calibration, weak flux value and byte 101 in the
                     block?
                 </td>
-                <td><Link href="/can-bus/listening/#step-5">5</Link> for reading, <Link href="/can-bus/listening/#step-9">9</Link>, <Link href="/can-bus/listening/#step-10">10</Link> for writing</td>
+                <td><Link href="/can-bus/listening/#step-5">5</Link> for reading. Writing: needs a write, not tried yet</td>
             </tr>
             <tr>
                 <td>What are the bytes 4 to 11 of the block?</td>
-                <td><Link href="/can-bus/listening/#step-5">5</Link>, <Link href="/can-bus/listening/#step-9">9</Link></td>
+                <td><Link href="/can-bus/listening/#step-5">5</Link> for reading. Writing: needs a write, not tried yet</td>
             </tr>
             <tr>
                 <td>What answers a write? Does "PN" exist on CAN?</td>
-                <td><Link href="/can-bus/listening/#step-9">9</Link></td>
+                <td>Needs a write, not tried yet</td>
             </tr>
             <tr>
                 <td>How do RESET, CLERR and RESTT look on CAN, if at all?</td>
@@ -455,12 +456,12 @@ const sources = [
                         <code>{commit}</code>
                     </td>
                     <td>
-                    {text}
+                    {also ? `${text}. ` : text}
                     {also && (
-                        <br />
-                        <Link href={`${github}${repo}/tree/${also.commit}`}><code>{also.commit}</code></Link>
+                        <>
+                            Its branch "{also.branch}" (commit <Link href={`${github}${repo}/tree/${also.commit}`}><code>{also.commit}</code></Link>) {also.text}
+                        </>
                     )}
-                    {also?.text}
                 </td>
                     <td>{license}</td>
                 </tr>

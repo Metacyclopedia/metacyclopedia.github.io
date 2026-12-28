@@ -92,7 +92,7 @@ const description =
             >
         </li>
         <li>
-            <b>Settings:</b>
+            <b><a href="#settings">Settings</a>:</b>
             <a href="#config-settings-1">1</a>, <a href="#config-settings-2">2</a
             >, <a href="#config-settings-3">3</a>, <a href="#config-settings-4"
                 >4</a
@@ -789,7 +789,7 @@ const description =
         known meaning.
     </p>
 
-    <DataTable label="Bits of the fault mask">
+    <DataTable label="Bits of the fault mask" isNarrow>
         <thead>
             <tr>
                 <th scope="col">Bytes</th><th scope="col">Meaning</th>
@@ -881,6 +881,12 @@ const description =
             </li>
         </ul>
     </Notice>
+
+    <h2 id="settings">Settings</h2>
+
+    <p>
+        The 7 pages of settings, as they are in LDGET answers and P requests.
+    </p>
 
     <h4 id="config-settings-1">Config Settings 1</h4>
 
@@ -1547,6 +1553,32 @@ const description =
     <h3 id="weak-flux">The Two Places of the Weak Flux Calibration</h3>
 
     <p>
+        <b>EM_V3-40 changes two more lines when it writes to a Metacycle,</b> even
+        when you changed something else. Lines are those of an INI file:
+    </p>
+
+    <ul>
+        <li>
+            <b>Line 68</b> (byte 67) gets the weak flux value, so 3 becomes 10. <E
+                kind="software"
+                src="votol"
+            />
+        </li>
+        <li>
+            <b>Line 83</b> (byte 82, the first byte of PC15) goes from 88 to 200,
+            which is <code>58</code> to <code>c8</code>. <E
+                kind="software"
+                src="votol"
+            /> What this changes in the controller isn't known.
+        </li>
+        <li>
+            <b>A file saved by EM_V3-40 shows what it would write, and not what it
+            read.</b> So these two lines look the same before and after writing,
+            whatever the controller has. <E kind="software" src="votol" />
+        </li>
+    </ul>
+
+    <p>
         <b>A program that writes back exactly what it read sends 3 instead of 10
         on a Metacycle.</b> This could change the value without anybody noticing.
         What is known:
@@ -1564,7 +1596,7 @@ const description =
                 >factory settings of a Metacycle</Link
             >, saved with EM_V3-40, have 10 at both bytes. This fits, because the
             software puts the value at 67 when it saves a file. A reading from
-            the controller has 3 at 67.
+            the controller has 3 at 67. <E kind="metacycle" />
         </li>
         <li>
             Two saved files of an EM-100 fit as well. In the first, byte 67 is 3
@@ -1581,9 +1613,7 @@ const description =
         <li>
             <b>Not proven:</b> what a controller does with the two bytes. The test
             is to change the value from 10 to 11 with the original software, read
-            it again, and set it back to 10. Nobody has done that yet. See <Link
-                href="/can-bus/listening/#step-10">the steps</Link
-            >.
+            it again, and set it back to 10. Nobody has done that yet.
         </li>
     </ul>
 
@@ -1605,6 +1635,23 @@ const description =
                     undervoltage and stops
                 </td>
                 <td><E kind="recorded" on="93 V bike" src="nak" /></td>
+            </tr>
+            <tr>
+                <td>
+                    Opening the Display page of EM_V3-40 before the settings were
+                    read with Connect
+                </td>
+                <td>
+                    <b>It sends 0 as the calibration,</b> which has the effect of
+                    the row above
+                </td>
+                <td>
+                    <E kind="software" src="votol" /> Effect: <E
+                        kind="recorded"
+                        on="93 V bike"
+                        src="nak"
+                    />
+                </td>
             </tr>
             <tr>
                 <td>SHOW with <code>55</code> for remote control</td>

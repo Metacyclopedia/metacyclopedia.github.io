@@ -541,9 +541,10 @@ ${frames('3ff   ', requestOnCan)}`}
         the bus (<code>c9 14 02 53 48 4f 57</code>, then zeros) is
         <code>dc</code>. Then go on with the bytes from CAN byte 4 that aren't
         0: <code>aa</code>, <code>0a</code>, <code>aa</code>, <code>05</code>,
-        <code>d2</code>, <code>51</code>. The result is <code>50</code>. This is for channel A, because
-        <code>4f</code> stands for the channel. What to use for the other
-        channels isn't known, and also not if the controller checks this byte.
+        <code>d2</code>, <code>51</code>. The result is <code>50</code>. This is for
+        <code>4f 57</code>, where <code>4f</code> stands for channel A and
+        <code>57</code> for the speed. With <code>4f 59</code>, the start would be
+        <code>d2</code>. What to use for the other channels isn't known, and also not if the controller checks this byte.
     </p>
 
     <h3 id="show-answer">Answer</h3>
@@ -994,8 +995,8 @@ ${frames('3ff   ', requestOnCan)}`}
 
     <p>
         <b>The column "On CAN" is probably wrong for some bytes.</b> The only
-        known block has other values at 0, 13 to 16, 49, 50, 67, 84, 101 and 112
-        to 115, see <a href="#other-bytes">above</a>.
+        known block has other values at 0, 13 to 16, 49, 50, 67, 84, 101 and 112 to 115, among others, see
+        <a href="#other-bytes">above</a>.
     </p>
 
     <ul>
