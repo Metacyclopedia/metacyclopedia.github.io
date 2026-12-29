@@ -3,6 +3,7 @@ import DefaultLayout from '@/layouts/DefaultLayout.astro';
 import DataTable from '@/components/DataTable.astro';
 import Link from '@/components/Link.astro';
 import Notice from '@/components/Notice.astro';
+import WindowsDownloads from '@/components/WindowsDownloads.astro';
 
 const description =
     'Software for Votol controllers: in a browser, on Windows, macOS, Linux, Android and iPhone, and inside WeChat.';
@@ -112,19 +113,20 @@ const programs = [
 >
     <p>
         This page lists software that reads or changes the settings of a Votol
-        controller, such as the one in the Metacycle. Downloads of the Windows
-        programs are on the <Link href="/files/">Files</Link> page.
+        controller, such as the one in the Metacycle.
     </p>
 
     <ul>
         <li>
-            <b>Any computer or Android phone:</b> <a href="#revvia">Revvia</a>, in
-            the browser
+            <b>Any computer or Android phone:</b> <Link
+                href="/revvia/">Revvia</Link
+            >, in the browser
         </li>
         <li>
-            <b>Windows:</b> <Link href="/windows-software/"
-                >Votol's EM-v3 software</Link
-            >, explained screen by screen
+            <b>Windows:</b> <a href="#windows">downloads of Votol's EM-v3 and
+            others</a>, and a <Link href="/windows-software/"
+                >screen by screen guide</Link
+            >
         </li>
         <li>
             <b>macOS, Linux, Android, iPhone, command line:</b> <a href="#others"
@@ -156,8 +158,8 @@ const programs = [
 
     <p>
         <b><Link href="https://revvia.github.io/">Open Revvia</Link></b>. It is a
-        free, open source web page for Votol controllers. There is nothing to
-        install, and it works offline after the first visit.
+        free, open source web page that shows live data, and explains and changes
+        the settings. There is nothing to install.
     </p>
 
     <ul>
@@ -166,24 +168,21 @@ const programs = [
             with Chrome. iPhones and iPads can only open settings files.
         </li>
         <li>
-            <b>Reads:</b> all settings, with an explanation of each, and live data
-            with graphs. It also records rides, and opens and saves the <code
-                >.ini</code
-            > files of the Windows software.
-        </li>
-        <li>
-            <b>Writes:</b> settings, since December 27, 2026. <b
-                >On December 28, two settings were changed on a real Metacycle</b
-            > and set back. Each change was still there after a restart. Other
-            settings and other vehicles weren't tried.
-        </li>
-        <li><b>Languages:</b> English and Turkish.</li>
-        <li>
-            <b>On the Metacycle:</b> it needs the <Link href="/programming-cable/"
-                >programming cable</Link
-            >. See <Link href="/programming/#revvia">what else it needs</Link>.
+            <b>More:</b> <Link href="/revvia/"
+                >what it does, screenshots, and what was tested</Link
+            >
         </li>
     </ul>
+
+    <h2 id="windows">Windows Programs</h2>
+
+    <p>
+        These are Votol's own programs and variants of them. They need the <Link
+            href="/programming-cable/">programming cable</Link
+        > on the Metacycle.
+    </p>
+
+    <WindowsDownloads />
 
     <h2 id="metahack">MetaHack</h2>
 

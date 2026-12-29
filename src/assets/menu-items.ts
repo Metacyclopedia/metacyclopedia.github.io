@@ -159,7 +159,10 @@ component(
             {
                 href: '/software/',
                 text: 'Software',
-                children: [{ href: '/windows-software/', text: 'EM-v3' }],
+                children: [
+                    { href: '/revvia/', text: 'Revvia' },
+                    { href: '/windows-software/', text: 'EM-v3' },
+                ],
             },
             { href: '/tools/', text: 'Tools' },
             { href: '/tutorials/', text: 'Tutorials' },

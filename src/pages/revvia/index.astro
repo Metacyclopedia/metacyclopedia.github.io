@@ -1,0 +1,164 @@
+---
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import FeaturedImage from '@/components/FeaturedImage.astro';
+import Link from '@/components/Link.astro';
+import Notice from '@/components/Notice.astro';
+
+const description =
+    'Revvia is a free web page that shows and changes the settings of Votol controllers, with live data and graphs.';
+
+// The screenshots show Revvia with a simulated controller.
+const screenshots = '/Screenshots - Revvia';
+---
+
+<DefaultLayout
+    title="Software: Revvia"
+    description={description}
+    urlFragment="revvia/"
+    color="white"
+    backgroundImage="/Heading Backgrounds/programming-header.png"
+>
+    <p>
+        <b><Link href="https://revvia.github.io/">Open Revvia</Link></b>. It is a
+        free, open source web page for Votol controllers, such as the one in the
+        Metacycle. There is nothing to install, and it works offline after the first
+        visit.
+    </p>
+
+    <FeaturedImage
+        src={`${screenshots}/Dashboard.png`}
+        alt="Revvia's dashboard with graphs of motor speed, battery power, current and voltage"
+    />
+
+    <p>
+        The screenshots show a simulated controller with the stock settings of a
+        2021 Metacycle. The driving values are made up.
+    </p>
+
+    <h2>What It Does</h2>
+
+    <ul>
+        <li>
+            <b>Live data:</b> motor speed, battery power, current, voltage, temperatures
+            and faults, with graphs.
+        </li>
+        <li>
+            <b>Settings:</b> reads all of them, explains each one, and writes the
+            ones that you change, except the voltage and current
+            calibration.
+        </li>
+        <li>
+            <b>Settings files:</b> opens and saves the <code>.ini</code> files of
+            the <Link href="/windows-software/">Windows software</Link>. This works
+            without a controller.
+        </li>
+        <li>
+            <b>Rides:</b> records live data and GPS, and compares two rides. They
+            stay on your device unless you save them as a file.
+        </li>
+        <li>
+            <b>Motor test:</b> turns the motor from the browser, with the driven
+            wheel off the ground.
+        </li>
+        <li>
+            <b>CAN bus recording:</b> the Capture page records messages with a <Link
+                href="/protocol/recording/">separate adapter</Link
+            >.
+        </li>
+        <li>
+            <b>Languages:</b> English and 11 others. An AI translated them, and no
+            native speakers have checked them.
+        </li>
+    </ul>
+
+    <h2>Settings with Explanations</h2>
+
+    <FeaturedImage
+        src={`${screenshots}/Gears.png`}
+        alt="Revvia's page for gears, sport mode, speed limits and hills"
+    />
+
+    <p>
+        Press the symbol next to a setting to see what it does. A triangle means
+        that a wrong value has risks:
+    </p>
+
+    <FeaturedImage
+        src={`${screenshots}/Explanation.png`}
+        alt="The explanation and the warning for the sport mode current limit"
+    />
+
+    <h2>What You Need</h2>
+
+    <ul>
+        <li>
+            <b>Browser:</b> Chrome or Edge on Windows, macOS or Linux, or Chrome on
+            Android. iPhones and iPads can only open settings files.
+        </li>
+        <li>
+            <b>Adapter:</b> the blue <Link href="/programming-cable/"
+                >programming cable</Link
+            > for the Metacycle. A phone with USB-C also needs a USB-C to USB-A (OTG)
+            adapter.
+        </li>
+        <li>
+            <b>Not the usual Bluetooth adapter:</b> it needs the serial connector
+            of the controller, and <Link
+                href="/connect-via-bluetooth/#votol-adapter"
+                >doesn't work on the Metacycle's USB port</Link
+            >.
+        </li>
+    </ul>
+
+    <h2>First Steps</h2>
+
+    <ol>
+        <li>
+            With the Metacycle off, plug in the programming cable. Then turn the
+            Metacycle on.
+        </li>
+        <li>
+            <Link href="https://revvia.github.io/">Open Revvia</Link>, press "USB
+            Adapter" and choose the adapter. Revvia then reads the settings.
+        </li>
+        <li>
+            On the "File" tab, press "Save Settings File". Keep this file, so that
+            you can go back.
+        </li>
+    </ol>
+
+    <FeaturedImage
+        src={`${screenshots}/File.png`}
+        alt="Revvia's page for settings files, backups and live data"
+    />
+
+    <h2>What Was Tested</h2>
+
+    <Notice>
+        <p>
+            <b>Wrong settings can damage the vehicle or make it dangerous.</b> Lift
+            the driven wheel for the first test after a change.
+        </p>
+    </Notice>
+
+    <ul>
+        <li>
+            <b>Writing is new.</b> On December 28, 2026, two settings were changed
+            on a real Metacycle and set back. Each change was still there after a
+            restart. Other settings and other vehicles weren't tried.
+        </li>
+        <li>
+            <b>Turning the motor</b> worked on the same day, on the same vehicle, with
+            the wheel in the air.
+        </li>
+        <li>
+            <b>Not tried on a vehicle yet:</b> the throttle calibration.
+        </li>
+    </ul>
+
+    <p>
+        See <Link href="/software/">other software</Link>, or <Link
+            href="https://github.com/Revvia/revvia.github.io">Revvia's source code</Link
+        >.
+    </p>
+</DefaultLayout>

@@ -2,6 +2,7 @@
 import DefaultLayout from '@/layouts/DefaultLayout.astro';
 import Link from '@/components/Link.astro';
 import FeaturedImage from '@/components/FeaturedImage.astro';
+import WindowsDownloads from '@/components/WindowsDownloads.astro';
 
 const description =
     'All about the EM-v3 Windows software to program the Metacycle controller.';
@@ -18,7 +19,7 @@ const description =
 
     <p>
         After you have some hardware to connect to your Metacycle, now you need
-        the <Link href="/Software/EM_V3-40.zip">Windows software</Link> to perform
+        the <a href="#downloads">Windows software</a> to perform
         the actual configuration. The <Link
             href="/Downloads/Votol Controller Debugging Manual.pdf"
             >Controller Debugging Manual</Link
@@ -33,9 +34,7 @@ const description =
 
     <p>
         Screenshots are of the EM V3-40 software showing a stock Metacycle's
-        controller's settings. Different <Link href="/files/"
-            >software variants</Link
-        > change the screens but are also similar enough to navigate. This documentation
+        controller's settings. Different <a href="#downloads">software variants</a> change the screens but are also similar enough to navigate. This documentation
         will correct obvious typos and misspellings, such as "buadrate" on page 1.
     </p>
 
@@ -50,12 +49,12 @@ const description =
     </p>
 
     <p>
-        <Link href="https://revvia.github.io/">Revvia</Link> shows the settings and
-        live data in a browser, without Windows and without installing anything.
-        It can also write settings, but this was only tested with a simulated
-        controller so far. See <Link href="/programming/#revvia"
-            >what it needs</Link
-        >, or <Link href="/software/">software for other systems</Link>.
+        <Link href="/revvia/">Revvia</Link> also shows live data, and reads and
+        changes the settings, in Chrome or Edge on a
+        computer, or in Chrome on Android. Its writing is new and was only
+        tried with two settings on one Metacycle. There is also <Link
+            href="/software/">software for other systems</Link
+        >.
     </p>
 
     <p>
@@ -69,6 +68,10 @@ const description =
             >lengthy thread discussing many parts</Link
         >.
     </p>
+
+    <h2 id="downloads">Downloads</h2>
+
+    <WindowsDownloads isGuide />
 
     <h2>Disclaimer</h2>
 
@@ -190,9 +193,13 @@ const description =
 
     <FeaturedImage src="/Screenshots - EM V3-40/Page 1.png" alt="Page 1" />
 
-    <p><b>SW:</b> The controller's firmware version.</p>
-
-    <p><b>HW:</b> The controller's hardware version.</p>
+    <p>
+        <b>SW, HW:</b> Software and hardware version. They appear after you press
+        Connect. On the Metacycle, the <Link href="/programming-cable/"
+            >programming cable</Link
+        > fills in 2.32 and 1.13, so they say nothing about the controller. In a
+        recording of the CAN bus, the controller itself sent 0 for both.
+    </p>
 
     <p>
         <b>Baud rate:</b> How fast to communicate with the USB adapter. The USB CAN

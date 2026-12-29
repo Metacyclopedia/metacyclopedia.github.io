@@ -1,0 +1,121 @@
+---
+import Link from '@/components/Link.astro';
+
+// The Windows programs, for the Software page and the page about EM-v3.
+interface Props {
+    // The page is the screen by screen guide, so there is no link to it.
+    isGuide?: boolean;
+}
+
+const { isGuide } = Astro.props;
+---
+
+<ul>
+    <li><Link href="/Software/EM_V3-40.zip">EM_V3-40</Link> - Start with this one. {isGuide ? 'This page uses it.' : <>The <Link
+            href="/windows-software/">screen by screen guide</Link
+        > uses it.</>}</li>
+    <li><Link href="/Software/EM_V3-50.zip">EM_V3-50</Link></li>
+</ul>
+
+<p>
+    All programs were scanned with <Link href="https://www.virustotal.com/"
+        >VirusTotal</Link
+    > before they were listed. Scan them again after you download them. If you know
+    of another program that works, <Link href="/community/">tell us</Link>.
+</p>
+
+<ul>
+    <li>
+        <b>Driver:</b> Windows 10 doesn't need one for the <Link
+            href="/programming-cable/">programming cable</Link
+        >. It works when a new COM port shows up in the Device Manager.
+    </li>
+    <li>
+        <b>Problems starting it?</b> The publisher suggests to <Link
+            href="/Software/PC adjust for Votol-2 series controller software.docx"
+            >change the system locale</Link
+        > to China. Most people don't need this.
+    </li>
+</ul>
+
+<h3>Other Votol Programs</h3>
+
+<ul>
+    <li>
+        <Link href="/Software/EM_V3-sport-9 XY-03-P.zip">EM_V3-sport-9 XY-03-P</Link> - Appears
+        the same as EM_V3-40 with a different font and GUI element spacing. <b
+            >Warning: it inverts the motor rotation with every write,</b
+        > whatever you change. The motor may turn the other way afterwards. Use
+        it only for reading, or read <Link
+            href="/protocol/settings/#rotation">what to check</Link
+        >.
+    </li>
+
+    <li>
+        <Link href="/Software/EM_V3-EMsport-SIA-1.zip">EM_V3-EMsport-SIA-1</Link> - <b
+            >Warning: it inverts the motor rotation with every write,</b
+        > whatever you change, like the program above. The motor may turn the
+        other way afterwards. Use it only for reading, or read <Link
+            href="/protocol/settings/#rotation">what to check</Link
+        >.
+    </li>
+</ul>
+
+<h3>Vino</h3>
+
+<p>
+    This is third-party software that appears to be based on EM_V3-40. Its <Link
+        href="https://vin.fast.id.vn/">homepage</Link
+    > lists other versions, but my virus scanner didn't like them. Asking the
+    author to figure out why it's being flagged as having a virus didn't produce
+    positive results.
+</p>
+
+<ul>
+    <li>
+        <Link href="/Software/EM_VINO_Dongwei remake.zip">EM_VINO_Dongwei remake</Link> - Appears
+        the same as EM_V3-40.
+    </li>
+
+    <li>
+        <Link href="/Software/Votol Vino 0.1.9 x86 duo.zip">Votol Vino 0.1.9 x86 duo</Link> -
+        Vietnamese language options.
+    </li>
+
+    <li>
+        <Link href="/Software/Votol Vino 0.2.0 vi.zip">Votol Vino 0.2.0 vi</Link> - More translations.
+    </li>
+
+    <li>
+        <Link href="/Software/Votol Vino 0.2.0 x64.zip">Votol Vino 0.2.0 x64</Link> - More translations.
+    </li>
+
+    <li>
+        <Link href="/Software/Votol Vino 0.2.0 x86 duo.zip">Votol Vino 0.2.0 x86 duo</Link> -
+        More Vietnamese translations.
+    </li>
+
+    <li>
+        <Link href="/Software/Votol Vino 0.2.1 EN.zip">Votol Vino 0.2.1 EN</Link> - English version.
+    </li>
+
+    <li>
+        <Link href="/Software/Votol Vino 0.2.2 EN.zip">Votol Vino 0.2.2 EN</Link> - English version.
+    </li>
+
+    <li>
+        <Link href="/Software/Votol Vino 0.2.5 EN.zip">Votol Vino 0.2.5 EN</Link> - English version.
+    </li>
+
+    <li>
+        <Link href="/Software/Votol Vino 0.5.1.zip">Votol Vino 0.5.1</Link> - English version.
+        Latest version of this series.
+    </li>
+
+    <li>
+        <Link href="/Software/EM_VINO_V1_2025_Final_Dongwei.zip"
+            >EM_VINO_V1_2025_Final_Dongwei</Link
+        > - Starts on page 3 even though page 1 is selected. Switch pages, then
+        go back to page 1 to see the serial port speed settings.
+    </li>
+</ul>
