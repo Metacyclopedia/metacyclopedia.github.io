@@ -52,7 +52,8 @@ const description =
     <p>
         <code>00 00 02 00</code> is normal after <Link href="/protocol/settings/#write"
             >writing settings</Link
-        >, until the restart. There is no command that only clears faults: CLERR <Link
+        >, until the restart. We know of no command that only clears faults, and
+        versions 30 and 94 have none <E kind="firmware" />: CLERR <Link
             href="/protocol/commands/#clerr">does something else</Link
         >, and <Link href="/protocol/commands/#reset">RESET</Link> restarts the controller.
     </p>
