@@ -737,7 +737,11 @@ const description =
     </p>
 
     <p>
-        <b>CLR DTC:</b> Clears failure. The button doesn't appear on this screen but
+        <b>CLR DTC:</b> Its name says that it clears failures, but with "CAN"
+        checked it <Link href="/protocol/commands/#clerr"
+            >sends the firmware stored in the blue adapter</Link
+        >. Don't press it: the controller can end up without working firmware or waiting for a
+        file. The button doesn't appear on this screen but
         is in the documentation and other software packages have it. It might only
         show up with a failure.
     </p>

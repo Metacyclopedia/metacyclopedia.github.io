@@ -78,14 +78,14 @@ const parked = parseHex(
             <tr>
                 <td><a href="#reset">RESET</a> <code>52 45 53 45 54</code></td>
                 <td>1 frame, <code>02 55 aa aa</code></td>
-                <td>Unknown</td>
+                <td><code>02 55</code> <E kind="firmware" /></td>
                 <td>Restarts the controller</td>
             </tr>
             <tr>
                 <td><a href="#clerr">CLERR</a> <code>43 4c 45 52 52</code></td>
-                <td>1 frame, <code>06 55 aa aa</code></td>
-                <td>Unknown</td>
-                <td>Clears faults, and perhaps more</td>
+                <td><code>06 55 aa aa</code>, then a firmware file</td>
+                <td><code>06 55</code> <E kind="firmware" /></td>
+                <td>Sends the firmware file stored in the adapter</td>
             </tr>
             <tr>
                 <td><a href="#restt">RESTT</a> <code>52 45 53 54 54</code></td>
@@ -98,7 +98,7 @@ const parked = parseHex(
                     <Link href="/protocol/firmware/">BLOOD</Link>
                     <code>42 4c 4f 4f 44</code>
                 </td>
-                <td>Nothing</td>
+                <td>Nothing until the adapter has a file, then like CLERR</td>
                 <td></td>
                 <td>Starts a firmware download</td>
             </tr>
@@ -161,7 +161,8 @@ const parked = parseHex(
     <h3 id="can-format">On CAN</h3>
 
     <p>
-        Every message starts with <code>&lt;type&gt; 55 aa aa</code>. All frames
+        Every message starts with <code>&lt;type&gt; 55 aa aa</code>, except the
+        blocks of a <Link href="/protocol/firmware/">firmware file</Link>. All frames
         have 8 bytes and no frame number. The serial start, the text and the last
         <code>0d</code> aren't on the bus.
         <E kind="recorded" on="EM260" src="ban" />
@@ -187,12 +188,12 @@ const parked = parseHex(
             <tr>
                 <td><code>02</code></td>
                 <td><a href="#reset">RESET</a></td>
-                <td>Unknown</td>
+                <td>Confirms RESET <E kind="firmware" /></td>
             </tr>
             <tr>
                 <td><code>06</code></td>
-                <td><a href="#clerr">CLERR</a></td>
-                <td>Unknown</td>
+                <td><a href="#clerr">Starts a firmware update</a></td>
+                <td>Confirms it <E kind="firmware" /></td>
             </tr>
             <tr>
                 <td><code>07</code></td>
@@ -215,7 +216,10 @@ const parked = parseHex(
                     The adapter confirms settings that it read. With <code>aa</code>
                     instead, the CRC was wrong (bench test)
                 </td>
-                <td>Confirms settings that were written</td>
+                <td>
+                    Confirms settings that were written. <code>aa</code>: wrong CRC, nothing is
+                    stored <E kind="firmware" />
+                </td>
             </tr>
         </tbody>
     </DataTable>
@@ -381,8 +385,8 @@ const parked = parseHex(
                 <td>
                     <Link href="/protocol/settings/#weak-flux"
                         >Weak flux calibration</Link
-                    >, settings byte 84 on serial, but 67 on CAN. Probably used at once
-                    <E kind="guess" />
+                    >, settings byte 84 on serial, but 67 on CAN. Used at once, but only when an axis
+                    display was on in the last request <E kind="firmware" />
                 </td>
             </tr>
             <tr id="save-calibration">
@@ -391,10 +395,9 @@ const parked = parseHex(
                 <td><code>aa</code></td>
                 <td>
                     <code>aa</code> = normal. <code>55</code> = the "Calibration"
-                    button (标定数据写入). <b
-                        >It probably saves the calibration, so a wrong value stays
-                        after a restart</b
-                    > <E kind="guess" />
+                    button (标定数据写入). <b>It saves the calibration that
+                    the controller uses at the moment,</b> not the one in this message, and only
+                    at 0 rpm without a fault. A wrong value then stays after a restart <E kind="firmware" />
                 </td>
             </tr>
             <tr>
@@ -449,7 +452,7 @@ const parked = parseHex(
             <b>The XOR on CAN:</b> the serial bytes that aren't on the bus give
             <code>dc</code> with <code>4f 57</code>, and <code>d2</code> with
             <code>4f 59</code>. Go on from there with CAN byte 4. What to use for
-            other channels isn't known, and also not if the controller checks it.
+            other channels isn't known. Versions 30 and 94 don't check it. <E kind="firmware" />
         </li>
         <li id="one-at-a-time">
             <b>Only one request at a time.</b> The blue adapter and your CAN adapter
@@ -756,10 +759,10 @@ const parked = parseHex(
         <b>Never send it while riding.</b> Written settings need a restart. Turning the vehicle off and on works as well.
         <b>If a port is set to self-learning, the motor turns after the restart.</b>
         <E kind="claim" on="Votol manual" src="ever" /> The CAN form is from the bench
-        test.
+        test. Versions 30 and 94 only do it when the motor is nearly standing still. <E kind="firmware" />
     </p>
 
-    <h2 id="clerr">CLERR: Clears Faults</h2>
+    <h2 id="clerr">CLERR: Sends Firmware</h2>
 
     <Frames
         label="CLERR on serial and on CAN"
@@ -768,18 +771,28 @@ const parked = parseHex(
     />
 
     <p>
-        <b>Don't send it to a vehicle. It may do more than clear faults.</b> In
-        firmware 30 and 94, the code for <code>06 55 aa aa</code> stores a mark and goes
-        to the <Link href="/protocol/firmware/">boot program</Link>.
-        <E kind="firmware" /> What a real controller does wasn't tried. It could also
-        hide a fault that is still important.
+        <b>CLERR doesn't clear faults.</b> The blue adapter sends the <Link
+            href="/protocol/firmware/">firmware file that it has stored</Link
+        > to the controller, starting with <code>06 55 aa aa</code>. Without a file, it sends
+        nothing (bench test).
     </p>
 
     <p>
-        The CLR DTC button of EM_V3-40's debug panel sends it, and two other programs use
-        it to clear faults. <E kind="code" src="studio" /> <E kind="code" src="nak" /> In
-        the bench test, the adapter sent it again when nothing answered, and wasn't
-        reset by it.
+        <b>Don't press "clear faults" in Votol's software and don't send CLERR: the controller
+        can end up without working firmware or waiting for a file.</b> <E kind="guess" /> To
+        restart a controller, use <a href="#reset">RESET</a>.
+    </p>
+
+    <p>
+        In Votol's program, the button is called "CLR DTC" in one place and "offline download" in
+        another. Its help says "CAN debug only for offline download". <E
+            kind="software"
+            src="votol"
+        /> votol-studio and votol-monitor use CLERR to clear faults. <E
+            kind="code"
+            src="studio"
+        />
+        <E kind="code" src="nak" />
     </p>
 
     <h2 id="restt">RESTT: Restarts the Blue Adapter</h2>
@@ -827,8 +840,10 @@ then     41 54 2b 50 49 4e 37 35 33 39 0d 0a`}
                 <td>CLESR</td>
                 <td><code>43 4c 45 53 52</code></td>
                 <td>
-                    Clears faults without CAN. With CAN, it is CLERR
-                    <E kind="code" src="studio" />
+                    Sent instead of <a href="#clerr">CLERR</a> when "CAN" isn't checked <E
+                        kind="software"
+                        src="votol"
+                    />. votol-studio says that it clears faults <E kind="code" src="studio" />
                 </td>
             </tr>
             <tr>

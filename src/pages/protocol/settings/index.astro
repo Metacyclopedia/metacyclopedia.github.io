@@ -23,9 +23,10 @@ const volts = '<a href="#throttle-volts">Volts</a>';
 // What the name in votol.ts doesn't say, by the first byte.
 const notes: Record<number, string> = {
     0: 'Read-only. <code>05</code> EM-30S, <code>0a</code> EM50S, <code>14</code> EM-100S, <code>1e</code> EM150S, <code>28</code> EM-200S',
-    1: 'First digit, brand: 0 common, 1 lvyuan, 2 lima, 3 lvjia, 4 lvjia-1, 5 guangyang, others reserved. Second digit, voltage: 0 = 48 V, 1 = 60 V, 2 = 72 V, 3 = 84 V, 4 = 96 V, others reserved',
+    1: 'First digit, brand: 0 common, 1 lvyuan, 2 lima, 3 lvjia, 4 lvjia-1, 5 guangyang, others reserved. Second digit, voltage: 0 = 48 V, 1 = 60 V, 2 = 72 V, 3 = 84 V, 4 = 96 V, others reserved. ' + danger,
     7: `母线限流. Other software calls it the regenerative current. ${danger}`,
     9: `The manuals only say that every model has its own maximum. Measurements don’t agree on one conversion to amps. ${danger}`,
+    11: danger,
     13: 'At 114-115 on CAN, see <a href="#calibration">calibration</a>',
     15: 'At 112-113 on CAN',
     17: danger,
@@ -252,7 +253,10 @@ const crc = crc16(can);
                     <code>0d 4e 45</code> ("NE") and leftovers, at once or after about 2.2
                     seconds (bench test)
                 </td>
-                <td>Not known for a wrong CRC or a missing frame</td>
+                <td>
+                    <code>aa</code> for a wrong CRC, no answer for a missing frame. Nothing is
+                    stored <E kind="firmware" />
+                </td>
             </tr>
             <tr>
                 <th scope="row">Time</th>
@@ -313,8 +317,9 @@ c0 14 0d 50 4e 03 4d ff f8 00 00 00 00 00 00 00 41 3e 00 00 49 00 b8 0d`}
 
     <ul>
         <li id="danger-lost-frame">
-            <b>A lost frame.</b> The frames have no numbers. The CRC should reveal it, but the
-            controller could keep the old settings or have a mixture. <E kind="guess" />
+            <b>A lost frame.</b> The frames have no numbers. Versions 30 and 94 wait 0.5
+            seconds for the missing one, then drop the block. Until then, they take every frame as
+            a part of it. <E kind="firmware" />
         </li>
         <li id="danger-swap">
             <b>Forgetting to swap a 16-bit value.</b> 86.0 V becomes 2355.5 V, and the CRC is
@@ -368,7 +373,8 @@ c0 14 0d 50 4e 03 4d ff f8 00 00 00 00 00 00 00 41 3e 00 00 49 00 b8 0d`}
                 <td>8-9</td>
                 <td><code>37 5a</code></td>
                 <td>
-                    Unknown, the same for both. MetaHack's simulated controller sends
+                    The same for both. When it is missing, the controller answers
+                    <code>aa</code> <E kind="firmware" />. MetaHack's simulated controller sends
                     <code>37 55</code>
                 </td>
             </tr>
@@ -858,4 +864,13 @@ c0 14 0d 50 4e 03 4d ff f8 00 00 00 00 00 00 00 41 3e 00 00 49 00 b8 0d`}
             <b>Hill descent control with a hub motor</b> can loosen the axle.
         </li>
     </ul>
+
+    <p id="limits">
+        <b>Brand 15 (<code>??-12</code> in Votol's software) and, in version 94, an undervoltage of
+        exactly 2.1 V store hidden limits instead of settings.</b> <E kind="firmware" /> You notice it after a
+        restart: the old settings are back and byte 1 starts with <code>f</code>, or a value always
+        stops at the same number. The limits protect controller and battery. Removing them with
+        ordinary writes works in a simulation of version 94 only, and was never tried on a
+        controller.
+    </p>
 </DefaultLayout>

@@ -50,8 +50,8 @@ const description =
             the live data
         </li>
         <li>
-            <Link href="/protocol/firmware/"><b>Firmware</b></Link>: the update
-            mode of the controller
+            <Link href="/protocol/firmware/"><b>Firmware</b></Link>: how an update reaches the
+            controller
         </li>
         <li>
             <b>Only on CAN,</b> so not through the blue adapter:
@@ -107,8 +107,8 @@ const description =
                 undervoltage. <E kind="recorded" on="EM-100" src="far" />
             </li>
             <li>
-                <b>Don't send</b> <Link href="/protocol/firmware/">BLOOD</Link>,
-                <Link href="/protocol/commands/#clerr">CLERR</Link>, or the <Link
+                <b>Don't send</b> <Link href="/protocol/firmware/">BLOOD or CLERR</Link>, which
+                replace the firmware, or the <Link
                     href="/protocol/commands/#others">other commands</Link
                 > whose effect isn't known.
             </li>

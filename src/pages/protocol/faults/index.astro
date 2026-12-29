@@ -52,7 +52,9 @@ const description =
     <p>
         <code>00 00 02 00</code> is normal after <Link href="/protocol/settings/#write"
             >writing settings</Link
-        >, until the restart.
+        >, until the restart. There is no command that only clears faults: CLERR <Link
+            href="/protocol/commands/#clerr">does something else</Link
+        >, and <Link href="/protocol/commands/#reset">RESET</Link> restarts the controller.
     </p>
 
     <h2 id="hall-fault-light">"Hall Fault" Is the Throttle Error</h2>

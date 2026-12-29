@@ -5,7 +5,7 @@ import E from '@/components/Evidence.astro';
 import Link from '@/components/Link.astro';
 
 const description =
-    'What is known about the firmware download of a Votol controller, over serial (BLOOD) and over CAN bus.';
+    'How a Votol controller gets new firmware: the blue adapter stores the file (BLOOD) and then sends it over CAN bus.';
 ---
 
 <DefaultLayout
@@ -18,67 +18,151 @@ const description =
     <p>How a Votol controller gets new firmware, as far as we know.</p>
 
     <p>
-        <b>Don't send <code>BLOOD</code>. A download can make the controller unusable,</b> <E
-            kind="guess"
-        /> and it isn't known how to recover when it fails.
+        <b>Don't press "clear faults" in Votol's software and don't send CLERR: the controller can
+        end up without working firmware or waiting for a file.</b> The same goes for
+        <code>BLOOD</code>. <E kind="guess" /> How to recover isn't known.
     </p>
 
-    <DataTable label="Messages of a firmware download">
+    <p>
+        Everything about the blue adapter here is from a bench test, where a program played the
+        controller. The answers of a real one aren't known.
+    </p>
+
+    <h2 id="serial">First: the File Goes to the Adapter</h2>
+
+    <p>
+        This is YMODEM at 115200 baud, but with the low byte of each CRC first. The "Download" button
+        of Votol's program starts it. <E kind="software" src="votol" />
+    </p>
+
+    <DataTable label="Firmware file from the program to the blue adapter">
         <thead>
             <tr>
                 <th scope="col">Step</th>
-                <th scope="col">Serial</th>
-                <th scope="col">CAN</th>
+                <th scope="col">Program sends</th>
+                <th scope="col">Adapter answers</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <th scope="row">Start</th>
-                <td>
-                    <code>BLOOD</code> (<code>42 4c 4f 4f 44</code>), sent by the "Download"
-                    button of EM_V3-40 <E kind="software" src="votol" />
-                </td>
-                <td>Nothing (bench test)</td>
+                <td>1</td>
+                <td><code>BLOOD</code> (<code>42 4c 4f 4f 44</code>) as a normal message</td>
+                <td>The letter C (<code>43</code>) about every 0.5 seconds</td>
             </tr>
             <tr>
-                <th scope="row">Answer</th>
+                <td>2</td>
                 <td>
-                    The letter C (<code>43</code>) about every 0.5 seconds, as a YMODEM receiver
-                    asks for a file, and nothing else (bench test)
+                    Header: <code>01 00 ff</code>, 128 bytes with name and size, CRC. It removes the
+                    file that was stored before
                 </td>
-                <td>Nothing (bench test)</td>
+                <td><code>06 43</code></td>
             </tr>
             <tr>
-                <th scope="row">File</th>
+                <td>3</td>
                 <td>
-                    A transfer similar to XMODEM or YMODEM <E kind="software" src="votol" />. Not
-                    tried
+                    Blocks: <code>02</code>, number, inverted number, 1024 bytes, CRC
                 </td>
-                <td>Unknown</td>
+                <td><code>06</code> each</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><code>04</code>, twice</td>
+                <td><code>06</code> each</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>An empty header</td>
+                <td><code>06</code>, then the letter D (<code>44</code>)</td>
             </tr>
         </tbody>
     </DataTable>
 
     <ul>
         <li>
-            <b>It isn't known if the file is for the blue adapter or for the controller.</b> No
-            file was sent in the bench test. After unplugging the adapter and plugging it in
-            again, it worked as before.
+            <b>D only means that the adapter has the file,</b> not the controller. The adapter keeps
+            it without power, and <Link href="/protocol/commands/#clerr">CLERR</Link> sends it again.
         </li>
         <li>
-            <b>Controllers with their own serial connector:</b> seven programs that we read
-            accept <code>BLOOD</code> there. At least three turn the motor output off and start
-            the update mode at once, even without a file. <E kind="firmware" />
+            <b>The file has a CRC-32:</b> that of the STM32 hardware over the bytes 0 to 57335, stored
+            at 57336 to 57339. When it is wrong, D comes anyway, but nothing goes out on CAN. The
+            adapter doesn't check the CRC of the blocks, and no check of the controller's model was
+            found.
+        </li>
+        <li>
+            <b><code>18 18</code> leaves this state.</b> The adapter answers <code>06 45</code> and
+            works as before.
         </li>
     </ul>
 
-    <h2 id="boot-program">The Boot Program on CAN</h2>
+    <h2 id="can">Then: the Adapter Sends It over CAN</h2>
 
     <p>
-        In versions 30 and 94, the code for <code>06 55 aa aa</code> stores a mark and goes to the
-        boot program, which isn't in the files that we have. <E kind="firmware" /> The blue
-        adapter sends this for <Link href="/protocol/commands/#clerr">CLERR</Link>, so <b
-            >don't send CLERR to a vehicle</b
-        >. What the boot program does with the mark isn't known.
+        The adapter starts by itself, <code>3ff</code> to the controller and <code>3fe</code> back.
+        Each part begins with a new frame. The controller's column is what the adapter accepts.
+    </p>
+
+    <DataTable label="Firmware file from the blue adapter to the controller">
+        <thead>
+            <tr>
+                <th scope="col">Step</th>
+                <th scope="col">Adapter sends</th>
+                <th scope="col">Controller answers</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><code>06 55 aa aa</code></td>
+                <td>
+                    <code>06 55</code> <E kind="firmware" />, then <code>43</code>. Without
+                    <code>43</code>, the adapter stops after three tries
+                </td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>
+                    Header in 17 frames: <code>01 00 ff aa</code>, the size, zeros, CRC
+                </td>
+                <td><code>06</code></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>
+                    56 blocks as on serial, 129 frames each, low byte of the CRC first
+                </td>
+                <td><code>06</code> each</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><code>04</code>, an empty header, <code>04</code></td>
+                <td><code>06</code> each</td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <ul>
+        <li>
+            <b>A failure isn't reported.</b> Nothing more comes on serial after D.
+        </li>
+        <li>
+            <b>A refused block is never sent again.</b> The adapter goes on with the next one, so one
+            damaged block ends the update.
+        </li>
+    </ul>
+
+    <h2 id="boot-program">What <code>06</code> Does in the Controller</h2>
+
+    <p>
+        Versions 30 and 94 answer, wait 1 second, turn the power stage off and restart, the same as
+        for <Link href="/protocol/commands/#reset">RESET</Link>. But <code>06</code> stores a mark
+        before. <E kind="firmware" /> The boot program, which we don't have, probably sees it and waits
+        for a file, perhaps also after switching off and on. <E kind="guess" />
+    </p>
+
+    <h2 id="own-connector">Controllers with Their Own Serial Connector</h2>
+
+    <p>
+        Seven programs that we read accept <code>BLOOD</code> there. At least three turn the motor
+        output off and start the update mode at once, even without a file. <E kind="firmware" />
     </p>
 </DefaultLayout>
