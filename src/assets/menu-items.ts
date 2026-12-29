@@ -113,16 +113,6 @@ component(
             { href: '/accessories/', text: 'Accessories' },
             { href: '/battery/', text: 'Battery' },
             { href: '/battery-activator/', text: 'Battery Activator' },
-            {
-                href: '/can-bus/',
-                text: 'CAN Bus',
-                children: [
-                    { href: '/can-bus/listening/', text: 'Listening' },
-                    { href: '/can-bus/commands/', text: 'Commands' },
-                    { href: '/can-bus/broadcasts/', text: 'Broadcasts' },
-                    { href: '/can-bus/sources/', text: 'Open Questions' },
-                ],
-            },
             { href: '/charger/', text: 'Charger' },
             { href: '/community/', text: 'Community' },
             {
@@ -148,9 +138,24 @@ component(
             { href: '/parts/', text: 'Parts' },
             { href: '/problems/', text: 'Problems' },
             { href: '/programming/', text: 'Programming' },
+            {
+                href: '/protocol/',
+                text: 'Protocol',
+                children: [
+                    { href: '/protocol/commands/', text: 'Commands' },
+                    { href: '/protocol/settings/', text: 'Settings' },
+                    { href: '/protocol/faults/', text: 'Faults' },
+                    { href: '/protocol/firmware/', text: 'Firmware' },
+                    { href: '/protocol/can-messages/', text: 'CAN Messages' },
+                    { href: '/protocol/controller/', text: 'Controller' },
+                    { href: '/protocol/battery/', text: 'Battery, Charger' },
+                    { href: '/protocol/display/', text: 'Display' },
+                    { href: '/protocol/recording/', text: 'Recording' },
+                    { href: '/protocol/sources/', text: 'Open Questions' },
+                ],
+            },
             { href: '/registration/', text: 'Registration & VIN' },
             { href: '/removing-alarm-system/', text: 'Removing Alarm System' },
-            { href: '/serial-protocol/', text: 'Serial Protocol' },
             {
                 href: '/software/',
                 text: 'Software',

@@ -1,0 +1,594 @@
+---
+import DataTable from '@/components/DataTable.astro';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import E from '@/components/Evidence.astro';
+import Frames from '@/components/Frames.astro';
+import Link from '@/components/Link.astro';
+
+const description =
+    'CAN messages that a Votol controller sends all the time: voltage, current, rpm, temperatures, gear, throttle and faults, byte by byte.';
+---
+
+<DefaultLayout
+    title="Protocol: Controller"
+    color="black"
+    backgroundImage="/Heading Backgrounds/can-bus.png"
+    description={description}
+    urlFragment="protocol/controller/"
+>
+    <p>
+        A controller sends these messages without a request. They are only on CAN, not on serial.
+        What it accepts is on <Link href="/protocol/can-messages/#accepted"
+            >All CAN Messages</Link
+        >.
+    </p>
+
+    <ul>
+        <li>
+            Metacycle and others:
+            <a href="#100955A0"><code>100955A0</code></a>,
+            <a href="#10261022"><code>10261022</code></a>,
+            <a href="#10261023"><code>10261023</code></a>,
+            <a href="#100855A0"><code>100855A0</code></a>
+        </li>
+        <li>Polytron Fox R: <a href="#fox-controller"><code>0A010810</code></a></li>
+        <li><a href="#gear">The gear byte</a></li>
+    </ul>
+
+    <h2 id="family-1026">The Four Messages</h2>
+
+    <ul>
+        <li>
+            <b>Seen on</b> a Metacycle <E kind="metacycle" /> and on an electric motorcycle at 93
+            V, whose name the source doesn't say. <E
+                kind="recorded"
+                on="93 V bike"
+                src="nak"
+            /> An owner saw them on an EM260. <E kind="claim" on="forum post" src="es" /> Programs
+            for the Unu scooter and for Bako vehicles have them too. <E
+                kind="code"
+                on="Unu"
+                src="lib"
+            />
+            <E kind="code" on="Bako" src="bak" />
+        </li>
+        <li>
+            <b>Period:</b> 50 ms on a Metacycle <E kind="metacycle" /> and in the program for the
+            Unu scooter. <E kind="code" on="Unu" src="lib" /> On the 93 V bike, 61 ms on average,
+            mostly 49 to 72 and once 12, and the four come 5 to 10 ms after each other. <E
+                kind="recorded"
+                on="93 V bike"
+                src="nak"
+            />
+        </li>
+        <li>
+            <b>They can't be turned off,</b> says a forum post. <E
+                kind="claim"
+                on="forum post"
+                src="es"
+            />
+        </li>
+        <li>
+            <b>16-bit numbers have the low byte first:</b> <code>a2 03</code> is
+            <code>03a2</code> = 930.
+        </li>
+    </ul>
+
+    <h3 id="100955A0">
+        <code>100955A0</code>: Measured Values
+    </h3>
+
+    <DataTable label="Bytes of 100955A0">
+        <thead>
+            <tr>
+                <th scope="col">Byte</th>
+                <th scope="col">Meaning</th>
+                <th scope="col">Unit</th>
+                <th scope="col">Evidence</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0-1</td>
+                <td>Voltage</td>
+                <td>0.1 V</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>2-3</td>
+                <td>Current, signed</td>
+                <td>0.1 A</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>4-5</td>
+                <td>rpm, only the size. The direction isn't in it</td>
+                <td>1 rpm</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Controller temperature + 40</td>
+                <td>1 °C</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Motor temperature + 40</td>
+                <td>1 °C</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <Frames
+        label="Recorded frames of 100955A0"
+        text={`100955A0  a2 03 00 00 00 00 88 41
+100955A0  00 00 00 00 49 00 4c 41`}
+    />
+
+    <ul>
+        <li>
+            First: <code>03a2</code> = 930 = 93.0 V, 0 A, 0 rpm. <code>88</code>
+            = 136, minus 40 = 96 °C, which is
+            <Link href="/protocol/commands/#start-temperature">probably not real, but a start value</Link>
+            <E kind="guess" />. <code>41</code> = 65, minus 40 = 25 °C
+        </li>
+        <li>
+            Second: 0 V, because the calibration was wrong then (<Link href="/protocol/commands/#show-request">why</Link>). <code>0049</code> =
+            73 rpm. <code>4c</code> = 76, minus 40 = 36 °C
+        </li>
+    </ul>
+
+    <ul>
+        <li>
+            <b>On a Metacycle,</b> the rpm is only about 0.84 of the rpm in the <Link
+                href="/protocol/commands/#show-response">live data</Link
+            >, and the controller temperature is 12 to 17 °C higher than there. The motor
+            temperature is the same. <E kind="metacycle" />
+        </li>
+        <li>
+            <b>Compare the temperatures.</b> The offset is 50 in the live data, 40 here and 0 in
+            <code>10261023</code>. All three gave the same 32 °C and 25 °C. If yours differ by 10,
+            40 or 50, a formula is probably wrong. <E
+                kind="recorded"
+                on="93 V bike"
+                src="nak"
+            />
+        </li>
+        <li>
+            <b>You need few requests with this message.</b> Only the complete faults and the state
+            need one, twice a second is enough. <E kind="code" src="nak" />
+        </li>
+    </ul>
+
+    <h3 id="10261022">
+        <code>10261022</code>: Gear and Movement
+    </h3>
+
+    <DataTable label="Bytes of 10261022">
+        <thead>
+            <tr>
+                <th scope="col">Byte</th>
+                <th scope="col">Meaning</th>
+                <th scope="col">Unit</th>
+                <th scope="col">Evidence</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0</td>
+                <td>
+                    0. On a Metacycle, <code>04</code> with the throttle fault
+                </td>
+                <td></td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                    <E kind="metacycle" />
+                </td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>
+                    <a href="#gear">Gear byte</a>. <code>00</code> is park,
+                    <code>30</code> the low gear
+                </td>
+                <td></td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>2-3</td>
+                <td>rpm, only the size</td>
+                <td>1 rpm</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>4-5</td>
+                <td>Voltage</td>
+                <td>0.1 V</td>
+                <td>
+                    <E kind="metacycle" />
+                    <E kind="code" on="Unu" src="lib" />
+                    <E kind="code" on="Bako" src="bak" />
+                </td>
+            </tr>
+            <tr>
+                <td>6-7</td>
+                <td>Current, signed</td>
+                <td>0.1 A</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                    <E kind="code" on="Unu" src="lib" />
+                </td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <Frames
+        label="Recorded frames of 10261022"
+        text={`10261022  00 30 49 00 00 00 00 00
+10261022  00 00 00 00 00 00 03 00`}
+    />
+
+    <ul>
+        <li>
+            First: low gear, forward, <code>0049</code> = 73 rpm
+        </li>
+        <li>
+            Second: park, 0 rpm, <code>0003</code> = 0.3 A
+        </li>
+    </ul>
+
+    <h3 id="10261023">
+        <code>10261023</code>: Temperatures, Throttle, Faults
+    </h3>
+
+    <DataTable label="Bytes of 10261023">
+        <thead>
+            <tr>
+                <th scope="col">Byte</th>
+                <th scope="col">Meaning</th>
+                <th scope="col">Unit</th>
+                <th scope="col">Evidence</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0</td>
+                <td>
+                    Controller temperature, <b>no offset</b>
+                </td>
+                <td>1 °C</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>
+                    Motor temperature, <b>no offset</b>
+                </td>
+                <td>1 °C</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Always 0</td>
+                <td></td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>
+                    Values from 1 to 6, which change with the position of the
+                    motor. Probably its Hall sensors <E kind="guess" />
+                </td>
+                <td></td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Throttle, 0 to 100</td>
+                <td>1 %</td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Always 0</td>
+                <td></td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>
+                    Some of the <Link href="/protocol/faults/">faults</Link>.
+                    <code>04</code> is undervoltage, as in the live data. But it
+                    isn't a copy: on a Metacycle, it stayed <code>00</code> with
+                    the throttle fault <code>00 00 00 80</code>
+                    <E kind="metacycle" />. A program for the Unu scooter has
+                    another list
+                </td>
+                <td>Bits</td>
+                <td>
+                    <E kind="guess" />
+                </td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Always 0</td>
+                <td></td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+        </tbody>
+    </DataTable>
+    <p>
+        The throttle is like this on a Metacycle as well, <E kind="metacycle" /> and only here:
+        the live data doesn't have it.
+    </p>
+
+    <Frames
+        label="Recorded frames of 10261023"
+        text={`10261023  22 19 00 01 64 00 04 00`} />
+
+    <ul>
+        <li>
+            <code>22</code> = 34 °C, <code>19</code> = 25 °C, <code>64</code> =
+            100 % throttle, fault <code>04</code> = undervoltage
+        </li>
+    </ul>
+
+    <h3 id="100855A0">
+        <code>100855A0</code>: Mostly Unknown
+    </h3>
+
+    <DataTable label="Bytes of 100855A0">
+        <thead>
+            <tr>
+                <th scope="col">Byte</th>
+                <th scope="col">Values in the recording</th>
+                <th scope="col">Evidence</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0</td>
+                <td>
+                    Always <code>c0</code>. On a Metacycle mostly <code>c2</code>, but
+                    <code>c0</code> to <code>c5</code> were seen. It may depend on the gear
+                    <E kind="guess" />
+                </td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                    <E kind="metacycle" />
+                </td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>
+                    <code>1b</code> in park, <code>3a</code> in gear
+                </td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>2-3</td>
+                <td>
+                    Always <code>08 64</code>
+                </td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>
+                    About twice the throttle: 0 to 200. Perhaps the current that
+                    is asked for <E kind="guess" />
+                </td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                    <E kind="metacycle" />
+                </td>
+            </tr>
+            <tr>
+                <td>5-7</td>
+                <td>
+                    Always <code>00 01 40</code>
+                </td>
+                <td>
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                </td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <Frames
+        label="Recorded frames of 100855A0"
+        text={`100855A0  c0 3a 08 64 c8 00 01 40`} />
+
+    <ul>
+        <li>
+            In gear, <code>c8</code> = 200, while the throttle in
+            <code>10261023</code> was at 100 %
+        </li>
+    </ul>
+    <h2 id="fox">Polytron Fox R</h2>
+
+    <p>
+        A motorcycle with a Votol controller. All of this is from one program, see <Link
+            href="/protocol/battery/#fox-battery">its battery</Link
+        >.
+        <E kind="code" on="Fox R" src="zex" />
+    </p>
+
+    <h3 id="fox-controller">
+        <code>0A010810</code>: Controller
+    </h3>
+
+    <DataTable label="Bytes of 0A010810">
+        <thead>
+            <tr>
+                <th scope="col">Byte</th>
+                <th scope="col">Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0</td>
+                <td>Unknown</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>
+                    <a href="#gear">Gear byte</a>
+                </td>
+            </tr>
+            <tr>
+                <td>2-3</td>
+                <td>
+                    rpm, <b>low first</b>. Times 0.1033 = km/h on this vehicle
+                </td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Controller temperature, no offset</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Motor temperature, no offset</td>
+            </tr>
+            <tr>
+                <td>6-7</td>
+                <td>Unknown</td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <h2 id="gear">The Gear Byte</h2>
+
+    <p>
+        Byte 1 of <code>10261022</code> and of <code>0A010810</code> seems to
+        have the same meaning, from three programs together. A Metacycle fits:
+        <code>40</code> park, <code>48</code> with the side stand down,
+        <code>70</code> drive, <code>f0</code> sport, <code>50</code> reverse,
+        <code>72</code> drive with a brake. The kill switch sets the brake bit
+        too. <E kind="metacycle" />
+    </p>
+
+    <DataTable label="Bits of the gear byte">
+        <thead>
+            <tr>
+                <th scope="col">Bits (mask)</th>
+                <th scope="col">Meaning</th>
+                <th scope="col">Support</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <code>c0</code>
+                </td>
+                <td>
+                    Gear: <code>00</code> low, <code>40</code> middle,
+                    <code>80</code> high, <code>c0</code> sport
+                </td>
+                <td>
+                    <E kind="code" src="nak" />
+                    <E kind="code" on="Fox R" src="zex" />
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <code>30</code>
+                </td>
+                <td>
+                    <code>00</code> park, <code>10</code> reverse,
+                    <code>30</code> forward
+                </td>
+                <td>
+                    Park and forward:
+                    <E kind="recorded" on="93 V bike" src="nak" />
+                    <br />
+                    Reverse: <E kind="code" on="Fox R" src="zex" />
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <code>08</code>
+                </td>
+                <td>Side stand</td>
+                <td>
+                    <E kind="code" on="Fox R" src="fox1" />
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <code>04</code>
+                </td>
+                <td>Cruise control</td>
+                <td>
+                    <E kind="code" on="Fox R" src="fox1" />
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <code>02</code>
+                </td>
+                <td>Brake</td>
+                <td>
+                    <E kind="code" src="nak" />
+                    <E kind="code" on="Fox R" src="fox1" />
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <code>01</code>
+                </td>
+                <td>
+                    Charging. On a Metacycle, it was on while the anti-theft lock
+                    held the motor <E kind="metacycle" />
+                </td>
+                <td>
+                    <E kind="code" on="Fox R" src="zex" />
+                </td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <p>
+        Example: <code>b2</code> is <code>80</code> + <code>30</code> +
+        <code>02</code>, so high gear, forward, brake.
+    </p>
+
+    <p>
+        This is <b>not</b> the same as the
+        <Link href="/protocol/commands/#gear-flags">gear bits of the live data</Link>.
+    </p>
+</DefaultLayout>

@@ -1,0 +1,82 @@
+---
+import DataTable from '@/components/DataTable.astro';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import E from '@/components/Evidence.astro';
+import Link from '@/components/Link.astro';
+
+const description =
+    'What is known about the firmware download of a Votol controller, over serial (BLOOD) and over CAN bus.';
+---
+
+<DefaultLayout
+    title="Protocol: Firmware"
+    color="black"
+    backgroundImage="/Heading Backgrounds/can-bus.png"
+    description={description}
+    urlFragment="protocol/firmware/"
+>
+    <p>
+        <b>Don't send <code>BLOOD</code>. A download can make the controller unusable,</b> <E
+            kind="guess"
+        /> and it isn't known how to recover when it fails.
+    </p>
+
+    <DataTable label="Messages of a firmware download">
+        <thead>
+            <tr>
+                <th scope="col">Step</th>
+                <th scope="col">Serial</th>
+                <th scope="col">CAN</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">Start</th>
+                <td>
+                    <code>BLOOD</code> (<code>42 4c 4f 4f 44</code>), sent by the "Download"
+                    button of EM_V3-40 <E kind="software" src="votol" />
+                </td>
+                <td>Nothing (bench test)</td>
+            </tr>
+            <tr>
+                <th scope="row">Answer</th>
+                <td>
+                    The letter C (<code>43</code>) about every 0.5 seconds, as a YMODEM receiver
+                    asks for a file, and nothing else (bench test)
+                </td>
+                <td>Nothing (bench test)</td>
+            </tr>
+            <tr>
+                <th scope="row">File</th>
+                <td>
+                    A transfer similar to XMODEM or YMODEM <E kind="software" src="votol" />. Not
+                    tried
+                </td>
+                <td>Unknown</td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <ul>
+        <li>
+            <b>It isn't known if the file is for the blue adapter or for the controller.</b> No
+            file was sent in the bench test. After unplugging the adapter and plugging it in
+            again, it worked as before.
+        </li>
+        <li>
+            <b>Controllers with their own serial connector:</b> seven programs that we read
+            accept <code>BLOOD</code> there. At least three turn the motor output off and start
+            the update mode at once, even without a file. <E kind="firmware" />
+        </li>
+    </ul>
+
+    <h2 id="boot-program">The Boot Program on CAN</h2>
+
+    <p>
+        In versions 30 and 94, the code for <code>06 55 aa aa</code> stores a mark and goes to the
+        boot program, which isn't in the files that we have. <E kind="firmware" /> The blue
+        adapter sends this for <Link href="/protocol/commands/#clerr">CLERR</Link>, so <b
+            >don't send CLERR to a vehicle</b
+        >. What the boot program does with the mark isn't known.
+    </p>
+</DefaultLayout>

@@ -8,6 +8,7 @@ import {
     metacycleSettings,
     parseHex,
     settings,
+    settingsToCan,
     showRequest,
     showToCan,
     swapWords,
@@ -111,6 +112,18 @@ describe('settings', () => {
         expect(ports.map(({ name }) => name.slice(5)).join(' ')).toBe(
             'PD0 JTCK SWD PA11 PB3 PD1 PA12 PC15 PA0 PB9 PB4 PA15 PB2 PC14 PB5 PD15',
         );
+    });
+
+    // The bytes that were recorded on the bus of a Metacycle.
+    test('on CAN, some bytes are at other places or empty', () => {
+        const can = settingsToCan(metacycleSettings);
+        expect(can).toHaveLength(119);
+        expect(can[0]).toBe(0);
+        expect(toHex(can.slice(2, 4))).toBe('5c 03');
+        expect(toHex(can.slice(13, 17))).toBe('00 00 00 00');
+        expect(toHex(can.slice(49, 51))).toBe('00 00');
+        expect([can[67], can[84], can[101]]).toEqual([10, 0, 0]);
+        expect(toHex(can.slice(112))).toBe('51 00 d2 05 00 00 00');
     });
 
     test('the settings of a Metacycle are the captured ones', () => {

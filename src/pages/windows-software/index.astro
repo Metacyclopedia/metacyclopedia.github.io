@@ -43,7 +43,7 @@ const description =
         <b>Don't write with EM_V3-sport-9 or EM_V3-EMsport-SIA-1.</b> They invert
         the motor rotation with every write, whatever you change, so the motor may
         turn the other way afterwards. EM_V3-40 and V3-50 don't do this. See <Link
-            href="/serial-protocol/#rotation">what to check</Link
+            href="/protocol/settings/#rotation">what to check</Link
         > if you used one of them. For other programs, see <Link href="/software/"
             >Software</Link
         >.
@@ -539,7 +539,7 @@ const description =
         Otherwise the software sends 0 as the calibration, and the controller uses
         that at once. It can measure 0 V then and stop the motor. This comes from
         the program code, and the effect was recorded on another vehicle. See <Link
-            href="/serial-protocol/#hazards">the hazards</Link
+            href="/protocol/commands/#show-request">the live data request</Link
         >.
     </p>
 
@@ -883,14 +883,14 @@ const description =
         saved the file. When it opens a file, it uses line 85.
         A saved file shows what the software would write, and not what it read, so
         line 83 (PC15) can also differ from the controller. This comes from
-        the program code. See <Link href="/serial-protocol/#read-write"
+        the program code. See <Link href="/protocol/settings/#differences"
             >the differences between reading and writing</Link
         >.
     </p>
 
     <p>
-        See the field explanation on the <Link href="/serial-protocol/"
-            >serial protocol</Link
+        See the field explanation on the <Link href="/protocol/settings/"
+            >settings</Link
         > page.
     </p>
 

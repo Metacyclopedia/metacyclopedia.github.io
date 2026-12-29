@@ -1,0 +1,83 @@
+---
+import DataTable from '@/components/DataTable.astro';
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import E from '@/components/Evidence.astro';
+import Link from '@/components/Link.astro';
+
+const description =
+    'The CAN message of the display of a Sondors Metacycle, 1026105A, with odometer and speed.';
+---
+
+<DefaultLayout
+    title="Protocol: Display"
+    color="black"
+    backgroundImage="/Heading Backgrounds/can-bus.png"
+    description={description}
+    urlFragment="protocol/display/"
+>
+    <p>
+        The <Link href="/display-unit/">display</Link> of a Metacycle sends
+        <code>1026105A</code> once a second. This is only on CAN, not on serial. 16-bit numbers
+        have the low byte first.
+    </p>
+
+    <DataTable label="Bytes of 1026105A">
+        <thead>
+            <tr>
+                <th scope="col">Byte</th>
+                <th scope="col">Metacycle</th>
+                <th scope="col">MetaHack</th>
+                <th scope="col">Program for the Unu scooter</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0-1</td>
+                <td>Odometer in km</td>
+                <td>Its test data has the odometer / 10 in byte 0</td>
+                <td>Odometer in km</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>
+                    Goes up by 1 about every 0.1 km, so probably the trip <E kind="guess" />
+                </td>
+                <td>Its test data has the odometer here</td>
+                <td>Not used</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Speed on the display, in mph when it shows mph</td>
+                <td>Not used</td>
+                <td>
+                    Speed, 0 to 199 km/h. A program for Bako vehicles reads the speed here too <E
+                        kind="code"
+                        on="Bako"
+                        src="bak"
+                    />
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">Evidence</th>
+                <td><E kind="metacycle" /></td>
+                <td><E kind="code" on="MetaHack" src="meta" /></td>
+                <td>
+                    <E kind="code" on="Unu" src="lib" /> Its comments say that this message never
+                    came
+                </td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <ul>
+        <li>
+            <b>The display sends it, not the controller.</b> On a Metacycle, it goes on while the
+            controller is silent during charging. <E kind="metacycle" /> One source says that it
+            is the controller. <E kind="code" on="battery project" src="his" />
+        </li>
+        <li>
+            It isn't known if the display gets the speed from CAN or from the one-LIN wire. The
+            setting for the speedometer output is on one-LIN. <E kind="metacycle" />
+        </li>
+    </ul>
+</DefaultLayout>

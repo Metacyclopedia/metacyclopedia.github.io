@@ -6,7 +6,10 @@ import { mkdir, writeFile } from 'fs/promises';
 import { promisify } from 'util';
 import { exec } from 'child_process';
 
-const integrations = [sitemap()];
+const integrations = [
+    // The old addresses only forward to /protocol/.
+    sitemap({ filter: page => !/\/(serial-protocol|can-bus)\//.test(page) }),
+];
 
 if (process.env.INDEXNOW_KEY) {
     integrations.push(

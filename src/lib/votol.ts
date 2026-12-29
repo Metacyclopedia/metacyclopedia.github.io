@@ -1,4 +1,4 @@
-// The rules of the Votol messages. The CAN pages use them for every example that
+// The rules of the Votol messages. The protocol pages use them for every example that
 // is called calculated. Recorded frames are typed on the pages as they were.
 
 /** XOR of all bytes, the check byte of the serial messages. */
@@ -195,7 +195,7 @@ export const settings: Setting[] = [
     {
         first: 112,
         last: 118,
-        name: 'Leftovers on serial. In the recorded CAN block, 112 to 115 are the calibration',
+        name: 'Leftovers on serial. On CAN, 112-113 are the current calibration and 114-115 the voltage calibration',
     },
 ];
 
@@ -215,7 +215,25 @@ export function swapWords(page: number[]): number[] {
     return result;
 }
 
-// Read from a Metacycle through the USB cable on 2026-12-26.
+/**
+ * The 119 settings as a Metacycle sends them on CAN, made from what the blue
+ * adapter gave on serial. Besides the swapped values, the calibration and the
+ * weak flux value are at other places, and the adapter fills in some bytes.
+ */
+export function settingsToCan(serial: number[]): number[] {
+    const result = swapWords(serial);
+
+    for (const byte of [0, 13, 14, 15, 16, 49, 50, 84, 101, 116, 117, 118]) {
+        result[byte] = 0;
+    }
+
+    result[67] = serial[84];
+    result.splice(112, 4, serial[16], serial[15], serial[14], serial[13]);
+
+    return result;
+}
+
+// Read from a Metacycle through the blue adapter on 2026-12-26.
 export const metacycleSettings = parseHex(`
     14 02 03 5c 02 3a 0a 00 78 26 e8 02 26 05 d2 00 51
     00 fa 50 64 64 0b b8 2e e0 17 70 04 25 08 78 1e 0a

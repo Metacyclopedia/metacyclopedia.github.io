@@ -1,5 +1,5 @@
 ---
-// Says how a fact on the CAN pages is known. The legend is on /can-bus/#evidence.
+// Says how a fact on the protocol pages is known. The legend is on /protocol/#evidence.
 interface Props {
     kind: 'metacycle' | 'recorded' | 'software' | 'firmware' | 'code' | 'claim' | 'guess';
     on?: string; // The vehicle or controller, or who claims it.
@@ -29,7 +29,7 @@ const text = on ? `${labels[kind]}: ${on}` : labels[kind];
 ---
 
 {src ? (
-    <a class:list={['evidence', kind]} href={`/can-bus/sources/#src-${src}`}>
+    <a class:list={['evidence', kind]} href={`/protocol/sources/#src-${src}`}>
         <span class="hidden">Evidence: </span>{text}
     </a>
 ) : (

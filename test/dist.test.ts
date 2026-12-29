@@ -3,6 +3,8 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 
+import { moved } from '../src/lib/moved';
+
 const dist = join(import.meta.dir, '..', 'dist');
 const site = 'https://metacyclopedia.github.io';
 
@@ -73,6 +75,12 @@ describe.skipIf(!existsSync(dist))('built site', () => {
             expect(urls.filter(url => !anchorExists(page, url))).toEqual([]);
         }
     );
+
+    test.each(Object.entries(moved))('%s forwards to its new page', (path, { to }) => {
+        const html = readFileSync(join(dist, path, 'index.html'), 'utf8');
+        expect(html).toContain(`<link rel="canonical" href="${site}${to}">`);
+        expect(html).toContain('location.replace(');
+    });
 
     test.each(pages.map(page => [page.slice(dist.length), page]))(
         '%s has no double-escaped HTML entities',
