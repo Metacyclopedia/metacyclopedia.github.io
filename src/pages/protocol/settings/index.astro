@@ -18,16 +18,18 @@ const description =
 
 const flags = '<a href="#flags">Flags</a>';
 const port = 'See <a href="#ports">ports</a>';
+const danger = 'Can be <a href="#dangers">dangerous</a>';
 const volts = '<a href="#throttle-volts">Volts</a>';
 // What the name in votol.ts doesn't say, by the first byte.
 const notes: Record<number, string> = {
     0: 'Read-only. <code>05</code> EM-30S, <code>0a</code> EM50S, <code>14</code> EM-100S, <code>1e</code> EM150S, <code>28</code> EM-200S',
     1: 'First digit, brand: 0 common, 1 lvyuan, 2 lima, 3 lvjia, 4 lvjia-1, 5 guangyang, others reserved. Second digit, voltage: 0 = 48 V, 1 = 60 V, 2 = 72 V, 3 = 84 V, 4 = 96 V, others reserved',
-    7: '母线限流. Other software calls it the regenerative current',
-    9: 'The manuals only say that every model has its own maximum. Measurements don’t agree on one conversion to amps',
+    7: `母线限流. Other software calls it the regenerative current. ${danger}`,
+    9: `The manuals only say that every model has its own maximum. Measurements don’t agree on one conversion to amps. ${danger}`,
     13: 'At 114-115 on CAN, see <a href="#calibration">calibration</a>',
     15: 'At 112-113 on CAN',
-    22: 'Also called weak magnetic value',
+    17: danger,
+    22: `Also called weak magnetic value. ${danger}`,
     24: 'Affects motor noise. Left box of "High flux-weakening value"',
     26: 'Left box of "Mid flux-weakening value"',
     28: flags,
@@ -36,14 +38,14 @@ const notes: Record<number, string> = {
     34: '<code>ff 88</code> would be -120°',
     39: 'Power is reduced from here. The controller stops 20 °C above',
     41: 'Or traction control',
-    43: 'One-LIN: real speed (GPS) / shown speed * 64 * 256',
+    43: '(Real speed from GPS / one-LIN) * 64 * 256',
     46: flags,
     48: 'Regenerative braking and how strong it is',
     49: 'Always <code>e8</code> = 2.32 from the adapter (bench test), so maybe not from the controller',
     50: 'Always <code>71</code> = 1.13 from the adapter (bench test)',
     51: flags,
     52: 'Part of the motor’s base speed. Divided by 327, about 10 %',
-    56: 'Highest speed of the motor',
+    56: `Highest speed of the motor. ${danger}`,
     60: 'For the high gear, above the maximum',
     63: 'Right box of "High flux-weakening value"',
     65: 'Right box of "Mid flux-weakening value"',
@@ -201,6 +203,15 @@ const crc = crc16(can);
     </p>
 
     <h2 id="write">Writing (P)</h2>
+
+    <Notice>
+        <p>
+            <b>Park, lift the driven wheel and save all settings first.</b> Some settings can turn
+            the motor after the restart or damage the controller. Read the <Link
+                href="/protocol/#safety">safety list</Link
+            > and the <a href="#dangers">dangerous settings</a>.
+        </p>
+    </Notice>
 
     <DataTable label="Writing settings on serial and on CAN">
         <thead>
@@ -407,6 +418,13 @@ c0 14 0d 50 4e 03 4d ff f8 00 00 00 00 00 00 00 41 3e 00 00 49 00 b8 0d`}
 
     <h2 id="table">All Settings</h2>
 
+    <p>
+        Page:
+        {[0, 17, 34, 51, 68, 85, 102].map((byte, i) => (
+            <><a href={`#byte-${byte}`}>{i + 1}</a>{i < 6 && ', '}</>
+        ))}
+    </p>
+
     <ul>
         <li>
             <b>Byte:</b> 0 to 118 over all pages. This is the line of an INI file, minus 1.
@@ -561,7 +579,10 @@ c0 14 0d 50 4e 03 4d ff f8 00 00 00 00 00 00 00 41 3e 00 00 49 00 b8 0d`}
                 <td>
                     Function, <code>00</code> to <code>7f</code>. They are in the third tab of
                     <Link href="/Downloads/Fault Codes.xlsx">this spreadsheet</Link>, counted
-                    from 1 to 128. <code>78</code> to <code>7f</code> are H_CAN_ID to A_CAN_ID
+                    from 1 to 128. <code>78</code> to <code>7f</code> are H_CAN_ID to A_CAN_ID.
+                    <b>A self-learning function turns the motor after a restart,</b> see <a
+                        href="#dangers">dangerous settings</a
+                    >.
                 </td>
             </tr>
         </tbody>
@@ -586,15 +607,13 @@ c0 14 0d 50 4e 03 4d ff f8 00 00 00 00 00 00 00 41 3e 00 00 49 00 b8 0d`}
     </p>
 
     <p id="can-id">
-        <b>A port with one of the CAN ID functions, or another byte 101, can make the
-        controller seem dead.</b> It probably moves to an ID or speed that the adapter doesn't
-        use. That would explain reports that writing without reading first repaired a
-        controller: the write still arrives when the answer doesn't. <E kind="guess" /> How
-        the port and byte 101 work together isn't known. <E
-            kind="software"
-            src="votol"
-        />
-        <E kind="claim" on="Votol manual" src="ever" />
+        <b>A port with one of the CAN ID functions can make the controller seem dead,</b> because it
+        moves to an ID that the adapter doesn't use. Version 94 does this for port PD15 at the next
+        start, version 30 doesn't. Both ignore byte 101 and always use 250 kbit/s. <E
+            kind="firmware"
+        /> That would explain reports that writing without reading first repaired a
+        controller: the write still arrives when the answer doesn't. <E kind="guess" /> Another
+        version could follow byte 101. <E kind="guess" />
     </p>
 
     <h3 id="throttle-volts">Throttle Voltages</h3>

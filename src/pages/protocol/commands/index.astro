@@ -265,8 +265,10 @@ const parked = parseHex(
     <ul>
         <li>
             Channel A answers on <code>3fe</code>. <E kind="metacycle" />
-            <E kind="recorded" on="EM260" src="ban" /> The others probably answer one
-            below their own ID as well: <code>3fc</code>, <code>3fa</code> and so on.
+            <E kind="recorded" on="EM260" src="ban" /> B to H are from Votol's program. <E
+                kind="software"
+                src="votol"
+            /> They probably answer one below their own ID as well: <code>3fc</code>, <code>3fa</code> and so on.
             <E kind="guess" />
         </li>
         <li>
@@ -548,8 +550,7 @@ const parked = parseHex(
                 <td>16-17 (3.0 to 3.1)</td>
                 <td><code>00 58</code></td>
                 <td>
-                    rpm, signed: 88
-                    <E kind="recorded" on="93 V bike" src="nak" />
+                    rpm, signed <E kind="recorded" on="93 V bike" src="nak" />: 88
                 </td>
             </tr>
             <tr>
@@ -752,7 +753,7 @@ const parked = parseHex(
     />
 
     <p>
-        Written settings need a restart. Turning the vehicle off and on works as well.
+        <b>Never send it while riding.</b> Written settings need a restart. Turning the vehicle off and on works as well.
         <b>If a port is set to self-learning, the motor turns after the restart.</b>
         <E kind="claim" on="Votol manual" src="ever" /> The CAN form is from the bench
         test.

@@ -166,7 +166,7 @@ const description =
 
     <p>
         From recordings of one Metacycle on December 28, 2026. <E kind="metacycle" /> It sends
-        the first seven rows above, about 100 frames a second.
+        the first seven rows above, the charger's only while charging. About 100 frames a second.
     </p>
 
     <ul>
@@ -189,7 +189,8 @@ const description =
     <p>
         This is what the programs 30 and 94 react to. <E kind="firmware" /> It wasn't tried on a
         vehicle. Nothing protects these messages, and the controller doesn't check who sends
-        them. <b>Some lock the motor or change its power,</b> so never send them.
+        them. <b>Some lock the motor or change its power,</b> so never send any except the
+        documented commands on <code>3ff</code>.
     </p>
 
     <DataTable label="Messages that the controller accepts">

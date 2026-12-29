@@ -91,7 +91,7 @@ export const moved = {
             'hazard-12': `${settings}#can-id`,
             'hazard-13': `${settings}#danger-riding`,
             'hazard-14': `${recording}#ground`,
-            tips: `${recording}#tips`,
+            tips: `${commands}#receiving`,
         },
     },
     'can-bus/listening/': {
