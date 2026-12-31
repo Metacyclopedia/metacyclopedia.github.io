@@ -50,16 +50,22 @@ const description =
 
     <p>
         The battery activator works by supplying 12 V + to pin 3 and GND to pin
-        5. The wiring diagram below is for the charger, but the pin layout is
-        the same. Internally, the board looks fairly simple. It essentially
-        connects two 12 V A23 batteries in parallel to a button, a LED, and the
-        two pins that feed into the Metacycle.
+        5. Internally, the board looks fairly simple. It essentially connects
+        two 12 V A23 batteries in parallel to a button, a LED, and the two pins
+        that feed into the Metacycle.
+    </p>
+
+    <p>
+        The wiring diagram below shows the plug on the charger's cable, so it
+        matches the activator's plug. The port on the Metacycle is the mirror
+        image. The activator's plug has only two pins: the larger one is pin 3
+        (+12 V) and the smaller one is pin 5 (GND).
     </p>
 
     <CardWrapper>
         <CardImage
             src="/Images/battery-activator-plug.jpg"
-            alt="Battery activator plug"
+            alt="Battery activator plug: the larger pin is +12 V, the smaller pin is GND"
         />
         <CardImage
             src="/Images/battery-activator-unopened.jpg"
@@ -75,7 +81,7 @@ const description =
         />
         <CardImage
             src="/Images/charger-wiring-diagram.jpg"
-            alt="Charging port pinout"
+            alt="Pinout of the plug on the charger's cable"
         />
     </CardWrapper>
 </DefaultLayout>
