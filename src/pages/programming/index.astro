@@ -1,6 +1,8 @@
 ---
 import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import DataTable from '@/components/DataTable.astro';
 import Link from '@/components/Link.astro';
+import Notice from '@/components/Notice.astro';
 import YouTubeText from '@/components/YouTubeText.astro';
 
 const description =
@@ -199,19 +201,206 @@ const description =
         </p>
     </YouTubeText>
 
+    <h2 id="author">The Author's Settings</h2>
+
     <p>
         The author of this site is less aggressive than others, but this still
         provides good performance for driving into town. Sport mode is not
-        frequently used.
+        frequently used. Since December 31, 2026, the reverse button is also the
+        <Link href="#reverse-button">cruise control button</Link>.
     </p>
 
+    <p>
+        <b>These settings are used with <Link href="/protocol/firmware/"
+            >firmware</Link
+        > 94.</b> We haven't tried the new button with the firmware that a Metacycle
+        came with.
+    </p>
+
+    <p>
+        <Link
+            href="/Downloads/Metacycle Settings with Cruise and Reverse Button.ini"
+            >Download the settings file</Link
+        >, and open it in <Link href="/revvia/">Revvia</Link> to look at it. <b
+            >Don't write the whole file to your controller.</b
+        > It would replace all of your settings, and yours may need other values. Save
+        your own settings first, then change only what you want from this table.
+    </p>
+
+    <DataTable label="The author's settings compared with the factory settings">
+        <thead>
+            <tr>
+                <th scope="col">Setting in Revvia</th>
+                <th scope="col">Tab</th>
+                <th scope="col">Factory</th>
+                <th scope="col">Author</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><b>Port PA15, the reverse button</b> (new)</td>
+                <td>Ports</td>
+                <td>Reverse</td>
+                <td>Cruise control and limp home</td>
+            </tr>
+            <tr>
+                <td><b>Cruise control</b> (new)</td>
+                <td>Gears</td>
+                <td>Off</td>
+                <td>On</td>
+            </tr>
+            <tr>
+                <td>Phase current limit</td>
+                <td>Basic</td>
+                <td>8800</td>
+                <td>9960</td>
+            </tr>
+            <tr>
+                <td>Acceleration rate ("Rate of rise")</td>
+                <td>Basic</td>
+                <td>20</td>
+                <td>255</td>
+            </tr>
+            <tr>
+                <td>Soft start</td>
+                <td>Basic</td>
+                <td>On</td>
+                <td>Off</td>
+            </tr>
+            <tr>
+                <td>Sport mode current limit</td>
+                <td>Gears</td>
+                <td>220 A</td>
+                <td>250 A</td>
+            </tr>
+            <tr>
+                <td>Mid gear speed</td>
+                <td>Gears</td>
+                <td>75%</td>
+                <td>100%</td>
+            </tr>
+            <tr>
+                <td>Mid gear current</td>
+                <td>Gears</td>
+                <td>68%</td>
+                <td>90%</td>
+            </tr>
+            <tr>
+                <td>Hill descent control (HDC)</td>
+                <td>Gears</td>
+                <td>On</td>
+                <td>Off</td>
+            </tr>
+            <tr>
+                <td>Regenerative braking (EBS)</td>
+                <td>Motor</td>
+                <td>25%</td>
+                <td>35%</td>
+            </tr>
+        </tbody>
+    </DataTable>
+
+    <p>
+        The files also differ in lines 68 and 83, but nobody changed those. The
+        Windows software <Link href="/protocol/settings/#weak-flux"
+            >writes other numbers there</Link
+        > than it reads. The last 7 lines <Link
+            href="/protocol/settings/#leftovers">aren't settings</Link
+        >.
+    </p>
+
+    <h2 id="reverse-button">One Button for Reverse and Cruise Control</h2>
+
+    <p>
+        With the first two settings of the table, the reverse button does both. The
+        speed decides which one.
+    </p>
+
+    <Notice>
+        <p>
+            <b>Only tried with the rear wheel in the air, on one Metacycle with
+            firmware 94.</b> Try it that way first. Other versions may differ.
+        </p>
+        <p>
+            <b>Don't hold the button while slowing down.</b> Below about 5 mph, it
+            selects reverse, even while you still roll forward.
+        </p>
+    </Notice>
+
+    <h3 id="use-reverse">Reverse: Below About 5 mph</h3>
+
+    <ol>
+        <li>Stop, and close the throttle.</li>
+        <li>
+            Hold the button, and keep holding it. Then open the throttle gently to go
+            backward. If the throttle was already open when you pressed the button,
+            it stays in forward, but selects reverse as soon as you close the
+            throttle while still holding the button.
+        </li>
+        <li>
+            Close the throttle, stop, and let go of the button. It is in forward
+            again. If you let go with the throttle open, there is no drive until you
+            close it.
+        </li>
+    </ol>
+
+    <h3 id="use-cruise">Cruise Control: Above About 5 mph</h3>
+
+    <ol>
+        <li>
+            At the speed that you want, press the button briefly and let go. Then
+            close the throttle. The Metacycle keeps the speed.
+        </li>
+        <li>
+            To end it, brake or open the throttle a little. If you then close the
+            throttle, the motor may brake. Pressing the button again should end it too. It can also end by itself, for example on a steep hill.
+        </li>
+        <li>
+            To use it again after braking, you may need to press twice. The first
+            press only clears the old one, unless you slowed down below about 5 mph
+            in between.
+        </li>
+    </ol>
+
+    <h3 id="use-limp-home">Limp Home: Probably Backward</h3>
+
+    <p>
+        <b>Don't count on this button to get home with a broken throttle.</b> When there
+        is a throttle error, pressing it twice within about 3 seconds and holding it
+        should drive the motor without the throttle, until you let go. But from a stop,
+        it should go <b>backward</b>, because the button also selects reverse. We haven't
+        tried this.
+    </p>
+
+    <p>
+        To get home forward, the sport button can be set to "Limp home", see <Link
+            href="/limp-home/">Limp Home with a Broken Throttle</Link
+        >. <b>That was only tried with the reverse button set to "Reverse".</b> With
+        "Cruise control and limp home" on the reverse button, the sport button
+        probably won't drive. Choose one of the two before you ride.
+    </p>
+
+    <h3 id="reverse-button-known">How We Know This</h3>
+
     <ul>
-        <li>Phase Current: 9960</li>
-        <li>Rate of rise: 255</li>
-        <li>Sport current limit: 250 A</li>
-        <li>HDC: disabled</li>
-        <li>Three speed, mid: 100% (rpm), 80% (current)</li>
-        <li>Soft start: disabled</li>
-        <li>EBS ratio: 35%</li>
+        <li>
+            <b>Recorded on December 31, 2026, wheel in the air:</b> the same function
+            on the sport button, with the reverse button turned off. Holding it gave
+            reverse, and letting go gave forward. Cruise control kept the speed twice,
+            for 14 and 8 seconds, and the brake ended it both times.
+        </li>
+        <li>
+            <b>Then filmed and recorded with the reverse button, as in the file:</b>
+            holding it gave reverse. Cruise control kept about 9 mph and then about 16
+            mph, for roughly 15 seconds each. Turning the throttle ended it the first
+            time. The video doesn't show what ended it the second time. With a steady
+            throttle, the speed in reverse went up and down between almost 0 and 5 mph.
+            We don't know why, or whether it does that on the road.
+        </li>
+        <li>
+            <b>Read from the controller's program:</b> the speed of about 5 mph, what
+            happens with an open throttle, the other ways to end cruise control, the
+            second press after braking, and everything about limp home.
+        </li>
     </ul>
 </DefaultLayout>
