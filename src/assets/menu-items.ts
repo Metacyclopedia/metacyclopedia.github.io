@@ -134,6 +134,7 @@ component(
                     { href: '/programming-cable/', text: 'Programming Cable' },
                 ],
             },
+            { href: '/limp-home/', text: 'Limp Home' },
             { href: '/motor/', text: 'Motor' },
             { href: '/parts/', text: 'Parts' },
             { href: '/problems/', text: 'Problems' },

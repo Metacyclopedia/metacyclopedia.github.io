@@ -1,0 +1,168 @@
+---
+import DefaultLayout from '@/layouts/DefaultLayout.astro';
+import Link from '@/components/Link.astro';
+import Notice from '@/components/Notice.astro';
+
+const description =
+    'Getting home with a broken throttle: how to make the sport button of a Metacycle drive the motor.';
+---
+
+<DefaultLayout
+    title="Limp Home with a Broken Throttle"
+    description={description}
+    urlFragment="limp-home/"
+    color="black"
+    backgroundImage="/Heading Backgrounds/Sondors-frame-header.webp"
+>
+    <p>
+        When the throttle breaks, the sport button can drive the motor instead:
+        hold it to go, let go to stop. The controller has this function built in,
+        but the button must be set to it first. This is for limping home, not for
+        everyday riding.
+    </p>
+
+    <Notice>
+        <p>
+            <b>Not tried on the road yet,</b> because of ice. It worked on one
+            Metacycle with the wheel in the air, with <Link
+                href="/protocol/firmware/">firmware</Link
+            > 94. Other versions may differ. Try it with the wheel in the air first.
+        </p>
+        <p>
+            <b>To stop, let go of the button, then brake.</b> You can't choose how much
+            power it gives: the power rises by itself while you hold the button. In
+            the air, that was very fast. On the road, it should be smoother, but
+            nobody has tried.
+        </p>
+    </Notice>
+
+    <h2 id="set-up">Set Up the Button</h2>
+
+    <p>
+        Do this at home, before anything breaks. You need the <Link
+            href="/programming-cable/">programming cable</Link
+        > and a computer or Android phone with <Link href="/revvia/">Revvia</Link>. On
+        the road, you would also need a way to lift the rear wheel. The button no
+        longer turns sport mode on or off.
+    </p>
+
+    <ol>
+        <li>
+            Park the Metacycle on a stand, with the rear wheel off the ground.
+            Connect <Link href="/revvia/#first-steps">Revvia</Link>, and save your settings as
+            a file.
+        </li>
+        <li>
+            On the "Ports" tab, find <b>PD1</b>. Change it from "Sport mode" to <b
+                >"Limp home"</b
+            >.
+        </li>
+        <li>
+            Open the line below it, and turn <b>"Momentary" off</b>. This matters:
+            with it on, each press would switch the drive on or off, and the motor
+            would keep going after you let go.
+        </li>
+        <li>
+            Press "Review". Only these two settings should be in the list. Then
+            press "Write to the Controller ..." and follow the steps, including the
+            restart.
+        </li>
+    </ol>
+
+    <p>
+        Votol's <Link href="/windows-software/">Windows software</Link> calls these
+        function 9 and "SW", on page 5. We only tried it with Revvia.
+    </p>
+
+    <h2 id="use">Use It</h2>
+
+    <p>
+        <b>Try these steps at home first,</b> on a steady stand, with the rear wheel in
+        the air and nobody near it.
+    </p>
+
+    <ol>
+        <li>
+            Turn the Metacycle off, <b>unplug the throttle</b>, and turn it on again.
+            This causes the throttle error that the button needs, and a broken
+            throttle can't add power by itself. Revvia shows "Throttle error", and the
+            display may show a throttle symbol.
+        </li>
+        <li>
+            Put the kickstand up, hold on, and shift into D. The motor doesn't drive in
+            P.
+        </li>
+        <li>
+            Press the button twice within about 3 seconds. <b
+                >The second press already drives,</b
+            > so keep it very short. From now on, every press drives, until you turn the
+            Metacycle off. This is also true if you pressed it twice in P.
+        </li>
+        <li>
+            Hold the button to drive. Start with very short presses and free space in
+            front of you.
+        </li>
+        <li>
+            <b>Let go to stop,</b> then brake. If you only pull the brake lever and keep
+            holding the button, the motor can drive again as soon as you release the
+            lever. If the motor ever keeps going, hold the brake lever and turn the
+            Metacycle off.
+        </li>
+    </ol>
+
+    <p>
+        To end it, turn the Metacycle off, plug the throttle in, and turn it on. With
+        a working throttle and no error, the button does nothing.
+    </p>
+
+    <h2 id="undo">Put the Settings Back</h2>
+
+    <p>
+        Once the throttle is repaired, set PD1 back to "Sport mode", turn "Momentary"
+        on, and write that in the same way. Compare with the file that you saved, in
+        case yours was different.
+    </p>
+
+    <h2 id="known">How We Know This</h2>
+
+    <p>From one Metacycle on December 31, 2026, with the throttle unplugged:</p>
+
+    <ul>
+        <li>
+            <b>Measured on the CAN bus, wheel in the air:</b>
+            <ul>
+                <li>The button drove the motor in D, but not in P.</li>
+                <li>
+                    The wheel sped up very fast, once to roughly 55 mph in 1.3 seconds.
+                    The highest speed was roughly 69 mph.
+                </li>
+                <li>
+                    The wheel had almost stopped one to two seconds after its highest
+                    speed. The recording doesn't show when the button was let
+                    go.
+                </li>
+                <li>
+                    With the brake lever pulled, the current fell to almost zero in about
+                    half a second, all four times. Perhaps the button was let go at
+                    the same time, so this isn't certain. When the lever was released, the
+                    motor sometimes drove again.
+                </li>
+            </ul>
+        </li>
+        <li>
+            <b>Seen and heard by the rider:</b> the brake lever slowed the wheel. In P, the
+            sound of the motor went on for about a second after letting go.
+        </li>
+        <li>
+            <b>Expected by the rider, not tried:</b> a much smoother start on the road,
+            because the motor has to move the whole Metacycle and not only a wheel.
+        </li>
+        <li>
+            <b>Read from the controller's program:</b> the button needs a throttle error
+            (a brake failure works too, but don't ride with that), the two presses
+            within about 3 seconds, that the second one already drives, that pressing
+            in P counts too, that nothing happens without such an error, that it stays
+            ready until the Metacycle is turned off, and what "Momentary" would do.
+        </li>
+    </ul>
+</DefaultLayout>

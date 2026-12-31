@@ -76,6 +76,17 @@ describe.skipIf(!existsSync(dist))('built site', () => {
         }
     );
 
+    // The browser builds the menu, so its links aren't in the built pages.
+    test('the menu links only to pages that exist', () => {
+        const menu = readFileSync(
+            join(import.meta.dir, '..', 'src', 'assets', 'menu-items.ts'),
+            'utf8'
+        );
+        const urls = [...menu.matchAll(/href: '([^']+)'/g)].map(m => m[1]);
+        expect(urls.length).toBeGreaterThan(20);
+        expect(urls.filter(url => !resolves(dist, url))).toEqual([]);
+    });
+
     test.each(Object.entries(moved))('%s forwards to its new page', (path, { to }) => {
         const html = readFileSync(join(dist, path, 'index.html'), 'utf8');
         expect(html).toContain(`<link rel="canonical" href="${site}${to}">`);
