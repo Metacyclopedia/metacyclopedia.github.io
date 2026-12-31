@@ -32,7 +32,7 @@ const description =
     </p>
 
     <p>
-        There are three parts: <a href="#firmware">install the firmware</a>,{' '}
+        There are three steps: <a href="#firmware">install the firmware</a>,{' '}
         <a href="#build">build it</a> and <a href="#test">test it</a>.
     </p>
 
@@ -128,6 +128,11 @@ const description =
             another one, or another USB port, and repeat step 2.
         </li>
         <li>
+            <b>It can't be opened on Linux:</b> your user needs permission for
+            serial ports, usually from the group <code>dialout</code>. Also wait
+            a minute after plugging it in, because the system may be using it.
+        </li>
+        <li>
             <b>It was interrupted:</b> unplug it and start again at step 1. The
             part of the chip that installs can't be overwritten.
         </li>
@@ -146,10 +151,11 @@ const description =
     <p>
         Push the AtomS3-Lite onto the pins of the CAN base, all the way. Then
         connect it to the computer once more with the whole cable.{' '}
-        <b>The light must slowly pulse in blue.</b> If it stays dark, install
-        the firmware again. A long red light with short gaps means that the CAN
-        base doesn't start. Then don't connect it to the Metacycle. Unplug the
-        cable before you go on.
+        <b>The light must slowly pulse in blue.</b> If it stays dark, unplug it,
+        take the AtomS3-Lite off the base, and install the firmware again. A
+        long red light with short gaps means that the CAN base doesn't start.
+        Then don't connect it to the Metacycle. Unplug the cable before you go
+        on.
     </p>
 
     <Photo
@@ -394,7 +400,8 @@ const description =
 
     <p>
         You need Chrome on an Android phone, or Chrome or Edge on a computer
-        with Bluetooth. iPhones and iPads don't work.
+        with Bluetooth. iPhones and iPads don't work. So far, we haven't tried
+        pairing with Android, Windows or macOS.
     </p>
 
     <ol>
@@ -414,7 +421,8 @@ const description =
         </li>
         <li>
             Press "Start Recording" and choose "Revvia CAN Bridge". If you are
-            asked whether to pair, allow it. There is no code.
+            asked whether to pair, allow it. There is no code, so pair where no
+            strangers are near.
         </li>
         <li>
             <b>
@@ -433,9 +441,11 @@ const description =
 
     <ul>
         <li>
-            <b>Steady blue light, and nothing is received:</b> is the Metacycle
-            on? Otherwise H and L may be swapped, or a wire is loose. Swapping
-            them does no harm while the adapter only listens.
+            <b>No green blink, or a steady blue light that doesn't pulse:</b>{' '}
+            nothing is received. Is the Metacycle on? Otherwise H and L may be
+            swapped, or a wire is loose. Unplug the adapter from the Metacycle
+            before you touch the wires. Swapping them does no harm while the
+            adapter only listens.
         </li>
         <li>
             <b>Three short red blinks, then a pause:</b> the speed is probably
