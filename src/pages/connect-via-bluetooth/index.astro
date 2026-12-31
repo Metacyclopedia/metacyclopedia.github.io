@@ -13,8 +13,9 @@ const base = 'https://docs.m5stack.com/en/atom/Atomic%20CAN%20Base';
 const firmware = 'https://github.com/Revvia/can-bridge';
 const installer = 'https://revvia.github.io/adapter';
 const capture = 'https://revvia.github.io/capture';
+const connection = 'https://revvia.github.io/';
 const description =
-    'Build a Bluetooth adapter for the Metacycle from two small parts and a USB cable, without soldering. For now it only records the CAN bus.';
+    'Build a Bluetooth adapter for the Metacycle from two small parts and a USB cable, without soldering. It reads and changes the settings of the controller, and records the CAN bus.';
 ---
 
 <DefaultLayout
@@ -38,13 +39,13 @@ const description =
 
     <Notice>
         <p>
-            <b>It can't program the controller yet.</b> For now, the adapter
-            only listens: it records the messages on the{' '}
-            <Link href="/protocol/">CAN bus</Link> and sends them to{' '}
-            <Link href="/revvia/">Revvia</Link>. It can't read or change
-            settings. The{' '}
-            <Link href="/connect-through-usb-port/">USB programming cable</Link>{' '}
-            can do that.
+            <b>
+                It works with <Link href="/revvia/">Revvia</Link>.
+            </b>{' '}
+            The adapter reads and changes the controller's settings, and records
+            the messages on the <Link href="/protocol/">CAN bus</Link>. Changing
+            settings with it is new, and was tried on one Metacycle so far. See{' '}
+            <a href="#status">what was tested</a>.
         </p>
     </Notice>
 
@@ -97,8 +98,9 @@ const description =
 
     <p>
         The AtomS3-Lite comes with a different program. Replace it before you
-        connect anything to the Metacycle: only this firmware makes sure that
-        the adapter just listens. You need Chrome or Edge on a computer.
+        connect anything to the Metacycle: this firmware sends nothing by
+        itself, only when a paired phone or computer asks for it. You need
+        Chrome or Edge on a computer.
     </p>
 
     <ol>
@@ -141,10 +143,10 @@ const description =
     <p>
         <b>To update a finished adapter,</b> unplug it from the Metacycle first.
         Then take its own USB-C plug out, and connect the cable that stays whole
-        instead. After the update, remove "Revvia CAN Bridge" in the Bluetooth
-        settings of every phone and computer that was paired with it, and pair
-        it again as described in <a href="#test">Test It</a>. Otherwise it can't
-        connect.
+        instead. Install as described above. Phones and computers stay paired.
+        If one can't connect afterwards, remove "Revvia CAN Bridge" in its
+        Bluetooth settings, and pair it again as described in{' '}
+        <a href="#test">Test It</a>.
     </p>
 
     <p>
@@ -394,6 +396,18 @@ const description =
             disturb the CAN bus.
         </li>
         <li>
+            <b>Wrong settings can damage the controller,</b> or make the
+            Metacycle dangerous. Save your settings as a file before you change
+            anything. Only write while it is parked, with the rear wheel off the
+            ground, because writing turns the drive off.
+        </li>
+        <li>
+            <b>Every paired phone or computer can change settings,</b> whenever
+            it is near and the Metacycle is on. Nobody has to press a button on
+            the adapter for that. To forget all of them, hold the large button
+            on top for 10 seconds, until the light turns white.
+        </li>
+        <li>
             <b>5 V only.</b> The adapter gets its power from the USB port. Never
             connect it to the battery voltage, and leave the small port on the
             side of the AtomS3-Lite empty.
@@ -425,7 +439,7 @@ const description =
             "Bluetooth CAN Adapter" and 250 kbit/s.
         </li>
         <li>
-            Only the first time, and after each firmware update: hold the{' '}
+            Only the first time with each phone or computer: hold the{' '}
             <b>large button on top</b> for 3 seconds, until the light blinks in
             cyan (blue-green), and release it. You now have 60 seconds for the
             next step.
@@ -465,8 +479,7 @@ const description =
             <b>No green blink, or a steady blue light that doesn't pulse:</b>{' '}
             nothing is received. Is the Metacycle on? Otherwise H and L may be
             swapped, or a wire is loose. Unplug the adapter from the Metacycle
-            before you touch the wires. Swapping them does no harm while the
-            adapter only listens.
+            before you touch the wires. Having them swapped does no harm.
         </li>
         <li>
             <b>Three short red blinks, then a pause:</b> the speed is probably
@@ -485,6 +498,39 @@ const description =
         what you can do with a recording.
     </p>
 
+    <h2 id="settings">Read and Change Settings</h2>
+
+    <ol>
+        <li>
+            Park the Metacycle with the rear wheel off the ground, and turn it
+            on. Unplug any other adapter from it, and stop a recording that is
+            still running. The adapter can only do one of the two at a time.
+        </li>
+        <li>
+            Open <Link href={connection}>Revvia</Link>, press "Bluetooth
+            Adapter" on the Connection page, and choose "Revvia CAN Bridge". If
+            this phone or computer isn't paired yet, hold the large button
+            first, as in <a href="#test">Test It</a>.
+        </li>
+        <li>
+            <b>Save the settings as a file</b> on the File tab before you change
+            anything.
+        </li>
+        <li>
+            Change one setting, write it, and follow the steps that Revvia
+            shows. It compares the settings after a restart. If the adapter
+            doesn't restart the controller, turn the Metacycle off and on.
+        </li>
+    </ol>
+
+    <p>
+        The adapter can't read the controller's model and version, so Revvia
+        shows them as unknown. Before it writes, it asks you to confirm that the
+        settings are for this controller. The{' '}
+        <Link href="/programming/">programming page</Link> has more about the
+        settings.
+    </p>
+
     <h2 id="status">What Works So Far</h2>
 
     <ul>
@@ -496,11 +542,22 @@ const description =
             errors on the bus.
         </li>
         <li>
-            <b>Not tested yet:</b> riding with it, other Metacycles, and pairing
-            with Android, Windows and macOS.
+            <b>Reading and changing settings works.</b> On the same day and the
+            same Metacycle, it read the same settings as the blue programming
+            cable, except for the few that it can't read, such as the model.
+            Then one setting, the soft start level, was changed and set back. No
+            other setting changed.
         </li>
         <li>
-            <b>Not possible yet:</b> reading or changing settings.
+            <b>Not tested yet:</b> changing other settings, riding with it,
+            other Metacycles, and pairing with Android, Windows and macOS. It
+            also isn't confirmed that the adapter can restart a real controller.
+        </li>
+        <li>
+            <b>Not possible:</b> remote control and firmware updates of the
+            controller. Use the{' '}
+            <Link href="/connect-through-usb-port/">USB programming cable</Link>{' '}
+            for those.
         </li>
     </ul>
 

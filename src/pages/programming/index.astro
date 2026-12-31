@@ -62,8 +62,9 @@ const description =
         >. That adapter only speaks serial, not CAN bus, so it doesn't work with
         the Metacycle's USB port. There is a <Link href="/connect-via-bluetooth/"
             >homemade Bluetooth adapter</Link
-        > that fits this port and needs no soldering, but so far it only records
-        the CAN bus. It can't program the controller yet.
+        > that fits this port and needs no soldering. It reads and changes the settings
+        with <Link href="#revvia">Revvia</Link>. That is new, and was tried on one
+        Metacycle so far.
     </p>
 
     <p>
@@ -106,7 +107,9 @@ const description =
         <li>
             <b>Adapter:</b> For the Metacycle, use the blue <Link
                 href="/programming-cable/">programming cable</Link
-            > with the black band. A phone with USB-C also needs a USB-C to USB-A (OTG)
+            > with the black band, or the <Link href="/connect-via-bluetooth/"
+                >homemade Bluetooth adapter</Link
+            >. For the cable, a phone with USB-C also needs a USB-C to USB-A (OTG)
             adapter. The usual Votol Bluetooth adapter only works with controllers
             where you can reach the serial connector, <Link
                 href="/connect-via-bluetooth/#votol-adapter"
