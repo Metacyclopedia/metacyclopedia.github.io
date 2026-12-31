@@ -5,6 +5,7 @@ import CardImage from '@/components/CardImage.astro';
 import CardWrapper from '@/components/CardWrapper.astro';
 import YouTubeText from '@/components/YouTubeText.astro';
 import Link from '@/components/Link.astro';
+import UsbWireColors from '@/components/UsbWireColors.astro';
 
 const description =
     "How to connect to the Sondors Metacycle through the USB port. This is the easiest way to connect to the bike's controller.";
@@ -83,6 +84,16 @@ const description =
         />
     </CardWrapper>
 
+    <h2 id="colors">Wire Colors</h2>
+
+    <p>
+        Some cables use other colors. Look for red and for black or brown, which
+        are the power. White usually stays white, but blue can take the place of
+        green. Colors are only a hint, so check with a multimeter if you can.
+    </p>
+
+    <UsbWireColors />
+
     <YouTubeText
         code="P2KBf87zcsk"
         title="USB Wired Connector Update"
@@ -90,8 +101,8 @@ const description =
         <ul>
             <li>Pin 1 (red) +5 V → Unused - keep it isolated</li>
             <li>Pin 2 (white) Data - → L (left center, pin 4)</li>
-            <li>Pin 3 (green) Data + → H (middle, pin 3)</li>
-            <li>Pin 4 (black) GND → Unused - keep it isolated</li>
+            <li>Pin 3 (green or blue) Data + → H (middle, pin 3)</li>
+            <li>Pin 4 (black or brown) GND → Unused - keep it isolated</li>
         </ul>
     </YouTubeText>
 

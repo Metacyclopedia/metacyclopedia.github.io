@@ -1,0 +1,46 @@
+---
+// The four wires of a USB 2.0 cable, and what they carry on the Metacycle.
+import DataTable from '@/components/DataTable.astro';
+---
+
+<DataTable label="The wires of a USB cable and their colors">
+    <thead>
+        <tr>
+            <th scope="col">Contact of the USB-A plug</th>
+            <th scope="col">Usual color</th>
+            <th scope="col">Other color</th>
+            <th scope="col">In a USB cable</th>
+            <th scope="col">On the Metacycle</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>Red</td>
+            <td></td>
+            <td>VBUS, +5 V</td>
+            <td>+5 V</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>White</td>
+            <td></td>
+            <td>D-, data negative</td>
+            <td>CAN L</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Green</td>
+            <td>Blue</td>
+            <td>D+, data positive</td>
+            <td>CAN H</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Black</td>
+            <td>Brown</td>
+            <td>Ground</td>
+            <td>Ground</td>
+        </tr>
+    </tbody>
+</DataTable>
