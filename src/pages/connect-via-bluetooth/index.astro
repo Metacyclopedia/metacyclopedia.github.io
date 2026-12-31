@@ -10,6 +10,9 @@ import UsbWireColors from '@/components/UsbWireColors.astro';
 
 const atom = 'https://docs.m5stack.com/en/core/AtomS3%20Lite';
 const base = 'https://docs.m5stack.com/en/atom/Atomic%20CAN%20Base';
+const firmware = 'https://github.com/Revvia/can-bridge';
+const installer = 'https://revvia.github.io/adapter';
+const capture = 'https://revvia.github.io/capture';
 const description =
     'Build a Bluetooth adapter for the Metacycle from two small parts and a USB cable, without soldering. For now it only records the CAN bus.';
 ---
@@ -28,6 +31,11 @@ const description =
         <b>Nothing gets soldered.</b>
     </p>
 
+    <p>
+        There are three parts: <a href="#firmware">install the firmware</a>,{' '}
+        <a href="#build">build it</a> and <a href="#test">test it</a>.
+    </p>
+
     <Notice>
         <p>
             <b>It can't program the controller yet.</b> For now, the adapter
@@ -37,11 +45,6 @@ const description =
             settings. The{' '}
             <Link href="/connect-through-usb-port/">USB programming cable</Link>{' '}
             can do that.
-        </p>
-        <p>
-            <b>The firmware isn't public yet.</b> Don't plug the adapter into
-            the Metacycle without it: only this firmware makes sure that it just
-            listens. You may want to wait before you buy the parts.
         </p>
     </Notice>
 
@@ -90,13 +93,63 @@ const description =
         <Link href="/connect-through-usb-port/">how to check</Link>.
     </p>
 
+    <h2 id="firmware">Install the Firmware</h2>
+
+    <p>
+        The AtomS3-Lite comes with a different program. Replace it before you
+        connect anything to the Metacycle: only this firmware makes sure that
+        the adapter just listens. You need Chrome or Edge on a computer.
+    </p>
+
+    <ol>
+        <li>
+            Connect the AtomS3-Lite to the computer with the USB-C cable that
+            stays whole. Nothing else may be connected to it. Unplug other
+            boards like it from the computer.
+        </li>
+        <li>
+            Hold the <b>small button on the side</b> for about 2 seconds, until
+            a green light comes on. Release it, and the light goes out again.
+        </li>
+        <li>
+            Open <Link href={installer}>Revvia's install page</Link>, press
+            "Install" and choose the adapter in the list. It is usually called
+            "USB JTAG/serial debug unit". Don't unplug it while it installs.
+        </li>
+        <li>
+            When Revvia says "Installed", press the small button on the side
+            once, briefly. Then unplug the cable.
+        </li>
+    </ol>
+
+    <ul>
+        <li>
+            <b>The list is empty:</b> the cable may only be for charging. Try
+            another one, or another USB port, and repeat step 2.
+        </li>
+        <li>
+            <b>It was interrupted:</b> unplug it and start again at step 1. The
+            part of the chip that installs can't be overwritten.
+        </li>
+    </ul>
+
+    <p>
+        The firmware is open source. Its{' '}
+        <Link href={firmware}>project page</Link> has the technical details, and
+        explains how to use the adapter with other vehicles and programs.
+    </p>
+
     <h2 id="build">Build It</h2>
 
     <h3>1. Put the Two Parts Together</h3>
 
     <p>
-        Install the firmware first, with the whole cable. Then push the
-        AtomS3-Lite onto the pins of the CAN base, all the way.
+        Push the AtomS3-Lite onto the pins of the CAN base, all the way. Then
+        connect it to the computer once more with the whole cable.{' '}
+        <b>The light must slowly pulse in blue.</b> If it stays dark, install
+        the firmware again. A long red light with short gaps means that the CAN
+        base doesn't start. Then don't connect it to the Metacycle. Unplug the
+        cable before you go on.
     </p>
 
     <Photo
@@ -337,6 +390,70 @@ const description =
         </li>
     </ul>
 
+    <h2 id="test">Test It</h2>
+
+    <p>
+        You need Chrome on an Android phone, or Chrome or Edge on a computer
+        with Bluetooth. iPhones and iPads don't work.
+    </p>
+
+    <ol>
+        <li>
+            Park the Metacycle, plug the adapter into its USB port, and turn the
+            Metacycle on. The light slowly pulses in blue, with{' '}
+            <b>a green blink in between</b>. That means that messages arrive.
+        </li>
+        <li>
+            Open <Link href={capture}>Revvia's Capture page</Link>. Choose
+            "Bluetooth CAN Adapter" and 250 kbit/s.
+        </li>
+        <li>
+            Only the first time: hold the <b>large button on top</b> for 3
+            seconds, until the light blinks in cyan (blue-green), and release
+            it. You now have 60 seconds for the next step.
+        </li>
+        <li>
+            Press "Start Recording" and choose "Revvia CAN Bridge". If you are
+            asked whether to pair, allow it. There is no code.
+        </li>
+        <li>
+            <b>
+                It works when the light flickers in green and "Frames" counts
+                up.
+            </b>{' '}
+            On the Metacycle that we tested, "Per second" showed about 100.
+        </li>
+        <li>
+            Press "Stop Recording". The recording is now on your device, and you
+            can save it as a file.
+        </li>
+    </ol>
+
+    <p>If something is wrong:</p>
+
+    <ul>
+        <li>
+            <b>Steady blue light, and nothing is received:</b> is the Metacycle
+            on? Otherwise H and L may be swapped, or a wire is loose. Swapping
+            them does no harm while the adapter only listens.
+        </li>
+        <li>
+            <b>Three short red blinks, then a pause:</b> the speed is probably
+            wrong. Choose 250 kbit/s.
+        </li>
+        <li>
+            <b>"Revvia CAN Bridge" isn't in the list, or pairing fails:</b> hold
+            the large button again and try once more. If you installed the
+            firmware again, first remove "Revvia CAN Bridge" in the Bluetooth
+            settings.
+        </li>
+    </ul>
+
+    <p>
+        See <Link href="/protocol/recording/">Recording the CAN Bus</Link> for
+        what you can do with a recording.
+    </p>
+
     <h2 id="status">What Works So Far</h2>
 
     <ul>
@@ -348,24 +465,13 @@ const description =
             errors on the bus.
         </li>
         <li>
-            <b>Not tested yet:</b> riding with it, and other Metacycles.
+            <b>Not tested yet:</b> riding with it, other Metacycles, and pairing
+            with Android, Windows and macOS.
         </li>
         <li>
             <b>Not possible yet:</b> reading or changing settings.
         </li>
-        <li>
-            <b>If nothing arrives,</b> H and L may be swapped, or a wire is
-            loose. Swapping them does no harm while the adapter only listens.
-        </li>
     </ul>
-
-    <p>
-        The adapter shows up as "Revvia CAN Bridge". In Revvia, it belongs to
-        the Capture page, which needs Chrome or Edge on a computer, or Chrome on
-        Android. See{' '}
-        <Link href="/protocol/recording/">Recording the CAN Bus</Link> for what
-        you can do with a recording.
-    </p>
 
     <p>
         <Link href="/metahack/">MetaHack</Link> is a different Bluetooth device
