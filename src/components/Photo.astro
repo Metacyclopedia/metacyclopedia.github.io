@@ -5,14 +5,21 @@ interface Props {
     src: string;
     width: number;
     height: number;
+    loading?: 'eager' | 'lazy'; // Eager for a photo at the top of a page.
 }
 
-const { alt, src, width, height } = Astro.props;
+const { alt, src, width, height, loading = 'lazy' } = Astro.props;
 ---
 
 <figure>
     <a href={src}>
-        <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+        <img
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            loading={loading}
+        />
     </a>
     <figcaption>
         <slot />

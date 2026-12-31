@@ -34,19 +34,20 @@ const description =
             only listens: it records the messages on the{' '}
             <Link href="/protocol/">CAN bus</Link> and sends them to{' '}
             <Link href="/revvia/">Revvia</Link>. It can't read or change
-            settings. For that, use the{' '}
-            <Link href="/connect-through-usb-port/">USB programming cable</Link>
-            .
+            settings. The{' '}
+            <Link href="/connect-through-usb-port/">USB programming cable</Link>{' '}
+            can do that.
         </p>
         <p>
-            <b>The firmware isn't public yet.</b> Without it, the finished
-            adapter does nothing useful. You may want to wait before you buy the
-            parts.
+            <b>The firmware isn't public yet.</b> Don't plug the adapter into
+            the Metacycle without it: only this firmware makes sure that it just
+            listens. You may want to wait before you buy the parts.
         </p>
     </Notice>
 
     <Photo
         src="/Images/bluetooth-adapter-finished.webp"
+        loading="eager"
         width={1400}
         height={788}
         alt="The finished adapter: a small gray and white block with a short red USB cable, held together with black tape"
@@ -165,11 +166,6 @@ const description =
 
     <h3 id="colors">4. Identify the Wires</h3>
 
-    <p>
-        Look for red and for black or brown. Those two are the power. White
-        usually stays white, but blue can take the place of green.
-    </p>
-
     <UsbWireColors />
 
     <Photo
@@ -184,8 +180,7 @@ const description =
     </Photo>
 
     <p>
-        <b>Colors are only a hint.</b> After cutting, you can check with a
-        multimeter which contact of the USB-A plug each wire goes to.
+        With a multimeter, you can be sure. These are the contacts of the plug:
     </p>
 
     <CardWrapper>
@@ -201,6 +196,12 @@ const description =
         <li>
             <b>Cut only white and green (or blue).</b> Cut them close to the
             USB-C side, so that the ends from the USB-A plug are long.
+        </li>
+        <li>
+            <b>If the colors are unclear,</b> cut one wire at a time, starting
+            with the one that you think is D+, and measure which contact of the
+            USB-A plug it reaches. If it is contact 1 or 4, that was a power
+            wire. Then take a new cable.
         </li>
         <li>
             <b>Leave red and black (or brown) whole.</b> They power the adapter.
@@ -251,7 +252,8 @@ const description =
         alt="The adapter with the green wire in terminal H and the white wire in terminal L. Red and black are not connected to it."
     >
         With the usual colors: green in H, white in L. This cable is only an
-        example for the colors. In yours, red and black stay whole.
+        example for the colors. In yours, red and black stay whole. Never plug
+        in a cable with bare ends like these.
     </Photo>
     <Photo
         src="/Images/bluetooth-adapter-wired.webp"
@@ -273,18 +275,21 @@ const description =
     </Photo>
 
     <p>
-        <b>Check it before you use it:</b> no bare wire may touch another one.
-        With a multimeter and nothing plugged in, contact 2 of the USB-A plug
-        should reach L, contact 3 should reach H, and none of the four contacts
-        may be connected to another.
+        <b>Check it before you use it:</b> no bare wire may touch another one or
+        the metal of the plug. To measure, unplug everything and take the
+        AtomS3-Lite off the base. Contact 2 of the USB-A plug should reach L,
+        and contact 3 should reach H. There must be no short between any of the
+        four contacts. Some resistance between 2 and 3 is normal. If something
+        is wrong, don't plug it in.
     </p>
 
     <h3>7. Plug In USB-C and Tape It</h3>
 
     <p>
-        Plug the USB-C end into the AtomS3-Lite. Then wrap electrical tape
-        around the cable and the adapter, so that a pull on the cable doesn't
-        reach the thin wires. Cover all bare places too. Done.
+        Plug the USB-C end into the AtomS3-Lite. Fold the USB-A side back along
+        the adapter too. Then wrap electrical tape around the adapter and the
+        outer layer of the cable, so that a pull on the USB-A plug doesn't reach
+        the thin wires. Cover all bare places too. Done.
     </p>
 
     <Photo
