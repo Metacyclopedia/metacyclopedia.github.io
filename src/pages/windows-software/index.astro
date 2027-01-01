@@ -481,11 +481,10 @@ const description =
 
     <p>
         <b>One-LIN, Hall speedometer:</b> Both of these control how information is
-        sent to the speedometer. The Metacycle is set to one-LIN, but on one Metacycle
-        with firmware 94 the <Link
-            href="/protocol/display/">display also showed the speed without it</Link
-        >, from CAN bus. The display can be changed. Make sure to update PB4 on the Port Settings page from "single_wire_co"
-        to "hall_smulat_o" if this is changed.
+        sent to the speedometer. The Metacycle is set to one-LIN, but its display doesn't
+        use that: it <Link href="/protocol/display/">gets the speed from CAN bus</Link>. This
+        only matters for another display. If you change it to Hall, also update PB4 on the Port
+        Settings page from "single_wire_co" to "hall_smulat_o".
     </p>
 
     <p>
@@ -683,7 +682,8 @@ const description =
 
     <p><b>PB9:</b> From manual: "high brake."</p>
 
-    <p><b>PB4:</b> From manual: "ISDN." Single wire for speedometer.</p>
+    <p><b>PB4:</b> From manual: "ISDN." Single wire for speedometer. The
+        Metacycle's display doesn't use it; it uses CAN bus.</p>
 
     <p><b>PA15:</b> Reverse button.</p>
 

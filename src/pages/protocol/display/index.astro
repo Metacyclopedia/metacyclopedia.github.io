@@ -76,11 +76,11 @@ const description =
             is the controller. <E kind="code" on="battery project" src="his" />
         </li>
         <li>
-            <b>CAN alone is enough for the speed.</b> On one Metacycle with firmware 94, port PB4
-            was changed from "One-wire display" to "Not used", which by the firmware's code turns
-            the one-LIN output off. The display still showed a speed when the wheel was turned by hand. <E
-                kind="metacycle"
-            /> It isn't known if the display also uses the one-LIN wire when that is on.
+            <b>The display gets its speed from CAN.</b> It is a CAN display and
+            doesn't use the controller's one-LIN output. On one Metacycle with
+            firmware 94, port PB4 was changed from "One-wire display" to "Not used", which by the
+            firmware's code turns that output off. The display still showed a speed when the wheel
+            was turned by hand. <E kind="metacycle" />
         </li>
         <li>
             <b>The display probably calculates the speed</b> from the controller's speed number and
