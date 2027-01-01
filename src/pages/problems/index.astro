@@ -212,17 +212,82 @@ const description = 'Solutions for common Metacycle issues.';
         </li>
     </ul>
 
-    <h4>
+    <h4 id="locked-settings">
         Unable to Save Sport Mode Current, Busbar Amps, Brand, or Other Settings
     </h4>
+
+    <ul>
+        <li>
+            <b>How to recognize it:</b> you write settings and everything looks
+            right, but the old values are back after the Metacycle was off. The
+            brand shows number 15 (<code>??-12</code> in some programs). Many
+            call this a locked or read-only busbar.
+        </li>
+        <li>
+            <b>What it is:</b> the controller is in a factory mode, where it
+            stores only hidden upper limits and none of your settings. Nothing is
+            broken.
+        </li>
+        <li>
+            <b>The solution:</b> <Link href="/revvia/">Revvia</Link>, a free web
+            page, can unlock it. No other firmware is needed.
+            <ol>
+                <li>
+                    Put the Metacycle on its stand, turn it on, and don't touch
+                    the throttle until this is done.
+                </li>
+                <li>
+                    Connect Revvia with the blue <Link href="/programming-cable/"
+                        >programming cable</Link
+                    >, see the <Link href="/revvia/#first-steps">first steps</Link>.
+                    Save the settings as a file. The homemade Bluetooth adapter
+                    can't do this.
+                </li>
+                <li>
+                    Revvia says on the settings tabs that the controller is
+                    locked. Press "Unlock".
+                </li>
+                <li>
+                    Type the highest current that the controller should accept
+                    from now on. This doesn't change the current itself, only how
+                    high you can set it. <b
+                        >Too much current can damage the battery, the wires and
+                        the controller, or start a fire.</b
+                    >
+                </li>
+                <li>
+                    Wait about a minute. Revvia writes a few times, restarts the
+                    controller after each time, and says if it worked. Then you
+                    can change the settings.
+                </li>
+            </ol>
+        </li>
+        <li>
+            <b>Tested:</b> on January 1, 2027, on one Metacycle that was locked on
+            purpose. The settings were the same as before, and new ones stayed
+            after a restart. Nobody has tried it on other vehicles yet.
+        </li>
+        <li>
+            <b>More details:</b> <Link
+                href="https://github.com/Revvia/revvia.github.io/blob/master/docs/read-only-settings.md"
+                >why a controller keeps no settings</Link
+            >.
+        </li>
+    </ul>
+
+    <p>
+        The video below shows an older way, which installs two other versions of
+        the firmware. Try Revvia first: firmware that doesn't fit can make the
+        controller unusable.
+    </p>
 
     <YouTubeText
         code="Y6rSq_TIzTU"
         title="VOTOL EM260 /2 - Instructions for fixing Read-Only Busbar / Sport Current"
     >
         <p>
-            Follow this video to write various settings and flash two different
-            versions of firmware. This has been confirmed to work on a Metacycle
+            This video writes various settings and flashes two different versions
+            of firmware. This has been confirmed to work on a Metacycle
             controller.
         </p>
     </YouTubeText>
