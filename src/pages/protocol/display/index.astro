@@ -76,8 +76,21 @@ const description =
             is the controller. <E kind="code" on="battery project" src="his" />
         </li>
         <li>
-            It isn't known if the display gets the speed from CAN or from the one-LIN wire. The
-            setting for the speedometer output is on one-LIN. <E kind="metacycle" />
+            <b>CAN alone is enough for the speed.</b> On one Metacycle with firmware 94, port PB4
+            was changed from "One-wire display" to "Not used", which by the firmware's code turns
+            the one-LIN output off. The display still showed a speed when the wheel was turned by hand. <E
+                kind="metacycle"
+            /> It isn't known if the display also uses the one-LIN wire when that is on.
+        </li>
+        <li>
+            <b>The display probably calculates the speed</b> from the controller's speed number and
+            its own wheel circumference. <E kind="guess" /> In recordings of the same Metacycle,
+            1 mph on the display is about 12 of the number in <Link
+                href="/protocol/controller/#10261022"><code>10261022</code></Link
+            >. <E kind="metacycle" /> With another <Link href="/display-unit/"
+                >circumference in the display</Link
+            >, expect another factor; the one set here wasn't noted. <code>100955A0</code> carries
+            the same number, so it isn't known which of the two the display reads on CAN.
         </li>
     </ul>
 </DefaultLayout>

@@ -33,11 +33,14 @@ const description =
     </p>
 
     <p>
-        The display uses <Link
+        The display can get its speed from the controller over the <Link href="/protocol/"
+            >CAN bus</Link
+        > and is powered by 72 V. The controller is also set up to send the speed over
+        a single wire, <Link
             href="https://endless-sphere.com/sphere/threads/using-fardrivers-lin-protocol.120345/"
             >one-LIN</Link
-        > or <Link href="/protocol/">CAN bus</Link> to communicate with the controller
-        and is powered by 72 V. See <Link href="/protocol/display/"
+        >, but on one Metacycle with firmware 94 the display still showed the speed with
+        that output turned off. See <Link href="/protocol/display/"
             >the CAN message with its odometer and speed</Link
         >.
     </p>
