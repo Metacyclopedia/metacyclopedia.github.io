@@ -86,6 +86,14 @@ const description =
         comes from the controller's program.
     </p>
 
+    <p>
+        <b>Don't put plain "Limp home" on the reverse button either.</b> We tried that
+        on the same day, with no reverse function on any other button. The motor got
+        power but never turned. Even with the throttle plugged in, the Metacycle didn't
+        shift into D, so you probably couldn't ride it normally. We didn't try the
+        throttle.
+    </p>
+
     <h2 id="plug">Find the Throttle's Plug</h2>
 
     <p>
@@ -200,6 +208,19 @@ const description =
             home":</b> the first time, the throttle was plugged back in when the error showed.
             That cleared the error. The second time, it stayed unplugged, and the button
             drove the motor backward. The error didn't go away by itself afterwards.
+        </li>
+        <li>
+            <b>January 1, 2027, the reverse button set to plain "Limp home",</b> the
+            sport button on "Sport mode", and the throttle unplugged: the second press
+            powered the motor, but the wheel didn't turn. Longer presses didn't help.
+            It was the same when the button was pressed in P, and when it was pressed
+            after trying to shift into D. Before that, with the throttle plugged in, it
+            didn't shift into D. This was only seen, not recorded, and we didn't note
+            whether the display showed D. According to the controller's program, a button
+            with a reverse function is what sets the direction to forward after P. That
+            explains why it didn't shift, and why pressing in P didn't work. Pressing
+            after shifting should have driven it forward. We don't know why it didn't,
+            so <b>don't count on the wheel staying still</b> with this setting.
         </li>
         <li>
             <b>Not tried:</b> the sport button set to "Limp home", with the throttle
