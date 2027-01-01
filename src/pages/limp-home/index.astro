@@ -79,9 +79,9 @@ const description =
     <p>
         <b>Leave PA15, the reverse button, on "Reverse".</b> With <Link
             href="/programming/#use-limp-home">"Cruise control and limp home"</Link
-        > there, the sport button probably won't drive, and the reverse button
-        probably drives backward. We read that in the controller's program, and
-        haven't tried it.
+        > there, limp home on the reverse button drives <b>backward</b>. We tried that
+        on January 1, 2027. The sport button probably won't drive then. That part only
+        comes from the controller's program.
     </p>
 
     <h2 id="plug">Find the Throttle's Plug</h2>
@@ -106,8 +106,10 @@ const description =
     </CardWrapper>
 
     <p>
-        The sport button is on the right switch, and unplugging this plug causes the
-        throttle error, so it probably carries both. That is why you plug it back in below.
+        In spite of its label, this plug seems to carry only the throttle and the
+        hazard lights. With it unplugged, the sport and reverse buttons, the engine
+        cut-off switch and the lights still worked on one Metacycle, and the brake was
+        still detected. <b>The hazard lights don't work while it is unplugged.</b>
     </p>
 
     <h2 id="use">Use It</h2>
@@ -118,8 +120,8 @@ const description =
     </p>
 
     <p>
-        If the throttle error already shows, stop and leave the Metacycle on. Put the
-        kickstand down, so that the display shows P, and start with step 3.
+        On the way, stop at a safe place first. Put the kickstand down, so that the
+        display shows P.
     </p>
 
     <ol>
@@ -129,9 +131,9 @@ const description =
             "Throttle error", and the display may show a throttle symbol.
         </li>
         <li>
-            <b>When the error shows, plug the throttle back in.</b> Leave the Metacycle on
-            and in P. The error should stay. If it goes away, stop here. The button won't
-            work, and in D a broken throttle could add power by itself.
+            <b>Leave the throttle unplugged</b> until you are home. If you plug it back
+            in now, the controller sees the throttle again and clears the error, and
+            the button does nothing.
         </li>
         <li>
             Still in P, press the button twice within about 3 seconds, and hold it the
@@ -158,18 +160,19 @@ const description =
     </ol>
 
     <p>
-        To end it, turn the Metacycle off. If you do that on the way, start again with
-        step 1. <b
-            >As long as the throttle is broken, don't just turn the Metacycle on and shift
-            into D.</b
+        To end it, turn the Metacycle off. The error doesn't go away by itself. If you
+        turn it off on the way, start again with step 3 after turning it on, and keep
+        the throttle unplugged. <b
+            >Don't plug in a broken throttle and shift into D.</b
         > The error may be gone, and the throttle could then add power by itself. With a
-        working throttle and no error, the button does nothing.
+        working throttle plugged in and no error, the button does nothing.
     </p>
 
     <h2 id="undo">Put the Settings Back</h2>
 
     <p>
-        Once the throttle is repaired, set PD1 back to "Sport mode", turn "Momentary"
+        Once the throttle is repaired, turn the Metacycle off, plug the throttle in, and
+        turn it on. The error should be gone. Then set PD1 back to "Sport mode", turn "Momentary"
         on, and write that in the same way. Compare with the file that you saved, in
         case yours was different.
     </p>
@@ -177,14 +180,35 @@ const description =
     <h2 id="known">How We Know This</h2>
 
     <p>
-        From one Metacycle on December 31, 2026. Its throttle works. The rider unplugged
-        it, and plugged it back in when the error showed. It wasn't tried with a throttle
-        that is really broken. The recording doesn't show when it was plugged back in.
+        From one Metacycle with firmware 94, and the wheel in the air. Its throttle works.
+        It wasn't tried with a throttle that is really broken.
     </p>
 
     <ul>
         <li>
-            <b>Measured on the CAN bus, wheel in the air:</b>
+            <b>December 31, 2026, the sport button set to "Limp home":</b> the throttle was
+            unplugged, and plugged back in later. The recording doesn't show when. This
+            page used to say to plug it back in as soon as the error shows. That was wrong.
+        </li>
+        <li>
+            <b>January 1, 2027, the reverse button set to "Cruise control and limp
+            home":</b> the first time, the throttle was plugged back in when the error showed.
+            That cleared the error. The second time, it stayed unplugged, and the button
+            drove the motor backward. The error didn't go away by itself afterwards.
+        </li>
+        <li>
+            <b>Not tried:</b> the sport button set to "Limp home", with the throttle
+            surely unplugged the whole time. It should work, because the button itself
+            works without that plug, and the controller ignores the throttle once limp
+            home is ready.
+        </li>
+    </ul>
+
+    <p>Details of the test on December 31, with the sport button:</p>
+
+    <ul>
+        <li>
+            <b>Measured on the CAN bus:</b>
             <ul>
                 <li>
                     The throttle error was there from the start until the first presses. It
@@ -227,7 +251,8 @@ const description =
             <b>Read from the controller's program:</b> the button needs a throttle error
             (a brake failure works too, but don't ride with that), the two presses
             within about 3 seconds, that the second one already drives in D, that the
-            throttle itself is ignored after that, that nothing happens without such an
+            throttle itself is ignored after that, that a closed throttle clears the error
+            before the two presses but not after them, that nothing happens without such an
             error, that it stays ready until the Metacycle is turned off, and what
             "Momentary" would do.
         </li>

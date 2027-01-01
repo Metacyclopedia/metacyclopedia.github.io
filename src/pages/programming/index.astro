@@ -365,14 +365,20 @@ const description =
         </li>
     </ol>
 
-    <h3 id="use-limp-home">Limp Home: Probably Backward</h3>
+    <h3 id="use-limp-home">Limp Home: Backward</h3>
 
     <p>
-        <b>Don't count on this button to get home with a broken throttle.</b> When there
-        is a throttle error, pressing it twice within about 3 seconds and holding it
-        should drive the motor without the throttle, until you let go. But from a stop,
-        it should go <b>backward</b>, because the button also selects reverse. We haven't
-        tried this.
+        <b>This button can't get you home with a broken throttle, because it drives
+        backward.</b> When there is a throttle error, pressing it twice within about 3
+        seconds makes limp home ready. Holding it in D then drives the motor without the
+        throttle. From a stop, it goes backward, because the button also selects reverse.
+    </p>
+
+    <p>
+        <b>Don't use it while rolling forward.</b> According to the controller's
+        program, above about 5 mph it would drive forward, and keep driving after you let
+        go. Pressing it again should end that. If the motor ever keeps going, hold the
+        brake lever and turn the Metacycle off.
     </p>
 
     <p>
@@ -401,9 +407,15 @@ const description =
             We don't know why, or whether it does that on the road.
         </li>
         <li>
+            <b>Seen on January 1, 2027, wheel in the air,</b> with these settings and the
+            throttle unplugged: limp home on the reverse button drove backward.
+        </li>
+        <li>
             <b>Read from the controller's program:</b> the speed of about 5 mph, what
             happens with an open throttle, the other ways to end cruise control, the
-            second press after braking, and everything about limp home.
+            second press after braking, and for limp home, the two presses within about 3
+            seconds, what happens while rolling forward, and that the sport button
+            probably won't drive.
         </li>
     </ul>
 </DefaultLayout>
