@@ -92,5 +92,12 @@ const description =
             >, expect another factor; the one set here wasn't noted. <code>100955A0</code> carries
             the same number, so it isn't known which of the two the display reads on CAN.
         </li>
+        <li>
+            <b>The scale from 0 to 11 shows the battery current</b> from <code>10261022</code>,
+            one number for every 20 A. It ignores the current in <code>100955A0</code>. Tested by
+            sending both messages to the display while the controller was off, 0 to 220 A. <E
+                kind="metacycle"
+            />
+        </li>
     </ul>
 </DefaultLayout>

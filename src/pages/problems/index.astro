@@ -45,6 +45,31 @@ const description = 'Solutions for common Metacycle issues.';
         </li>
     </ul>
 
+    <h4 id="after-charging">Bike Won't Shift Into Drive After Charging</h4>
+
+    <ul>
+        <li>
+            <b>How to recognize it:</b> the display is on, but the "P" is missing or only
+            flashes for a moment, and the bike doesn't shift into drive. This happens when
+            the bike was on while it charged.
+        </li>
+        <li>
+            <b>The solution:</b>
+            <ol>
+                <li>Unplug the charger.</li>
+                <li>Turn the bike off.</li>
+                <li>Wait 30 seconds.</li>
+                <li>Turn it on again.</li>
+            </ol>
+        </li>
+        <li>
+            <b>Why:</b> the battery keeps its main power off until it has shut down, which took
+            about 20 seconds in <Link href="/protocol/battery/#after-charging"
+                >a recording</Link
+            >. Turning the bike off for 10 seconds didn't help.
+        </li>
+    </ul>
+
     <h4>Drive and Reverse Work; Horn, Turn Signals, Light Do Not</h4>
 
     <ul>
@@ -132,6 +157,11 @@ const description = 'Solutions for common Metacycle issues.';
 
     <ul>
         <li>Ensure the engine kill switch is set to "On".</li>
+        <li>
+            If it was on while it charged, <a href="#after-charging"
+                >unplug the charger and turn it off for 30 seconds</a
+            >.
+        </li>
         <li>
             Wait a while. If the controller or motor is too hot, everything
             shuts down as a safety measure.
