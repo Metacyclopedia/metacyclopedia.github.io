@@ -230,42 +230,65 @@ const description = 'Solutions for common Metacycle issues.';
         </li>
         <li>
             <b>The solution:</b> <Link href="/revvia/">Revvia</Link>, a free web
-            page, can unlock it. No other firmware is needed.
+            page, can end this mode. No other firmware is needed.
             <ol>
                 <li>
-                    Put the Metacycle on its stand, turn it on, and don't touch
-                    the throttle until this is done.
+                    Put the Metacycle on its stand and turn it off. Don't touch
+                    the throttle until all of this is done.
                 </li>
                 <li>
-                    Connect Revvia with the blue <Link href="/programming-cable/"
+                    Plug in the blue <Link href="/programming-cable/"
                         >programming cable</Link
-                    >, see the <Link href="/revvia/#first-steps">first steps</Link>.
-                    Save the settings as a file. The homemade Bluetooth adapter
-                    can't do this.
+                    >, turn the Metacycle on, and connect Revvia. Save the
+                    settings as a file. The <Link href="/revvia/#first-steps"
+                        >first steps</Link
+                    > show how. The homemade Bluetooth adapter can't unlock.
                 </li>
                 <li>
-                    Revvia says on the settings tabs that the controller is
-                    locked. Press "Unlock".
+                    The settings tabs say that the controller is locked. Press
+                    "Unlock" there. This opens a page and changes nothing yet.
                 </li>
                 <li>
-                    Type the highest current that the controller should accept
-                    from now on. This doesn't change the current itself, only how
-                    high you can set it. <b
+                    Type the new highest current. It doesn't change the current
+                    itself, only how high you can set it later. Revvia shows
+                    which numbers it accepts. If you aren't sure, stay near the
+                    lowest one. <b
                         >Too much current can damage the battery, the wires and
                         the controller, or start a fire.</b
                     >
                 </li>
                 <li>
-                    Wait about a minute. Revvia writes a few times, restarts the
-                    controller after each time, and says if it worked. Then you
-                    can change the settings.
+                    Press "Unlock", and confirm the question. Revvia now writes a
+                    few times and restarts the controller after each time. This
+                    takes about a minute. Don't turn the Metacycle off or close
+                    the page meanwhile.
+                </li>
+                <li>
+                    Read the result. If it says anything else than that the
+                    controller is unlocked, don't ride, and do what it says
+                    first.
+                </li>
+                <li>
+                    Make your changes again and write them. The earlier ones were
+                    never stored.
                 </li>
             </ol>
         </li>
         <li>
+            <b>What stays limited:</b> afterwards, the overvoltage limit, the phase
+            current limit and the sport mode flux weakening can't be set higher
+            than they are at that moment.
+        </li>
+        <li>
+            <b>When this doesn't help:</b> if the brand isn't 15, and only one
+            current or voltage always stops at the same number, that is such a
+            hidden limit. Revvia can't change it then.
+        </li>
+        <li>
             <b>Tested:</b> on January 1, 2027, on one Metacycle that was locked on
-            purpose. The settings were the same as before, and new ones stayed
-            after a restart. Nobody has tried it on other vehicles yet.
+            purpose. The settings were the same as before, and a changed current
+            stayed after a restart. Raising the highest current wasn't part of the
+            test. We don't know of a test on another vehicle.
         </li>
         <li>
             <b>More details:</b> <Link

@@ -870,7 +870,9 @@ c0 14 0d 50 4e 03 4d ff f8 00 00 00 00 00 00 00 41 3e 00 00 49 00 b8 0d`}
         exactly 2.1 V store hidden limits instead of settings.</b> <E kind="firmware" /> You notice it after a
         restart: the old settings are back and byte 1 starts with <code>f</code>, or a value always
         stops at the same number. The limits protect controller and battery. <b>Never write either
-        value.</b> Version 30 stores 2.1 V as the real undervoltage, so the battery loses that
-        protection. <E kind="firmware" /> No way to remove the limits was tried on a controller.
+        value yourself.</b> Version 30 stores 2.1 V as the real undervoltage, so the battery loses that
+        protection. <E kind="firmware" /> <Link href="/problems/#locked-settings">Revvia can end
+        the mode of brand 15</Link>, and sets new limits with that. This worked on one Metacycle with
+        version 94. <E kind="metacycle" />
     </p>
 </DefaultLayout>
