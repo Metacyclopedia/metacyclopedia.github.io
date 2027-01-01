@@ -28,9 +28,8 @@ const description =
             <b>Not tried on the road yet,</b> because of ice. It worked on one
             Metacycle with the wheel in the air, with <Link
                 href="/protocol/firmware/">firmware</Link
-            > 94. Other versions may differ. These exact steps, with the throttle
-            unplugged the whole time, weren't tried with the sport button yet. Try
-            them with the wheel in the air first.
+            > 94, most recently with the throttle unplugged as described here. Other
+            versions may differ. Try these steps with the wheel in the air first.
         </p>
         <p>
             <b>To stop, let go of the button, then brake.</b> You can't choose how much
@@ -82,8 +81,8 @@ const description =
         <b>Leave PA15, the reverse button, on "Reverse".</b> With <Link
             href="/programming/#use-limp-home">"Cruise control and limp home"</Link
         > there, limp home on the reverse button drives <b>backward</b>. We tried that
-        on January 1, 2027. The sport button probably won't drive then. That part only
-        comes from the controller's program.
+        on January 1, 2027. The sport button didn't power the motor then, neither in P nor in D.
+        With "Reverse" on the reverse button, the sport button drove forward.
     </p>
 
     <p>
@@ -154,7 +153,8 @@ const description =
         </li>
         <li>
             Put the seat back on. Put the kickstand up, hold on, and shift into D
-            without touching the button.
+            without touching the button. If it stays in P, limp home probably isn't
+            ready. Put the kickstand down and do step 3 again.
         </li>
         <li>
             Hold the button to drive. Start with very short presses and free space in
@@ -214,19 +214,27 @@ const description =
             sport button on "Sport mode", and the throttle unplugged: the second press
             powered the motor, but the wheel didn't turn. Longer presses didn't help.
             It was the same when the button was pressed in P, and when it was pressed
-            after trying to shift into D. Before that, with the throttle plugged in, it
-            didn't shift into D. This was only seen, not recorded, and we didn't note
-            whether the display showed D. According to the controller's program, a button
-            with a reverse function is what sets the direction to forward after P. That
-            explains why it didn't shift, and why pressing in P didn't work. Pressing
-            after shifting should have driven it forward. We don't know why it didn't,
-            so <b>don't count on the wheel staying still</b> with this setting.
+            after trying to shift. It never shifted into D, also not before that with the
+            throttle plugged in. This was only seen, not recorded. It fits the
+            controller's program: a button with a reverse function is what sets the
+            direction to forward after P. And with the throttle unplugged, the controller
+            probably can't leave P until limp home is ready.
         </li>
         <li>
-            <b>Not tried:</b> the sport button set to "Limp home", with the throttle
-            surely unplugged the whole time. It should work, because the button itself
-            works without that plug, and the controller ignores the throttle once limp
-            home is ready.
+            <b>January 1, 2027, the sport button set to "Limp home", the reverse
+            button still set to "Cruise control and limp home",</b> and the throttle
+            unplugged: the sport button didn't power the motor, in P or in D. But its
+            presses probably made limp home ready: after them, the first press of the
+            reverse button drove backward. This was filmed and recorded, and the settings
+            were read from the controller.
+        </li>
+        <li>
+            <b>Then the reverse button set to "Reverse", and nothing else changed:</b>
+            the sport button drove the motor forward, and the wheel stopped after
+            letting go. One short press was recorded from a fresh start, with the steps
+            above: two presses in P, then D, then the press. The wheel reached roughly 46
+            mph in about half a second, and had almost stopped one second after that, without the brake lever.
+            The reverse button alone didn't power the motor.
         </li>
     </ul>
 
