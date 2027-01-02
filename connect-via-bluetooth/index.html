@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en" itemscope="" itemtype="http://schema.org/WebPage" data-astro-cid-3tzs23qi> <head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>@font-face{font-family:Ubuntu-09fa881ee8075523;src:url("/_astro/fonts/4cd1d37211bb10c6.woff2") format("woff2");font-display:swap;unicode-range:U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;font-weight:400;font-style:normal;}@font-face{font-family:Ubuntu-09fa881ee8075523;src:url("/_astro/fonts/293019c7169d980e.woff2") format("woff2");font-display:swap;unicode-range:U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;font-weight:400;font-style:italic;}@font-face{font-family:"Ubuntu-09fa881ee8075523 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:102.0635%;ascent-override:91.3157%;descent-override:18.5179%;line-gap-override:2.7434%;}:root{--font-ubuntu:Ubuntu-09fa881ee8075523,"Ubuntu-09fa881ee8075523 fallback: Arial",sans-serif;}</style> <style>@font-face{font-family:"Anonymous Pro-33115dc80e822498";src:url("/_astro/fonts/878315633535d753.woff2") format("woff2");font-display:swap;unicode-range:U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;font-weight:400;font-style:normal;}@font-face{font-family:"Anonymous Pro-33115dc80e822498";src:url("/_astro/fonts/2920ff3ed0f426c5.woff2") format("woff2");font-display:swap;unicode-range:U+0000, U+000D, U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;font-weight:400;font-style:italic;}@font-face{font-family:"Anonymous Pro-33115dc80e822498 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:122.4535%;ascent-override:66.7904%;descent-override:14.8733%;line-gap-override:0%;}:root{--font-anonymous-pro:"Anonymous Pro-33115dc80e822498","Anonymous Pro-33115dc80e822498 fallback: Arial",sans-serif;}</style> <meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="referrer" content="strict-origin-when-cross-origin"><link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Metacyclopedia"><link rel="manifest" href="/site.webmanifest"><meta property="og:title" content="Metacycle - Connect via Bluetooth"><meta property="og:type" content="website"><meta property="og:url" content="https://metacyclopedia.github.io/connect-via-bluetooth/"><meta property="og:description" content="Build the Revvia CAN Bridge, a Bluetooth adapter for the Metacycle, from two small parts and a USB cable, without soldering. It reads and changes the settings of the controller, and records the CAN bus."><meta itemprop="name" content="Metacycle - Connect via Bluetooth"><meta itemprop="description" content="Build the Revvia CAN Bridge, a Bluetooth adapter for the Metacycle, from two small parts and a USB cable, without soldering. It reads and changes the settings of the controller, and records the CAN bus."><meta itemprop="url" content="https://metacyclopedia.github.io/connect-via-bluetooth/"><meta itemprop="thumbnailUrl" content="https://metacyclopedia.github.io/thumbnail.png"><meta itemprop="image" content="https://metacyclopedia.github.io/thumbnail.png"><meta itemprop="imageUrl" content="https://metacyclopedia.github.io/thumbnail.png"><meta property="og:image" content="https://metacyclopedia.github.io/thumbnail.png"><meta name="description" content="Build the Revvia CAN Bridge, a Bluetooth adapter for the Metacycle, from two small parts and a USB cable, without soldering. It reads and changes the settings of the controller, and records the CAN bus."><title>Metacycle - Connect via Bluetooth</title><link rel="sitemap" href="/sitemap-index.xml"><style>header[data-astro-cid-nen7h5rs]{background-position:50%;background-size:cover;font-size:4rem;font-weight:700}@media (width<=820px){header[data-astro-cid-nen7h5rs]{font-size:2.5rem}}h1[data-astro-cid-nen7h5rs]{text-align:center;justify-content:center;align-items:center;margin:0;padding:2em .1em;font-size:1em;display:flex}h1[data-astro-cid-nen7h5rs].white{color:#fff;background-color:#00000080}h1[data-astro-cid-nen7h5rs].black{color:#000;background-color:#ffffff80}.site-name[data-astro-cid-nen7h5rs]{text-align:right;color:#fff;background-color:#000;font-size:1.5rem}.site-name[data-astro-cid-nen7h5rs] a[data-astro-cid-nen7h5rs]{color:inherit;text-decoration:none}div[data-astro-cid-jo6i4kqk]{flex-direction:column;justify-content:center;align-items:center;display:flex}h2,h3{text-align:center}body{color:#000;background-color:#fff}[id]{scroll-margin-top:4rem}h2{font-size:2em}h4{font-size:1.2em}code{font-family:var(--font-anonymous-pro), monospace}body{font-family:var(--font-ubuntu), sans-serif;align-items:stretch;height:100vh;max-height:100vh;margin:0;font-size:1.2em;display:flex;overflow:hidden}@media (width<=820px){body{font-size:1em}}.sidebar[data-astro-cid-3tzs23qi]{color:#fff;scrollbar-color:#666 #333;scrollbar-width:thin;background-color:#000;flex-grow:0;flex-shrink:0;width:275px;padding:1em;display:none;overflow:auto}@media (width>=1280px){.sidebar[data-astro-cid-3tzs23qi]{display:block}}.content-wrapper[data-astro-cid-3tzs23qi]{scrollbar-width:thin;flex-grow:1;overflow:auto}.content[data-astro-cid-3tzs23qi]{max-width:1115px;margin:0 auto;padding:1em}
+.wrapper[data-astro-cid-yk4hkwyg]{box-sizing:border-box;border:1px solid #ccc;border-radius:16px;flex-direction:column;justify-content:center;align-items:center;width:30%;padding:1em;display:flex}@media (width<=820px){.wrapper[data-astro-cid-yk4hkwyg]{width:45%}}@media (width<=480px){.wrapper[data-astro-cid-yk4hkwyg]{width:90%}}div[data-astro-cid-jz5w7wbj]{text-align:initial;flex-wrap:wrap;place-content:stretch space-evenly;align-items:stretch;gap:1em;display:flex}
+img[data-astro-cid-yckdspp6]{max-width:100%;height:auto}
+.wrapper[data-astro-cid-brhml6zc]{justify-content:center;align-items:center;gap:1em;margin:1em;display:flex}.content[data-astro-cid-brhml6zc]{flex-grow:1;width:100%}.image[data-astro-cid-brhml6zc]{flex-grow:0;flex-shrink:0;width:30%}img[data-astro-cid-brhml6zc]{max-width:100%;height:auto;max-height:25vw}@media (width<=820px){.wrapper[data-astro-cid-brhml6zc]{flex-direction:column}.image[data-astro-cid-brhml6zc]{width:45%}}@media (width<=480px){.image[data-astro-cid-brhml6zc]{width:90%}}
+.notice[data-astro-cid-5laazbic]{border:3px solid #c8102e;border-radius:16px;margin:1em 0;padding:0 1em}
+figure[data-astro-cid-xjdomtpr]{text-align:center;max-width:40em;margin:1em auto}img[data-astro-cid-xjdomtpr]{max-width:100%;height:auto}
+.table{margin:1em 0;overflow-x:auto}.table table{border-collapse:collapse;margin:0 auto}.table th,.table td{text-align:left;vertical-align:top;border:1px solid #ccc;padding:.4em .5em}.table th{background-color:#eee}.table code{white-space:nowrap}.table tr:target>*{background-color:#fff3b0}@media (width<=60em){.table .blocks,.table .blocks tbody,.table .blocks tr,.table .blocks th,.table .blocks td{display:block}.table .blocks thead{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}.table .blocks tr{border:2px solid #999;margin-bottom:.8em}.table .blocks th,.table .blocks td{border:0}.table .blocks td:first-child{background-color:#eee}.table .blocks td:empty{display:none}.table .blocks td[data-label]:before{content:attr(data-label) ": ";font-weight:700}.table .blocks code{white-space:normal}}
+</style></head> <body data-astro-cid-3tzs23qi> <nav class="sidebar" data-astro-cid-3tzs23qi> <menu-items data-astro-cid-3tzs23qi="true"></menu-items> </nav> <div class="content-wrapper" data-astro-cid-3tzs23qi> <div class="site-name" data-astro-cid-nen7h5rs> <a href="/" data-astro-cid-nen7h5rs>Metacyclopedia</a> </div> <header style="background-image: url(&quot;/Heading Backgrounds/programming-usb.png&quot;)" data-astro-cid-nen7h5rs> <h1 class="white" data-astro-cid-nen7h5rs>Connect via Bluetooth</h1> </header> <div class="content" data-astro-cid-3tzs23qi>  <p>
+The <a href="https://revvia.github.io/can-bridge/" target="_blank" rel="noopener noreferrer">Revvia CAN Bridge</a> is a Bluetooth adapter
+        that plugs into the Metacycle's USB port. It is made of two small parts
+        that snap together and one USB cable. You cut two thin wires and fasten
+        them with two screws.  <b>Nothing gets soldered.</b> </p> <p>
+There are three steps: <a href="#firmware">install the firmware</a>,  <a href="#build">build it</a> and <a href="#test">test it</a>.
+</p> <div class="notice" data-astro-cid-5laazbic>  <p> <b>
+It works with <a href="/revvia/" target="_self">Revvia</a>.
+</b> 
+The adapter reads and changes the controller's settings, and records
+            the messages on the <a href="/protocol/" target="_self">CAN bus</a>. It also
+            works  <a href="/connect-through-usb-port/#can-bridge" target="_self">over USB</a>. See  <a href="#status">what works</a>.
+</p>  </div> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-finished.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-finished.webp" alt="The finished adapter: a small gray and white block with a short red USB cable, held together with black tape" width="1400" height="788" loading="eager" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+The finished adapter
+ </figcaption> </figure> <h2 id="parts">What You Need</h2> <ul> <li> <b> <a href="https://docs.m5stack.com/en/core/AtomS3%20Lite" target="_blank" rel="noopener noreferrer">M5Stack AtomS3-Lite</a>:
+</b> 
+a tiny computer with Bluetooth.
+</li> <li> <b> <a href="https://docs.m5stack.com/en/atom/Atomic%20CAN%20Base" target="_blank" rel="noopener noreferrer">M5Stack Atomic CAN Base</a>:
+</b> 
+connects the AtomS3-Lite to the CAN bus.
+</li> <li> <b>A USB-A to USB-C cable that carries data.</b> It gets cut. Cables
+            that only charge can lack the two wires that you need.
+</li> <li> <b>A second USB-C data cable</b> that stays whole, to install the
+            firmware from a computer.
+</li> <li>
+A sharp knife, a wire stripper, a small screwdriver and electrical
+            tape. A multimeter is good for checking the wires.
+</li> </ul> <p>
+First look into the Metacycle's USB port. It needs four contacts. Some
+        Metacycles only have the two for power, and then this can't work. See  <a href="/connect-through-usb-port/" target="_self">how to check</a>.
+</p> <h2 id="firmware">Install the Firmware</h2> <p>
+The AtomS3-Lite comes with a different program. Replace it before you
+        connect anything to the Metacycle: this firmware sends nothing by
+        itself, only when a paired phone or computer asks for it. You need
+        Chrome or Edge on a computer.
+</p> <ol> <li>
+Connect the AtomS3-Lite to the computer with the USB-C cable that
+            stays whole. Nothing else may be connected to it. Unplug other
+            boards like it from the computer.
+</li> <li>
+Hold the <b>small button on the side</b> for about 2 seconds, until
+            a green light comes on. Release it, and the light goes out again.
+</li> <li>
+Open <a href="https://revvia.github.io/adapter" target="_blank" rel="noopener noreferrer">Revvia's install page</a>, press
+            "Install" and choose the adapter in the list. It is usually called
+            "USB JTAG/serial debug unit". Don't unplug it while it installs.
+</li> <li>
+When Revvia says "Installed", press the small button on the side
+            once, briefly. Then unplug the cable.
+</li> </ol> <ul> <li> <b>The list is empty:</b> the cable may only be for charging. Try
+            another one, or another USB port, and repeat step 2.
+</li> <li> <b>It can't be opened on Linux:</b> your user needs permission for
+            serial ports, usually from the group <code>dialout</code>. Also wait
+            a minute after plugging it in, because the system may be using it.
+</li> <li> <b>It was interrupted:</b> unplug it and start again at step 1. The
+            part of the chip that installs can't be overwritten.
+</li> </ul> <p> <b>To update a finished adapter,</b> unplug it from the Metacycle first.
+        Then take its own USB-C plug out, and connect the cable that stays whole
+        instead. Install as described above. Phones and computers stay paired.
+        If one can't connect afterwards, remove "Revvia CAN Bridge" in its
+        Bluetooth settings, and pair it again as described in  <a href="#test">Test It</a>.
+</p> <p>
+The firmware is open source. Its <a href="https://revvia.github.io/can-bridge/" target="_blank" rel="noopener noreferrer">website</a> 
+has the technical details, and explains how to use the adapter with
+        other vehicles and programs.
+</p> <h2 id="build">Build It</h2> <h3>1. Put the Two Parts Together</h3> <p>
+Push the AtomS3-Lite onto the pins of the CAN base, all the way. Then
+        connect it to the computer once more with the whole cable.  <b>The light must slowly pulse in blue.</b> If it stays dark, unplug it,
+        take the AtomS3-Lite off the base, and install the firmware again. A
+        long red light with short gaps means that the CAN base doesn't start.
+        Then don't connect it to the Metacycle. Unplug the cable before you go
+        on.
+</p> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-parts.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-parts.webp" alt="The white AtomS3-Lite next to the gray CAN base, which has pins on one side and an orange terminal on the other" width="1400" height="748" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+The AtomS3-Lite and the CAN base
+ </figcaption> </figure> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-joined.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-joined.webp" alt="The AtomS3-Lite plugged onto the CAN base" width="1400" height="748" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+Plugged together
+ </figcaption> </figure> <h3>2. Find the Place to Open the Cable</h3> <p>
+Plug the USB-C end into the adapter and lead the cable back along its
+        side. Mark the cable a little past the orange terminal. The wires come
+        out there, on the side toward the USB-C plug. Then unplug the cable.
+</p> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-measure.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-measure.webp" alt="The cable is plugged into the adapter and lies in a loop next to it. A black band marks a place beyond the orange terminal." width="1400" height="788" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+The black band marks the place
+ </figcaption> </figure> <h3>3. Open the Outer Layer</h3> <p>
+Cut along the cable, not across it, and only as deep as the outer layer.
+        Start at the mark and go about 5 cm (2 in) toward the USB-C plug. Then
+        bend the outer layer away from the wires and cut it off. The wires
+        inside must stay undamaged.
+</p> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-slit.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-slit.webp" alt="A knife next to the cable. The outer layer has a long slit, and the wires show through it." width="1313" height="1400" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+A cut along the cable
+ </figcaption> </figure> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-opened.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-opened.webp" alt="The cable with a part of its outer layer removed, so that the wires are visible between both halves" width="1400" height="788" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+The outer layer is removed, and all wires are still whole
+ </figcaption> </figure> <p>
+If your cable has foil or a metal braid around the wires, cut it back
+        and cover it with tape, so that it can't touch a bare wire.
+</p> <h3 id="colors">4. Identify the Wires</h3> <p>
+Look for red and for black or brown. Those two are the power. White usually
+    stays white, but blue can take the place of green.  <b>Colors are only a hint,</b>
+because some cables use other ones. Check with a multimeter if you can.
+</p> <div class="table"> <table class="blocks" role="table" aria-label="The wires of a USB cable and their colors"> <thead role="rowgroup"> <tr role="row"> <th scope="col" role="columnheader">Contact of the USB-A plug</th> <th scope="col" role="columnheader">Usual color</th> <th scope="col" role="columnheader">Other color</th> <th scope="col" role="columnheader">In a USB cable</th> <th scope="col" role="columnheader">On the Metacycle</th> </tr> </thead> <tbody role="rowgroup"> <tr role="row"> <td role="cell" data-label="Contact of the USB-A plug">1</td> <td role="cell" data-label="Usual color">Red</td> <td role="cell" data-label="Other color"></td> <td role="cell" data-label="In a USB cable">VBUS, +5 V</td> <td role="cell" data-label="On the Metacycle">+5 V</td> </tr> <tr role="row"> <td role="cell" data-label="Contact of the USB-A plug">2</td> <td role="cell" data-label="Usual color">White</td> <td role="cell" data-label="Other color"></td> <td role="cell" data-label="In a USB cable">D-, data negative</td> <td role="cell" data-label="On the Metacycle">CAN L</td> </tr> <tr role="row"> <td role="cell" data-label="Contact of the USB-A plug">3</td> <td role="cell" data-label="Usual color">Green</td> <td role="cell" data-label="Other color">Blue</td> <td role="cell" data-label="In a USB cable">D+, data positive</td> <td role="cell" data-label="On the Metacycle">CAN H</td> </tr> <tr role="row"> <td role="cell" data-label="Contact of the USB-A plug">4</td> <td role="cell" data-label="Usual color">Black</td> <td role="cell" data-label="Other color">Brown</td> <td role="cell" data-label="In a USB cable">Ground</td> <td role="cell" data-label="On the Metacycle">Ground</td> </tr> </tbody> </table> </div> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-wire-colors.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-wire-colors.webp" alt="Two cables. The upper one has blue, white, brown and light red wires. The lower one has green, white, black and red wires." width="1270" height="1400" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+Top: the cable in these photos, where blue replaces green and brown
+        replaces black. Its red looks pink here. Bottom: a cable with the usual
+        colors.
+ </figcaption> </figure> <p>These are the contacts of the plug:</p> <div data-astro-cid-jz5w7wbj> <div class="wrapper" data-astro-cid-yk4hkwyg><div data-astro-cid-yk4hkwyg> <a href="/Images/usb-pinout.png" target="_self"><img src="/Images/usb-pinout.png" alt="USB-A plug with numbered contacts: 1 is 5 V, 2 is data minus, 3 is data plus, 4 is ground" data-astro-cid-yckdspp6></a> </div></div> </div> <h3>5. Cut and Strip the Two Data Wires</h3> <ul> <li> <b>Cut only white and green (or blue).</b> Cut them close to the
+            USB-C side, so that the ends from the USB-A plug are long.
+</li> <li> <b>If the colors are unclear,</b> cut one wire at a time, starting
+            with the one that you think is D+, and measure which contact of the
+            USB-A plug it reaches. Contact 2 is D- and goes to L. Contact 3 is
+            D+ and goes to H. If it is contact 1 or 4, that was a power wire.
+            Then take a new cable.
+</li> <li> <b>Leave red and black (or brown) whole.</b> They power the adapter.
+</li> <li>
+Strip the two long ends. These wires are <b>very, very thin</b>, so
+            be gentle. The two power wires are a little thicker, but that is
+            hard to see.
+</li> <li>
+Cover the two short ends on the USB-C side with tape, each by
+            itself. They aren't used.
+</li> </ul> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-stripped-ends.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-stripped-ends.webp" alt="The stripped blue and white wires in front of the orange terminal, with only a few hair-thin strands of copper. The brown and light red wires are whole." width="1400" height="1244" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+The stripped ends are only a few thin strands. At the bottom left are
+        the two short ends that stay unused.
+ </figcaption> </figure> <h3 id="wiring">6. Connect the Two Wires</h3> <ul> <li> <b>White (D-) goes to L.</b> </li> <li> <b>Green or blue (D+) goes to H.</b> </li> <li>The crossed-out terminal and G stay empty.</li> </ul> <p> <b>Go by the letters, not by the colors on the label.</b> The label
+        shows L in green, but the green wire goes to H. Tighten the screws and
+        pull gently on each wire. If a wire slips out, fold its bare end double.
+</p> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-usual-colors-wired.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-usual-colors-wired.webp" alt="The adapter with the green wire in terminal H and the white wire in terminal L. Red and black are not connected to it." width="1400" height="599" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+With the usual colors: green in H, white in L. This cable is only an
+        example for the colors. In yours, red and black stay whole. Never plug
+        in a cable with bare ends like these.
+ </figcaption> </figure> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-wired.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-wired.webp" alt="The terminal from the front: the blue wire is in H and the white wire is in L. The brown and light red wires pass by the adapter." width="1400" height="788" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+With the other colors: blue in H, white in L. From this side, H is on
+        the right.
+ </figcaption> </figure> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-can-bridge-wiring.svg" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-can-bridge-wiring.svg" alt="Wiring diagram. White, D-, goes from the USB-A plug to L of the CAN base. Green or blue, D+, goes to H. Red, 5 volts, and black or brown, ground, stay whole and go to the USB-C plug in the AtomS3-Lite." width="480" height="840" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+The whole wiring, seen from above. Sizes and positions are simplified.
+ </figcaption> </figure> <p> <b>Check it before you use it:</b> no bare wire may touch another one or
+        the metal of the plug. To measure, unplug everything and take the
+        AtomS3-Lite off the base. Contact 2 of the USB-A plug should reach L,
+        and contact 3 should reach H. There must be no short between any of the
+        four contacts. Some resistance between 2 and 3 is normal. If something
+        is wrong, don't plug it in.
+</p> <h3>7. Plug In USB-C and Tape It</h3> <p>
+If you took the AtomS3-Lite off, push it back onto the base, all the
+        way. Plug the USB-C end into it. Fold the USB-A side back along the
+        adapter too. Then wrap electrical tape around the adapter and the outer
+        layer of the cable, so that a pull on the USB-A plug doesn't reach the
+        thin wires. Cover all bare places too. Done.
+</p> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-plugged-in.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-plugged-in.webp" alt="The USB-C plug is in the AtomS3-Lite, and the cable runs in a loop along the side of the adapter" width="1400" height="835" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+USB-C plugged in
+ </figcaption> </figure> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-finished.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-finished.webp" alt="The finished adapter: a small gray and white block with a short red USB cable, held together with black tape" width="1400" height="788" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+Taped, and done
+ </figcaption> </figure> <p>Put a label on the cable: "Metacycle only".</p> <h2 id="safety">Safety</h2> <ul> <li> <b>Only for the Metacycle.</b> Never plug the finished cable into a
+            computer, a charger or a power bank. Its data wires go to the CAN
+            base.
+</li> <li> <b>Never while riding.</b> Don't plug in, unplug, reset or flash the
+            adapter while riding. When the chip gets power, it might briefly
+            disturb the CAN bus.
+</li> <li> <b>Wrong settings can damage the controller,</b> or make the
+            Metacycle dangerous. Save your settings as a file before you change
+            anything. Only write while it is parked, with the rear wheel off the
+            ground, because writing turns the drive off.
+</li> <li> <b>Every paired phone or computer can change settings,</b> whenever
+            it is near and the Metacycle is on. Nobody has to press a button on
+            the adapter for that. To forget all of them, hold the large button
+            on top for 10 seconds, until the light turns white.
+</li> <li> <b>5 V only.</b> The adapter gets its power from the USB port. Never
+            connect it to the battery voltage, and leave the small port on the
+            side of the AtomS3-Lite empty.
+</li> <li> <b>Mind the temperature.</b> M5Stack rates the AtomS3-Lite for 0 to
+            40 °C (32 to 104 °F). Don't leave it in the vehicle in frost or
+            summer heat.
+</li> </ul> <h2 id="test">Test It</h2> <p>
+You need Chrome on an Android phone, or Chrome or Edge on a computer
+        with Bluetooth. On iPhones and iPads, you can try <a href="https://revvia.github.io/docs/en/guides/connecting/#iphones-and-ipads" target="_blank" rel="noopener noreferrer">an extra app</a>.
+</p> <ol> <li>
+Park the Metacycle, plug the adapter into the USB port in the
+            storage compartment, and turn the Metacycle on. The light slowly
+            pulses in blue, with <b>a green blink in between</b>. That means
+            that messages arrive.
+</li> <li>
+Open <a href="https://revvia.github.io/capture" target="_blank" rel="noopener noreferrer">Revvia's Capture page</a>. Choose
+            "Bluetooth CAN Adapter" and 250 kbit/s.
+</li> <li>
+Only the first time with each phone or computer: hold the  <b>large button on top</b> for 3 seconds, until the light blinks in
+            cyan (blue-green), and release it. You now have 60 seconds for the
+            next step.
+</li> <li>
+Press "Start Recording" and choose "Revvia CAN Bridge". If you are
+            asked whether to pair, allow it. There is no code, so pair where no
+            strangers are near.
+</li> <li> <b>
+It works when the light flickers in green and "Frames" counts
+                up.
+</b> 
+On the Metacycle that we tested, "Per second" showed about 100.
+</li> <li>
+Press "Stop Recording". The recording is now on your device, and you
+            can save it as a file.
+</li> </ol> <figure data-astro-cid-xjdomtpr> <a href="/Images/bluetooth-adapter-in-metacycle.webp" data-astro-cid-xjdomtpr> <img src="/Images/bluetooth-adapter-in-metacycle.webp" alt="The taped adapter lies in the storage compartment of the Metacycle. Its red cable is plugged into the USB port in the corner." width="1363" height="1400" loading="lazy" data-astro-cid-xjdomtpr> </a> <figcaption data-astro-cid-xjdomtpr> 
+The adapter in the Metacycle's storage compartment, plugged into the USB
+        port
+ </figcaption> </figure> <p>If something is wrong:</p> <ul> <li> <b>No green blink, or a steady blue light that doesn't pulse:</b> 
+nothing is received. Is the Metacycle on? Otherwise H and L may be
+            swapped, or a wire is loose. Unplug the adapter from the Metacycle
+            before you touch the wires. Having them swapped does no harm.
+</li> <li> <b>Three short red blinks, then a pause:</b> the speed is probably
+            wrong. Choose 250 kbit/s.
+</li> <li> <b>"Revvia CAN Bridge" isn't in the list, or pairing fails:</b> hold
+            the large button again and try once more. If it was paired before,
+            first remove "Revvia CAN Bridge" in the Bluetooth settings of the
+            phone or computer.
+</li> </ul> <p>
+See <a href="https://revvia.github.io/docs/en/guides/recording/" target="_blank" rel="noopener noreferrer">Recording the CAN Bus</a> for
+        what you can do with a recording.
+</p> <h2 id="settings">Read and Change Settings</h2> <ol> <li>
+Park the Metacycle with the rear wheel off the ground. Unplug any
+            other adapter from it, plug this one in, and turn the Metacycle on.
+            Stop a recording that is still running. The adapter can't record and
+            change settings at the same time.
+</li> <li>
+Open <a href="https://revvia.github.io/" target="_blank" rel="noopener noreferrer">Revvia</a>, press "Bluetooth
+            Adapter" on the Connection page, and choose "Revvia CAN Bridge". If
+            this phone or computer isn't paired yet, hold the large button
+            first, as in <a href="#test">Test It</a>.
+</li> <li> <b>Save the settings as a file</b> on the File tab before you change
+            anything.
+</li> <li>
+Change one setting, write it, and follow the steps that Revvia
+            shows. It restarts the controller and compares the settings.
+</li> </ol> <p>
+The adapter can't read the controller's model and version, so Revvia
+        shows them as unknown. When you write a settings file, Revvia can't
+        check that it is for this controller, so it asks you to confirm that.
+        The <a href="/programming/" target="_self">programming page</a> has more about
+        the settings.
+</p> <h2 id="status">What Works</h2> <ul> <li> <b>Recording works.</b> On December 31, 2026, the adapter in these
+            photos and a wired CANable adapter listened to a parked Metacycle at
+            the same time. In 7.7 minutes, both recorded the same 46,356
+            messages in the same order. None were missing, and there were no
+            errors on the bus.
+</li> <li> <b>Reading and changing settings works.</b> On the same day and the
+            same Metacycle, it read the same settings as the blue programming
+            cable, except for the few that it can't read, such as the model.
+            Then one setting, the soft start level, was changed and set back. No
+            other setting changed. This worked again on January 1, 2027, over
+            Bluetooth and  <a href="/connect-through-usb-port/#can-bridge" target="_self">USB</a>.
+</li> <li> <b>Live data, restarting the controller and Android phones work,</b> 
+too.
+</li> </ul> <p> <a href="/metahack/" target="_self">MetaHack</a> is a different Bluetooth device
+        from another developer and has nothing to do with this adapter.
+</p> <h2 id="more">More in Revvia</h2> <p>
+With this adapter, Revvia can also turn the motor,  <a href="/problems/#locked-settings" target="_self">unlock the settings</a>, and  <a href="https://revvia.github.io/docs/en/guides/firmware-upload/" target="_blank" rel="noopener noreferrer">upload firmware</a> to the controller.
+</p> <h2 id="votol-adapter">Why the Usual Votol Adapter Doesn't Work</h2> <div class="wrapper" data-astro-cid-brhml6zc> <div class="image" data-astro-cid-brhml6zc> <a href="/Images/votol-bluetooth-adapter.jpg" data-astro-cid-brhml6zc><img src="/Images/votol-bluetooth-adapter.jpg" alt="Votol Bluetooth adapter, which does not work on the Metacycle's USB port" data-astro-cid-brhml6zc></a> </div> <div class="content" data-astro-cid-brhml6zc>  <p> <b>Don't use this one on the USB port.</b> This is the Votol
+            Bluetooth adapter that is easy to find online. The board inside is
+            marked DX-BT07-E.
+</p> <p>
+It turns Bluetooth into a serial connection (TXD and RXD). The
+            Metacycle's USB port has <a href="/protocol/" target="_self">CAN bus</a> on
+            its two data contacts instead. The adapter has no parts for CAN, so
+            it can't work there, no matter how it is wired.
+</p> <p>
+An earlier version of this page showed how to wire it to the USB
+            port. That was a guess, and it was wrong.
+</p>  </div> </div> <div class="wrapper" data-astro-cid-brhml6zc> <div class="image" data-astro-cid-brhml6zc> <a href="/Images/debugging-port-pinout.png" data-astro-cid-brhml6zc><img src="/Images/debugging-port-pinout.png" alt="Pinout of the controller's 4-pin serial connector: TXD orange, RXD blue, 5 V pink, negative black" data-astro-cid-brhml6zc></a> </div> <div class="content" data-astro-cid-brhml6zc>  <p>
+The adapter is meant for Votol controllers where you can reach this
+            serial connector. It has TXD and RXD, not CAN H and CAN L.
+</p>  </div> </div>  </div> <div data-astro-cid-jo6i4kqk> <span data-astro-cid-jo6i4kqk> <a href="/community/" target="_self">Contact</a> - <a href="/files/" target="_self">Files</a> - <a href="/parts/" target="_self">Parts</a> - <a href="/problems/" target="_self">Problems</a> - <a href="/programming/" target="_self">Programming</a><br data-astro-cid-jo6i4kqk><a href="https://docs.google.com/forms/d/e/1FAIpQLSd7UHWgCSWGstJ5sDMwKaa4EyPT696pBjwqfDwN7XofbLzlnA/viewform?usp=header" target="_blank" rel="noopener noreferrer">Send suggestions, feedback, tips, or additional files!</a></span> </div> </div> <flyout-menu data-astro-cid-3tzs23qi="true"></flyout-menu> </body> </html><script type="module" src="/_astro/DefaultLayout.astro_astro_type_script_index_0_lang.BuzXYirK.js"></script>

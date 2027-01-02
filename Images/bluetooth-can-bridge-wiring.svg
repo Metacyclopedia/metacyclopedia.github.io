@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700" width="480" height="840" role="img" aria-labelledby="title desc" font-family="Ubuntu, Arial, Helvetica, sans-serif" font-size="16" fill="#111">
+    <title id="title">Wiring of the Bluetooth adapter</title>
+    <desc id="desc">A USB cable, opened in the middle, and the adapter seen from above. At the top is the USB-A plug, which goes into the Metacycle. The white wire (D-) is cut and goes to terminal L of the Atomic CAN Base. The green or blue wire (D+) is cut and goes to terminal H. The red wire (5 volts) and the black or brown wire (ground) stay whole. They pass the adapter and end in the USB-C plug, which goes into the AtomS3-Lite. The crossed-out terminal and the terminal G stay empty. The two short ends of the cut wires on the USB-C side aren't used.</desc>
+    <rect width="400" height="700" fill="#fff"/>
+
+    <!-- USB-A plug and its half of the cable -->
+    <rect x="124" y="10" width="44" height="34" fill="#ddd" stroke="#444" stroke-width="2"/>
+    <rect x="116" y="44" width="60" height="44" rx="5" fill="#444"/>
+    <path d="M146 88v44" stroke="#444" stroke-width="20"/>
+    <text x="190" y="36" font-size="18" font-weight="bold">USB-A plug</text>
+    <text x="190" y="58">goes into the Metacycle</text>
+
+    <!-- Wires -->
+    <g fill="none" stroke-width="6" stroke-linejoin="round">
+        <path d="M155 132v14H362v224" stroke="#111"/>
+        <path d="M149 132v28H348v210" stroke="#c8102e"/>
+        <path d="M143 132v146" stroke="#555"/>
+        <path d="M143 132v146" stroke="#fff" stroke-width="3"/>
+        <path d="M137 132v28H90v118" stroke="#1a7f37"/>
+        <!-- Unused short ends -->
+        <path d="M341 370v-24" stroke="#1a7f37"/>
+        <path d="M369 370v-24" stroke="#555"/>
+        <path d="M369 370v-24" stroke="#fff" stroke-width="3"/>
+    </g>
+    <text x="78" y="186" text-anchor="end">green</text>
+    <text x="78" y="206" text-anchor="end">or blue</text>
+    <text x="78" y="230" text-anchor="end" font-weight="bold">D+</text>
+    <text x="156" y="206">white</text>
+    <text x="156" y="230" font-weight="bold">D−</text>
+    <text x="336" y="186" text-anchor="end">red: 5 V</text>
+    <text x="336" y="206" text-anchor="end">black or brown:</text>
+    <text x="336" y="226" text-anchor="end">ground</text>
+
+    <!-- CAN base, H on the left when the label is readable -->
+    <rect x="50" y="268" width="240" height="172" rx="14" fill="#bbb" stroke="#444" stroke-width="2"/>
+    <g fill="#fff" stroke="#444" stroke-width="1.5">
+        <rect x="67" y="276" width="46" height="42" rx="3"/>
+        <rect x="119" y="276" width="46" height="42" rx="3"/>
+        <rect x="171" y="276" width="46" height="42" rx="3"/>
+        <rect x="223" y="276" width="46" height="42" rx="3"/>
+    </g>
+    <path d="M177 282l34 30M211 282l-34 30" stroke="#444" stroke-width="2"/>
+    <g text-anchor="middle">
+        <g font-size="24" font-weight="bold"><text x="90" y="306">H</text><text x="142" y="306">L</text><text x="246" y="306">G</text></g>
+        <text x="220" y="340">leave empty</text>
+        <text x="170" y="380" font-size="18" font-weight="bold">Atomic CAN Base</text>
+        <text x="170" y="402">seen from above</text>
+    </g>
+
+    <!-- AtomS3-Lite -->
+    <rect x="60" y="422" width="220" height="150" rx="16" fill="#fff" stroke="#444" stroke-width="2"/>
+    <text x="170" y="480" text-anchor="middle" font-size="18" font-weight="bold">AtomS3-Lite</text>
+    <text x="170" y="504" text-anchor="middle">plugged onto the base</text>
+    <rect x="140" y="552" width="60" height="20" rx="8" fill="#ddd" stroke="#444" stroke-width="2"/>
+
+    <!-- USB-C plug and its half of the cable -->
+    <path d="M355 370v230q0 60-60 60H230q-60 0-60-30" fill="none" stroke="#444" stroke-width="20"/>
+    <path d="M154 566h32v20h-32z" fill="#ddd" stroke="#444" stroke-width="2"/>
+    <rect x="144" y="586" width="52" height="46" rx="5" fill="#444"/>
+    <text x="130" y="606" text-anchor="end" font-size="18" font-weight="bold">USB-C plug</text>
+    <text x="130" y="628" text-anchor="end">power only</text>
+    <text x="200" y="690" text-anchor="middle">The two short ends on the USB-C side aren't used.</text>
+</svg>
