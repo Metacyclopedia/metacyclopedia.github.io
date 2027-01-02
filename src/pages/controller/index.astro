@@ -6,7 +6,7 @@ import CardWrapper from '@/components/CardWrapper.astro';
 import Link from '@/components/Link.astro';
 
 const description =
-    'All about the Votol EM200-2SP controller used in the Sondors Metacycle.';
+    'All about the custom Votol EM200-2SP controller used in the Sondors Metacycle.';
 ---
 
 <DefaultLayout
@@ -17,9 +17,15 @@ const description =
     backgroundImage="/Heading Backgrounds/em200-2sp.png"
 >
     <p>
-        The Metacycle's controller is a <Link
+        The Metacycle's controller is a custom version of the <Link
             href="https://votol.cn/product/votol-em200-2/">Votol EM200-2SP</Link
-        >. It is not the Votol EM200.
+        >, also written EM200-2/SP. It is not the Votol EM200. The ratings and wiring diagrams
+        here are for the normal EM200-2SP, so the Metacycle's may differ.
+    </p>
+
+    <p>
+        With the <Link href="/programming-cable/">blue adapter</Link>, software shows EM-100 as the
+        model. The adapter fills that in for every controller.
     </p>
 
     <ImageText
