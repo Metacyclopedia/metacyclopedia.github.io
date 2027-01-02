@@ -85,6 +85,9 @@ describe.skipIf(!existsSync(dist))('built site', () => {
         const urls = [...menu.matchAll(/href: '([^']+)'/g)].map(m => m[1]);
         expect(urls.length).toBeGreaterThan(20);
         expect(urls.filter(url => !resolves(dist, url))).toEqual([]);
+        expect(
+            urls.filter(url => url.includes('#') && !anchorExists(dist, url))
+        ).toEqual([]);
     });
 
     test.each(Object.entries(moved))('%s forwards to its new page', (path, { to }) => {

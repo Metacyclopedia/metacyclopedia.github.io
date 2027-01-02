@@ -43,7 +43,7 @@ const description =
         src="/Images/bluetooth-adapter-parts.webp"
         alt="The two parts of the Revvia CAN Bridge: the white AtomS3-Lite and the gray CAN base"
     >
-        <h4 id="can-bridge">Recommended: Revvia CAN Bridge</h4>
+        <h3 id="can-bridge">Recommended: Revvia CAN Bridge</h3>
         <p>
             Two small parts that snap together, for about $15 to $19. It works
             with <Link href="/revvia/">Revvia</Link> in the browser, over USB and <Link
@@ -56,7 +56,7 @@ const description =
     </ImageText>
 
     <ImageText src="/Images/usb-votol-cable.jpg" alt="Votol's blue adapter">
-        <h4 id="blue-adapter">Votol's Blue Adapter</h4>
+        <h3 id="blue-adapter">Votol's Blue Adapter</h3>
         <p>
             Also called the EM200-2SP <Link href="/programming-cable/"
                 >programming cable</Link
@@ -81,8 +81,16 @@ const description =
 
     <h2 id="cable">Cut a USB Cable</h2>
 
+    <p>
+        <b>Do you also want Bluetooth?</b> Then don't cut the cable like here. Build
+        the <Link href="/connect-via-bluetooth/#build">Bluetooth version</Link>, where
+        red and black stay whole and power the CAN Bridge from the Metacycle. It works
+        over USB, too: take its own USB-C plug out, cover the plug with tape because
+        it has 5 V, and connect the computer there instead.
+    </p>
+
     <ImageText src="/Images/cheap-usb-cable.jpg" alt="USB cable">
-        <h4>A Random USB Data Cable</h4>
+        <h3>A Random USB Data Cable</h3>
         <ul>
             <li>
                 You can use any cable that allows data transfer. Take the cable
@@ -150,13 +158,13 @@ const description =
         <li>
             <Link href={`${bridge}build.html`}
                 >Install the firmware and snap the parts together</Link
-            >.
+            >. Installing needs Chrome or Edge on a computer.
         </li>
         <li>Put the two wires into L and H, and tighten the screws.</li>
         <li>
             With the Metacycle off, plug the cut cable into its USB port. Connect
             the adapter's USB-C port to your computer or phone with a second,
-            uncut data cable.
+            uncut data cable. For a phone with USB-C, that is a USB-C to USB-C cable.
         </li>
         <li>
             Turn the Metacycle on, and open <Link
@@ -170,11 +178,9 @@ const description =
     </ol>
 
     <p>
-        <b>To use it without a computer cable,</b> leave the red and black wires
-        whole. They then power the adapter from the Metacycle, and you connect <Link
-            href="/connect-via-bluetooth/">via Bluetooth</Link
-        >. That version works over USB, too: take its own USB-C plug out, cover the
-        plug with tape because it has 5 V, and connect the computer there instead.
+        For the <Link href="/revvia/#first-steps">first steps in Revvia</Link>, save
+        your settings as a file before you change anything. Only plug the adapter in
+        or change settings while the Metacycle is parked.
     </p>
 
     <h3 id="connect-blue-adapter">With the Blue Adapter</h3>
