@@ -26,9 +26,9 @@
     },
     "dependencies": {
         "@astrojs/sitemap": "^3.7.8",
-        "astro": "^7.5.2",
+        "astro": "^7.5.3",
         "astro-indexnow": "^2.3.10",
-        "fudgel": "^4.1.1"
+        "fudgel": "^4.2.0"
     },
     "devDependencies": {
         "@types/bun": "^1.5.0",
