@@ -7,8 +7,9 @@ import YouTubeText from '@/components/YouTubeText.astro';
 import Link from '@/components/Link.astro';
 import UsbWireColors from '@/components/UsbWireColors.astro';
 
+const bridge = 'https://revvia.github.io/can-bridge/';
 const description =
-    "How to connect to the Sondors Metacycle through the USB port. This is the easiest way to connect to the bike's controller.";
+    "How to connect to the Sondors Metacycle through the USB port, with the Revvia CAN Bridge or Votol's blue adapter. This is the easiest way to connect to the bike's controller.";
 ---
 
 <DefaultLayout
@@ -19,10 +20,9 @@ const description =
     backgroundImage="/Heading Backgrounds/programming-usb.png"
 >
     <p>
-        With this connection option, you need two things - the EM200 programming
-        cable and a cheap USB cable (USB A on one side). The USB end will
-        eventually plug into the Metacycle's USB port in the storage compartment
-        so you can <Link href="/programming/">program</Link> your Metacycle.
+        The USB port in the Metacycle's storage compartment leads to the
+        controller. To <Link href="/programming/">program</Link> it from there, you
+        need an adapter and a cheap USB cable that you cut. Nothing gets soldered.
     </p>
 
     <p>
@@ -32,12 +32,40 @@ const description =
         > with some Metacycles. You can take off the seat and check the number of
         wires going to the USB port by carefully opening the sheathing around the
         cable. If two wires, it's only power and this method can't work. If four wires,
-        you should be good to go. Alternatively, try this method first, and order the parts for
-        the other approach if it doesn't work.
+        you should be good to go. If it doesn't work, use the <Link
+            href="/connect-with-20-pin-cable/">20-pin cable</Link
+        > behind the display.
     </p>
 
-    <ImageText src="/Images/usb-votol-cable.jpg" alt="Programming cable">
-        <h4>Votol EM200-2SP Programming Cable</h4>
+    <h2 id="adapter">Choose an Adapter</h2>
+
+    <ImageText
+        src="/Images/bluetooth-adapter-parts.webp"
+        alt="The two parts of the Revvia CAN Bridge: the white AtomS3-Lite and the gray CAN base"
+    >
+        <h4 id="can-bridge">Recommended: Revvia CAN Bridge</h4>
+        <p>
+            Two small parts that snap together, for about $15 to $19. It works
+            with <Link href="/revvia/">Revvia</Link> in the browser, over USB and <Link
+                href="/connect-via-bluetooth/">Bluetooth</Link
+            >, on a computer or an Android phone. Its website shows <Link
+                href={`${bridge}build.html`}
+                >which parts to get, and how to install its firmware</Link
+            >.
+        </p>
+    </ImageText>
+
+    <ImageText src="/Images/usb-votol-cable.jpg" alt="Votol's blue adapter">
+        <h4 id="blue-adapter">Votol's Blue Adapter</h4>
+        <p>
+            Also called the EM200-2SP <Link href="/programming-cable/"
+                >programming cable</Link
+            >. Take this one for Votol's <Link href="/windows-software/"
+                >Windows software</Link
+            >, which doesn't work with the CAN Bridge. In Revvia, you also need it
+            to <Link href="/problems/#locked-settings">unlock the settings</Link>,
+            and for now to turn the motor or upload firmware.
+        </p>
         <p>
             <Link href="https://www.amazon.com/s?k=usb+votol+em+200"
                 >Amazon</Link
@@ -47,11 +75,11 @@ const description =
             >, and <Link href="https://www.ebay.com/sch/i.html?_nkw=usb+votol"
                 >eBay</Link
             > have these. Make sure to find ones that are blue with a black band.
-            Ones without a black band are the wrong version. <Link
-                href="/programming-cable/">Learn more</Link
-            > about this item.
+            Ones without a black band are the wrong version.
         </p>
     </ImageText>
+
+    <h2 id="cable">Cut a USB Cable</h2>
 
     <ImageText src="/Images/cheap-usb-cable.jpg" alt="USB cable">
         <h4>A Random USB Data Cable</h4>
@@ -88,18 +116,74 @@ const description =
 
     <UsbWireColors />
 
-    <h2>Connect the Wires</h2>
+    <h2 id="wires">Connect the Wires</h2>
+
+    <p>Only the two data wires go to the adapter, whichever one you use:</p>
+
+    <ul>
+        <li>Pin 2 (white) Data - → <b>L</b></li>
+        <li>Pin 3 (green or blue) Data + → <b>H</b></li>
+        <li>
+            Pin 1 (red) +5 V and pin 4 (black or brown) GND → unused. Tape each
+            of them off, so that they can't touch anything.
+        </li>
+    </ul>
+
+    <p>
+        Label the finished cable "Metacycle only". Never plug its USB-A end into
+        a computer or a charger.
+    </p>
+
+    <h3 id="connect-can-bridge">With the Revvia CAN Bridge</h3>
+
+    <ImageText
+        src="/Images/bluetooth-adapter-usual-colors-wired.webp"
+        alt="The CAN Bridge with the green wire in terminal H and the white wire in terminal L"
+    >
+        <p>
+            Green is in H and white is in L. Go by the letters, not by the colors
+            on the label. The red and black wires still need tape here.
+        </p>
+    </ImageText>
+
+    <ol>
+        <li>
+            <Link href={`${bridge}build.html`}
+                >Install the firmware and snap the parts together</Link
+            >.
+        </li>
+        <li>Put the two wires into L and H, and tighten the screws.</li>
+        <li>
+            With the Metacycle off, plug the cut cable into its USB port. Connect
+            the adapter's USB-C port to your computer or phone with a second,
+            uncut data cable.
+        </li>
+        <li>
+            Turn the Metacycle on, and open <Link
+                href="https://revvia.github.io/">Revvia</Link
+            > in Chrome or Edge on a computer, or in Chrome on Android.
+        </li>
+        <li>
+            Press "USB Adapter" and choose "Revvia CAN Bridge". Revvia then reads
+            the settings. Nothing has to be paired.
+        </li>
+    </ol>
+
+    <p>
+        <b>To use it without a computer cable,</b> leave the red and black wires
+        whole. They then power the adapter from the Metacycle, and you connect <Link
+            href="/connect-via-bluetooth/">via Bluetooth</Link
+        >. That version works over USB, too: take its own USB-C plug out, cover the
+        plug with tape because it has 5 V, and connect the computer there instead.
+    </p>
+
+    <h3 id="connect-blue-adapter">With the Blue Adapter</h3>
 
     <YouTubeText
         code="P2KBf87zcsk"
         title="USB Wired Connector Update"
     >
-        <ul>
-            <li>Pin 1 (red) +5 V → Unused - keep it isolated</li>
-            <li>Pin 2 (white) Data - → L (left center, pin 4)</li>
-            <li>Pin 3 (green or blue) Data + → H (middle, pin 3)</li>
-            <li>Pin 4 (black or brown) GND → Unused - keep it isolated</li>
-        </ul>
+        <p>On this adapter, L is left of the center (pin 4), and H is in the middle (pin 3).</p>
     </YouTubeText>
 
     <ImageText
@@ -118,16 +202,11 @@ const description =
         alt="Programming cable connected to Metacycle"
     >
         <p>
-            Once this has been created, you can use software to <Link
-                href="/programming/">program the controller</Link
-            >.
-        </p>
-        <p>
-            For a first test of the cable, you can read the settings with <Link
-                href="https://revvia.github.io/"
-                >Revvia</Link
-            > in Chrome or Edge on a computer, or in Chrome on Android. Reading
-            doesn't change anything in the controller.
+            Now you can use <Link href="/revvia/#first-steps">Revvia</Link> or the <Link
+                href="/windows-software/">Windows software</Link
+            > to <Link href="/programming/">program the controller</Link>. For a
+            first test of the cable, just read the settings. That doesn't change
+            anything in the controller.
         </p>
     </ImageText>
 </DefaultLayout>

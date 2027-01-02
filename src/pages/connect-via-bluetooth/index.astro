@@ -10,12 +10,12 @@ import UsbWireColors from '@/components/UsbWireColors.astro';
 
 const atom = 'https://docs.m5stack.com/en/core/AtomS3%20Lite';
 const base = 'https://docs.m5stack.com/en/atom/Atomic%20CAN%20Base';
-const firmware = 'https://github.com/Revvia/can-bridge';
+const website = 'https://revvia.github.io/can-bridge/';
 const installer = 'https://revvia.github.io/adapter';
 const capture = 'https://revvia.github.io/capture';
 const connection = 'https://revvia.github.io/';
 const description =
-    'Build a Bluetooth adapter for the Metacycle from two small parts and a USB cable, without soldering. It reads and changes the settings of the controller, and records the CAN bus.';
+    'Build the Revvia CAN Bridge, a Bluetooth adapter for the Metacycle, from two small parts and a USB cable, without soldering. It reads and changes the settings of the controller, and records the CAN bus.';
 ---
 
 <DefaultLayout
@@ -26,8 +26,8 @@ const description =
     backgroundImage="/Heading Backgrounds/programming-usb.png"
 >
     <p>
-        This Bluetooth adapter plugs into the Metacycle's USB port. It is made
-        of two small parts that snap together and one USB cable. You cut two
+        The <Link href={website}>Revvia CAN Bridge</Link> is a Bluetooth adapter
+        that plugs into the Metacycle's USB port. It is made of two small parts that snap together and one USB cable. You cut two
         thin wires and fasten them with two screws.{' '}
         <b>Nothing gets soldered.</b>
     </p>
@@ -43,8 +43,9 @@ const description =
                 It works with <Link href="/revvia/">Revvia</Link>.
             </b>{' '}
             The adapter reads and changes the controller's settings, and records
-            the messages on the <Link href="/protocol/">CAN bus</Link>. Changing
-            settings with it is new, and was tried on one Metacycle so far. See{' '}
+            the messages on the <Link href="/protocol/">CAN bus</Link>. It also
+            works{' '}
+            <Link href="/connect-through-usb-port/#can-bridge">over USB</Link>. See{' '}
             <a href="#status">what was tested</a>.
         </p>
     </Notice>
@@ -150,9 +151,9 @@ const description =
     </p>
 
     <p>
-        The firmware is open source. Its{' '}
-        <Link href={firmware}>project page</Link> has the technical details, and
-        explains how to use the adapter with other vehicles and programs.
+        The firmware is open source. Its <Link href={website}>website</Link>{' '}
+        has the technical details, and explains how to use the adapter with
+        other vehicles and programs.
     </p>
 
     <h2 id="build">Build It</h2>
@@ -423,8 +424,7 @@ const description =
 
     <p>
         You need Chrome on an Android phone, or Chrome or Edge on a computer
-        with Bluetooth. iPhones and iPads don't work. So far, we haven't tried
-        pairing with Android, Windows or macOS.
+        with Bluetooth. iPhones and iPads don't work.
     </p>
 
     <ol>
@@ -519,8 +519,7 @@ const description =
         </li>
         <li>
             Change one setting, write it, and follow the steps that Revvia
-            shows. It compares the settings after a restart. If the adapter
-            doesn't restart the controller, turn the Metacycle off and on.
+            shows. It restarts the controller and compares the settings.
         </li>
     </ol>
 
@@ -547,19 +546,23 @@ const description =
             same Metacycle, it read the same settings as the blue programming
             cable, except for the few that it can't read, such as the model.
             Then one setting, the soft start level, was changed and set back. No
-            other setting changed.
+            other setting changed. This worked again on January 1, 2027, over
+            Bluetooth and{' '}
+            <Link href="/connect-through-usb-port/#can-bridge">USB</Link>.
         </li>
         <li>
-            <b>Not tested yet:</b> changing other settings, live data, riding
-            with it, other Metacycles, and pairing with Android, Windows and
-            macOS. It also isn't confirmed that the adapter can restart a real
-            controller.
+            <b>Live data, restarting the controller and Android phones work,</b>{' '}
+            too.
         </li>
         <li>
-            <b>Not possible:</b> remote control and firmware updates of the
-            controller. Use the{' '}
-            <Link href="/connect-through-usb-port/">USB programming cable</Link>{' '}
-            for those.
+            <b>Not tried yet:</b> Windows, macOS, other Metacycles, and riding
+            with it.
+        </li>
+        <li>
+            <b>Not in Revvia yet:</b> turning the motor and uploading firmware
+            to the controller with this adapter. Both are planned. Until then,
+            they work with the{' '}
+            <Link href="/programming-cable/">blue adapter</Link>.
         </li>
     </ul>
 

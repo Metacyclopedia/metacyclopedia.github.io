@@ -132,6 +132,10 @@ component(
                 children: [
                     { href: '/metahack/', text: 'MetaHack' },
                     { href: '/programming-cable/', text: 'Programming Cable' },
+                    {
+                        href: '/connect-through-usb-port/#can-bridge',
+                        text: 'Revvia CAN Bridge',
+                    },
                 ],
             },
             { href: '/limp-home/', text: 'Limp Home' },

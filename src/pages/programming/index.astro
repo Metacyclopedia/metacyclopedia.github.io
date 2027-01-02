@@ -42,13 +42,21 @@ const description =
     </ol>
 
     <p>
-        The most common approach involves making a cable that <Link
-            href="/connect-through-usb-port/">plugs into the USB port</Link
-        > in the storage compartment, or cable that connects to the <a
-            href="/connect-with-20-pin-cable/">20-pin cable</a
-        > that attaches to the display. With either of these approaches, you will
-        use the <Link href="/windows-software/">Windows software</Link> to configure
-        the controller. There is also <Link href="/software/"
+        <b>We recommend the <Link href="/connect-through-usb-port/#can-bridge"
+                >Revvia CAN Bridge</Link
+            ></b>, which you put together without soldering. It plugs into the USB port
+        in the storage compartment, and connects to a computer or an Android phone
+        through USB or <Link href="/connect-via-bluetooth/">Bluetooth</Link>. You
+        change the settings with <Link href="#revvia">Revvia</Link>, in the browser.
+    </p>
+
+    <p>
+        For Votol's <Link href="/windows-software/">Windows software</Link>, you
+        need Votol's blue <Link href="/programming-cable/">programming cable</Link>
+        instead. It connects to <Link href="/connect-through-usb-port/"
+            >the same USB port</Link
+        >, or to the <Link href="/connect-with-20-pin-cable/">20-pin cable</Link> that
+        attaches to the display. There is also <Link href="/software/"
             >software for other systems</Link
         >.
     </p>
@@ -60,11 +68,7 @@ const description =
         > that uses a <Link href="/connect-via-bluetooth/#votol-adapter"
             >Bluetooth adapter</Link
         >. That adapter only speaks serial, not CAN bus, so it doesn't work with
-        the Metacycle's USB port. There is a <Link href="/connect-via-bluetooth/"
-            >homemade Bluetooth adapter</Link
-        > that fits this port and needs no soldering. It reads and changes the settings
-        with <Link href="#revvia">Revvia</Link>. That is new, and was tried on one
-        Metacycle so far.
+        the Metacycle's USB port.
     </p>
 
     <p>
@@ -105,12 +109,11 @@ const description =
             file.
         </li>
         <li>
-            <b>Adapter:</b> For the Metacycle, use the blue <Link
-                href="/programming-cable/">programming cable</Link
-            > with the black band, or the <Link href="/connect-via-bluetooth/"
-                >homemade Bluetooth adapter</Link
-            >. For the cable, a phone with USB-C also needs a USB-C to USB-A (OTG)
-            adapter. The usual Votol Bluetooth adapter only works with controllers
+            <b>Adapter:</b> For the Metacycle, use the <Link
+                href="/connect-through-usb-port/#can-bridge">Revvia CAN Bridge</Link
+            >, or the blue <Link href="/programming-cable/">programming cable</Link
+            > with the black band. For the blue one, a phone with USB-C also needs a
+            USB-C to USB-A (OTG) adapter. The usual Votol Bluetooth adapter only works with controllers
             where you can reach the serial connector, <Link
                 href="/connect-via-bluetooth/#votol-adapter"
                 >not on the Metacycle's USB port</Link

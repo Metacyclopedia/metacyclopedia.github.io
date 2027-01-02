@@ -50,7 +50,7 @@ const screenshots = '/Screenshots - Revvia';
         <li>
             <b>Unlocking:</b> helps when the controller <Link
                 href="/problems/#locked-settings">keeps no settings</Link
-            >, the "read-only busbar".
+            >, the "read-only busbar". This needs the blue programming cable.
         </li>
         <li>
             <b>Settings files:</b> opens and saves the <code>.ini</code> files of
@@ -63,14 +63,14 @@ const screenshots = '/Screenshots - Revvia';
         </li>
         <li>
             <b>Motor test:</b> turns the motor from the browser, with the driven
-            wheel off the ground. This works with the cable, not with the
-            homemade Bluetooth adapter.
+            wheel off the ground. For now, this needs the blue programming
+            cable.
         </li>
         <li>
             <b>CAN bus recording:</b> the Capture page records messages with a <Link
                 href="/protocol/recording/">separate adapter</Link
-            >, such as the <Link href="/connect-via-bluetooth/"
-                >homemade Bluetooth adapter</Link
+            >, such as the <Link href="/connect-through-usb-port/#can-bridge"
+                >Revvia CAN Bridge</Link
             >.
         </li>
         <li>
@@ -104,11 +104,11 @@ const screenshots = '/Screenshots - Revvia';
             Android. iPhones and iPads can only open settings files.
         </li>
         <li>
-            <b>Adapter:</b> the blue <Link href="/programming-cable/"
-                >programming cable</Link
-            > for the Metacycle, or the <Link href="/connect-via-bluetooth/"
-                >homemade Bluetooth adapter</Link
-            >. For the cable, a phone with USB-C also needs a USB-C to USB-A (OTG)
+            <b>Adapter:</b> for the Metacycle, we recommend the <Link
+                href="/connect-through-usb-port/#can-bridge">Revvia CAN Bridge</Link
+            >, over USB or <Link href="/connect-via-bluetooth/">Bluetooth</Link>. The
+            blue <Link href="/programming-cable/">programming cable</Link> works, too.
+            For that one, a phone with USB-C also needs a USB-C to USB-A (OTG)
             adapter.
         </li>
         <li>
@@ -124,8 +124,9 @@ const screenshots = '/Screenshots - Revvia';
 
     <ol>
         <li>
-            With the Metacycle off, plug in the programming cable. Then turn the
-            Metacycle on.
+            With the Metacycle off, <Link href="/connect-through-usb-port/"
+                >connect the adapter</Link
+            > to it and to your computer or phone. Then turn the Metacycle on.
         </li>
         <li>
             <Link href="https://revvia.github.io/">Open Revvia</Link>, press "USB
@@ -138,8 +139,8 @@ const screenshots = '/Screenshots - Revvia';
     </ol>
 
     <p>
-        For the homemade Bluetooth adapter, see <Link
-            href="/connect-via-bluetooth/#settings">its own steps</Link
+        For Bluetooth, see <Link href="/connect-via-bluetooth/#settings"
+            >its own steps</Link
         >.
     </p>
 
