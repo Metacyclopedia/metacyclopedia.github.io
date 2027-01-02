@@ -55,6 +55,13 @@ const description =
         The red lights around the screen show the speed. More of them light up
         as you go faster.
     </p>
+    <p id="battery-bars">
+        The battery gauge has 10 bars, one for each started 10%: one Metacycle
+        showed 6 bars at 60% and 7 bars at 61%. The bottom one is red
+        and easy to miss. The display gets this number from the <Link
+            href="/battery/">battery</Link
+        > over the CAN bus, and doesn't calculate it from the voltage.
+    </p>
     <ul>
         <li>
             <Link href="/Downloads/SiAECOSYS DKD Display User Manual.pdf"
@@ -120,8 +127,8 @@ const description =
     </YouTubeText>
 
     <p>
-        Enter programming mode by holding the left button. Enter the code by
-        tapping the left button to increment the blinking number and the right
+        Enter programming mode by holding the left button for about 10 seconds.
+        Enter the code by tapping the left button to increment the blinking number and the right
         button to move one digit right. Long press the right button to exit.
         When you enter programming mode, the screen shows "CC". At this point,
         enter one of these codes to configure the associated setting.
@@ -132,27 +139,29 @@ const description =
         <li>256: Select 2 speed gear (-2) or normal 3 speed gear (-0).</li>
         <li>372: Reset odometer. This is limited to three times.</li>
         <li>
-            856: Select 60v/72v/96v/48v to automatically configure the battery
-            bar on the display.
+            856: Select 60v/72v/96v/48v for the battery bar. This is for
+            batteries that don't report their charge over CAN bus. The
+            Metacycle's does.
         </li>
         <li>879: Set the fixed voltage calibration to 60v/72v/96v/48v.</li>
-        <li>
-            824: "Self input voltage calibration" (perhaps it enables the
-            auto-detection of the voltage range for the battery bar).
-        </li>
+        <li>824: "Self input voltage calibration".</li>
+        <li>919: Set the voltages for a full and an empty battery.</li>
         <li>974: Switch between KPH and MPH on display.</li>
         <li>928: Turn on/off the D/N/R indicator light.</li>
     </ul>
 
     <p>
-        If you want your Metacycle to still operate, only change the
-        circumference to 1675 and leave the pole pairs and offset alone.
+        For an accurate speed, change only the circumference, to 1675, and leave
+        the pole pairs and offset alone.
     </p>
 
     <p>
         The above codes were found in this <Link
             href="/Downloads/DKD Programming Codes.pdf"
             >DKD Programming Codes</Link
-        > document.
+        > document and the <Link
+            href="/Downloads/061 DKD adjustable speedometer user manual 20210429.pdf"
+            >DKD Adjustable Speedometer User Manual</Link
+        >.
     </p>
 </DefaultLayout>

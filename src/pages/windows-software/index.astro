@@ -59,8 +59,7 @@ const description =
     <p>
         <Link href="/revvia/">Revvia</Link> also shows live data, and reads and
         changes the settings, in Chrome or Edge on a
-        computer, or in Chrome on Android. Its writing is new and was only
-        tried on one Metacycle. There is also <Link
+        computer, or in Chrome on Android. There is also <Link
             href="/software/">software for other systems</Link
         >.
     </p>
@@ -242,10 +241,9 @@ const description =
     </p>
 
     <p>
-        <b>Undervoltage (V):</b> When the battery's volts drops below this threshold,
-        the BMS will not output power. This is where the battery's BMS will turn off.
-        Riding beyond this is not possible. Battery life can be shortened and controller
-        damage could occur in severe cases.
+        <b>Undervoltage (V):</b> When the battery's voltage drops below this threshold,
+        the controller stops the motor. If it is set too low, the battery's own
+        protection (BMS) turns off first, which can damage the controller.
     </p>
 
     <p>
@@ -264,17 +262,14 @@ const description =
         <b>Busbar current (A):</b> How much current can travel through the controller.
         The stock controller is rated at 200 A but is set to 120 A. 72 V (battery
         voltage) times 120 A (busbar current) = 8,640 W = 8.64 kW. The motor is rated
-        for 8 kW nominal, 14.5 kW peak. Other software calls this "Regenerative (A)"
-        indicating that this value is the maximum amount of current that can flow
-        back through the controller to the battery and the value here should indicate
-        the maximum charge rate of the battery. It seems as though this may be used
-        for both directions if the controller <Link
-            href="/Downloads/Votol Controller Debugging Manual.pdf"
-            >Debugging Manual</Link
-        > and <Link
-            href="/Downloads/Controller-programming-manual---20221125(1).pdf"
-            >Programming Manual</Link
-        > can both be trusted.
+        for 8 kW nominal, 14.5 kW peak. EM_V3-50 calls this "Regenerative", and
+        that fits firmware 94 better: there it limits the current that flows back
+        into the battery while braking. <b>Never set it higher than the battery can take
+        back.</b> It only limits driving after the time for
+        sport mode is over. A Metacycle with 120 A here, and 250 A for sport mode,
+        took up to 223 A from the battery for a short time. See <Link
+            href="https://revvia.github.io/docs/en/settings/#byte-7">this setting</Link
+        > in Revvia's documentation.
     </p>
 
     <p>
@@ -350,8 +345,10 @@ const description =
     <FeaturedImage src="/Screenshots - EM V3-40/Page 2.png" alt="Page 2" />
 
     <p>
-        <b>Current-limiting (A):</b> Maximum battery current in sport mode. In Chinese,
-        this group is the sport mode settings (运动模式设置).
+        <b>Current-limiting (A):</b> Maximum battery current. In Chinese, this group
+        is the sport mode settings (运动模式设置), but in firmware 94 it <Link
+            href="https://revvia.github.io/docs/en/settings/#byte-17">counts for all gears</Link
+        >: High and Sport get all of it, Low and Mid a share.
     </p>
 
     <p>
@@ -397,17 +394,18 @@ const description =
 
     <p>
         <b>HDC lowest speed:</b> Maximum RPM of the motor; the minimum rotation speed
-        at which Hill Descent Control kicks in.
+        at which Hill Descent Control kicks in. All <Link
+            href="https://revvia.github.io/docs/en/settings/#speed-limits">speed limits</Link
+        > on this page only work while HDC is enabled.
     </p>
 
     <p>
-        <b>Speed limited enable:</b> Limit the maximum speed. If enabled, limits the
-        vehicle to 25 km/h (15.5 mph).
+        <b>Speed limited enable:</b> Limit the maximum speed to the ratio below.
     </p>
 
     <p>
-        <b>Speed ratio (%):</b> Unknown how this figures into limiting speed. PB4
-        port should be set to speed limiting in port settings.
+        <b>Speed ratio (%):</b> The limited speed, as a share of the maximum RPM
+        ("HDC lowest speed"). With the stock settings, it is 37% × 1200 RPM = 444 RPM.
     </p>
 
     <p>
@@ -418,8 +416,8 @@ const description =
     </p>
 
     <p>
-        <b>Low (%), Mid (%):</b> The left side is the maximum rotational speed before
-        HDC is enabled. For Mid using the default settings, it is 75% × 1200 RPM =
+        <b>Low (%), Mid (%):</b> The left side is the maximum rotational speed, as a share
+        of "HDC lowest speed". For Mid using the default settings, it is 75% × 1200 RPM =
         900 RPM. The right side is the maximum amperage allowed. For Mid using the
         default settings it is 68% × 220 A = 149.6 A.
     </p>
@@ -540,7 +538,7 @@ const description =
     <p>
         <b>Low brake:</b> The Chinese label is "low brake enable" (低刹使能). A low brake
         is a brake switch that connects to ground. Alternate software labels this
-        as "Motor noise reduction" and indicates that Page 1's Flux-weakening compensation
+        as "Motor noise reduction" and indicates that Page 2's Flux-weakening compensation
         value needs to be increased by 25 or the motor will overrun at high speed.
     </p>
 
@@ -571,8 +569,7 @@ const description =
 
     <p>
         <b>Current:</b> ("Switch" disabled on debug panel) The battery is discharging
-        at this rate in amps. The manual indicates this is the bus current value;
-        perhaps this is sent from the BMS.
+        at this rate in amps. The controller measures this itself.
     </p>
 
     <p>
@@ -597,7 +594,9 @@ const description =
 
     <p>
         <b>Fault Code:</b> 4-byte value, displayed as hex. Feeds into the fault display
-        flags, which are covered as a part of the serial protocol information.
+        flags. See <Link
+            href="https://revvia.github.io/docs/en/faults/">what each fault means</Link
+        >.
     </p>
 
     <p>
@@ -672,9 +671,9 @@ const description =
 
     <p><b>SWD:</b> Nothing.</p>
 
-    <p><b>PA11:</b> From manual: "single support / low brake."</p>
+    <p><b>PA11:</b> Side stand.</p>
 
-    <p><b>PB3:</b> Thermostat.</p>
+    <p><b>PB3:</b> Temperature sensor of the motor.</p>
 
     <p>
         <b>PD1:</b> Button to engage / disengage sport mode. It can also <Link
@@ -688,7 +687,7 @@ const description =
 
     <p><b>PA0:</b> Nothing.</p>
 
-    <p><b>PB9:</b> From manual: "high brake."</p>
+    <p><b>PB9:</b> Brake switch ("high brake", it gives a voltage).</p>
 
     <p><b>PB4:</b> From manual: "ISDN." Single wire for speedometer. The
         Metacycle's display doesn't use it; it uses CAN bus.</p>
@@ -701,7 +700,13 @@ const description =
 
     <p><b>PB5:</b> Nothing.</p>
 
-    <p><b>PD15 (empty):</b> Nothing.</p>
+    <p>
+        <b>PD15 (empty):</b> The pin does nothing, but its options <Link
+            href="https://revvia.github.io/docs/en/settings/ports/#options-without-a-pin">change
+            how the motor
+            brakes and pulls</Link
+        >. Leave it as it is.
+    </p>
 
     <h2>Debug Panel</h2>
 
@@ -810,8 +815,10 @@ const description =
     />
 
     <p>
-        <b>Brand:</b> This drop-down list has several options, though it is unknown
-        what effect the different values have when programming the controller.
+        <b>Brand:</b> Leave it as it is. <b>Never write with "??-12" (number 15):</b>
+        the controller then <Link href="/problems/#locked-settings"
+            >keeps no settings</Link
+        >.
     </p>
 
     <h4>Page 3</h4>
@@ -834,13 +841,19 @@ const description =
 
     <p>
         <b>Max temperature:</b> The motor stops at this temperature and will need to
-        cool (to over-temperature setting) before starting again.
+        cool (to over-temperature setting) before starting again. This is from the
+        manual. Firmware 94 already <Link
+            href="https://revvia.github.io/docs/en/settings/#byte-37">stops the motor at
+            "Over-temperature"</Link
+        >, and starts it again 2° C below.
     </p>
 
     <p>
         <b>T.C.1:</b> Controller temperature protection. Limit power output when the
         controller reaches this threshold. Shut down when the temperature reaches
-        20° C above this value.
+        20° C above this value, or 23 to 25° C in firmware 94. What T.C.1 to T.C.3 do <Link
+            href="https://revvia.github.io/docs/en/settings/#tc">depends on the firmware</Link
+        >.
     </p>
 
     <p>
@@ -852,7 +865,8 @@ const description =
 
     <p>
         <b>T.C.3:</b> Display speed adjustment. GPS / Speedometer × 64 × 256. Adjust
-        in multiples of 256.
+        in multiples of 256. It changes nothing with many kinds of firmware. The
+        Metacycle's display has its own setting for the size of the wheel.
     </p>
 
     <h4>Debug Panel</h4>
@@ -873,8 +887,13 @@ const description =
     <p><b>Reset:</b> Restarts the controller to use newly saved settings.</p>
 
     <p>
-        <b>CAN:</b> Adjusts CAN debugging line baud rate and ID. Controls the debug
-        line restart. Shows a bunch more radio options and an extra button.
+        <b>CAN:</b> Adjusts the baud rate and ID of the blue adapter, and restarts it.
+        Shows a bunch more radio options and an extra button. Don't change them: the
+        adapter <Link
+            href="https://revvia.github.io/docs/en/adapters/blue/#channels"
+            >remembers its ID</Link
+        > and then no longer reaches the controller. If that happened, connect with Revvia,
+        which sets the adapter back.
     </p>
 
     <FeaturedImage

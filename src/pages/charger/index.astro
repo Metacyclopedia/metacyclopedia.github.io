@@ -21,13 +21,15 @@ const description =
         The stock battery charger for the Metacycle is able to fully charge the
         4 kWh battery in about 5 hours. It accepts both 120 VAC (US) and 240 VAC
         (EU) and outputs 18 A 84 VDC. It comes with both a NEMA 5/15 (US) and
-        Type C / Eurostyle (EU) plug.
+        Type C / Eurostyle (EU) plug. On one Metacycle that was a little over
+        half full, it added 1% about every 2 minutes.
     </p>
 
     <p>
-        The stock charger uses <Link href="/protocol/">CAN bus</Link> to properly charge
-        the 72 V battery, though it doesn't appear to be required. If building an
-        aftermarket battery charger, the connector on the Metacycle is a Chogori.
+        The stock charger sends messages over the <Link href="/protocol/">CAN bus</Link
+        >, but it also charges the 72 V battery when that communication fails. If
+        building an aftermarket battery charger, the connector on the Metacycle is a
+        Chogori.
     </p>
 
     <p>
@@ -60,6 +62,8 @@ const description =
         <h4>Charging Procedure</h4>
 
         <ol>
+            <li>Turn the Metacycle off.</li>
+
             <li>
                 If charging the battery directly (out of the Metacycle), attach
                 the adapter cord to the battery.

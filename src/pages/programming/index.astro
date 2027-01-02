@@ -26,15 +26,13 @@ const description =
     <ol>
         <li>
             <b>Hardware:</b> You'll need an adapter to interface with the controller
-            on the bike. The communication protocol here is <Link
-                href="/protocol/">CAN bus to the bike and a serial protocol</Link
-            > to the software.
+            on the bike. It connects the bike's <Link
+                href="/protocol/">CAN bus</Link
+            > to your computer or phone.
         </li>
         <li>
             <b>Software:</b> This presents a friendly interface to the various parameters
-            and communicates to the adapter with a <Link
-                href="/protocol/">serial protocol</Link
-            >.
+            and talks to the controller through the adapter.
         </li>
         <li>
             <b>Testing:</b> You change settings and see how the bike performs.
@@ -72,9 +70,8 @@ const description =
     </p>
 
     <p>
-        Lastly, there's <Link href="/metahack/">MetaHack</Link>, a USB device
-        that connects through a custom Bluetooth adapter to an app that runs on
-        either Android or iOS.
+        Lastly, there's <Link href="/metahack/">MetaHack</Link>, a Bluetooth adapter for
+        the USB port, with its own app for Android and iOS.
     </p>
 
     <h2 id="revvia">Using a Browser</h2>
@@ -87,26 +84,19 @@ const description =
         >.
     </p>
 
-    <p>
-        <b>Writing settings is new.</b> On December 28, 2026, two
-        settings were changed on a real Metacycle and set back, and each change
-        was still there after a restart. On December 31, a few more were changed,
-        such as the <Link href="/limp-home/">limp home button</Link>. Other
-        vehicles weren't tried. The <Link href="/windows-software/"
-            >Windows software</Link
-        > is the other way.
-    </p>
-
     <ul>
         <li>
-            <b>What it does:</b> It reads the settings of the controller and explains
-            every one. It shows live data with graphs, and records rides with GPS.
+            <b>What it does:</b> It reads and changes the settings of the controller, and
+            explains every one. It shows live data with graphs, and records rides with
+            GPS.
             It also opens and saves the <code>.ini</code> files of the Windows software.
         </li>
         <li>
             <b>Browser:</b> Use Chrome or Edge on a computer, or Chrome on Android.
-            iPhones and iPads can't connect to a controller, but can open a settings
-            file.
+            iPhones and iPads can open settings files. For Bluetooth, you can try <Link
+                href="https://revvia.github.io/docs/en/guides/connecting/#iphones-and-ipads">an
+                extra app</Link
+            >.
         </li>
         <li>
             <b>Adapter:</b> For the Metacycle, use the <Link
@@ -149,7 +139,10 @@ const description =
         beyond 250 A <Link
             href="https://www.facebook.com/groups/905762400660923/posts/1314449579792201/"
             >will not work</Link
-        > because the controller is also limited internally. This may be contradicted
+        > because the controller is also limited internally. It can have <Link
+            href="https://revvia.github.io/docs/en/settings/locked/#hidden-limits">hidden
+            limits</Link
+        >. This may be contradicted
         by other users' experiences and the manufacturer's own "600 A peak" rating.
         Either way, running at 250 A for a long time <Link
             href="https://electrek.co/2024/05/12/failed-sondors-metacycle-motorcycle-was-never-street-legal-reveals-employee/"
@@ -219,8 +212,7 @@ const description =
     <p>
         <b>These settings are used with <Link href="https://revvia.github.io/docs/en/firmware/versions/"
             >firmware</Link
-        > 94.</b> We haven't tried the new button with the firmware that a Metacycle
-        came with.
+        > 94.</b>
     </p>
 
     <p>
@@ -324,8 +316,8 @@ const description =
 
     <Notice>
         <p>
-            <b>Only tried with the rear wheel in the air, on one Metacycle with
-            firmware 94.</b> Try it that way first. Other versions may differ.
+            <b>Try it with the rear wheel in the air first.</b> That is how it was
+            tested, with firmware 94. Other versions may differ.
         </p>
         <p>
             <b>Don't hold the button while slowing down.</b> Below about 5 mph, it
@@ -359,7 +351,8 @@ const description =
         </li>
         <li>
             To end it, brake or open the throttle a little. If you then close the
-            throttle, the motor may brake. Pressing the button again should end it too. It can also end by itself, for example on a steep hill.
+            throttle, the motor may brake. Pressing the button again should end it too. It can
+            also end by itself, for example on a steep hill.
         </li>
         <li>
             To use it again after braking, you may need to press twice. The first
@@ -396,8 +389,14 @@ const description =
 
     <ul>
         <li>
-            <b>Recorded on December 31, 2026, wheel in the air:</b> the same function
-            on the sport button, with the reverse button turned off. Holding it gave
+            <b>Recorded on December 31, 2026, with the plain "Cruise control button" on
+            the sport button, wheel in the air:</b> the brake, the throttle and the
+            button each ended cruise control. After the brake or the throttle, it
+            took two presses to start it again.
+        </li>
+        <li>
+            <b>Recorded later that day, wheel in the air, with "Cruise control
+            and limp home"</b> on the sport button and the reverse button turned off. Holding it gave
             reverse, and letting go gave forward. Cruise control kept the speed twice,
             for 14 and 8 seconds, and the brake ended it both times.
         </li>
@@ -407,7 +406,7 @@ const description =
             mph, for roughly 15 seconds each. Turning the throttle ended it the first
             time. The video doesn't show what ended it the second time. With a steady
             throttle, the speed in reverse went up and down between almost 0 and 5 mph.
-            We don't know why, or whether it does that on the road.
+            The reason is unknown.
         </li>
         <li>
             <b>Seen on January 1, 2027, wheel in the air,</b> with these settings and the
@@ -418,9 +417,9 @@ const description =
         </li>
         <li>
             <b>Read from the controller's program:</b> the speed of about 5 mph, what
-            happens with an open throttle, the other ways to end cruise control, the
-            second press after braking, and for limp home, the two presses within about 3
-            seconds, and what happens while rolling forward.
+            happens with an open throttle, that a second press ends cruise control, that it
+            can end by itself, and for limp home, the two presses within about 3 seconds,
+            and what happens while rolling forward.
         </li>
     </ul>
 </DefaultLayout>

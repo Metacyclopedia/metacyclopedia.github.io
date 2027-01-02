@@ -22,13 +22,18 @@ const description =
         pack. SiAECOSYS advertises it as a 100 A continuous, 250 A peak draw.
         Internally, there is a 300 A fuse. The BMS uses <Link href="/protocol/"
             >CAN bus</Link
-        > communication. Little is known about its messages, see <Link
-            href="https://revvia.github.io/docs/en/can-messages/battery/">what was seen so far</Link
+        > communication. It reports its charge in percent, which the <Link
+            href="/display-unit/#battery-bars">display</Link
+        > shows. See <Link
+            href="https://revvia.github.io/docs/en/can-messages/battery/">all its messages</Link
         >.
     </p>
 
     <p>
-        It is believed that the battery is built by Greenway. See this <Link
+        An owner <Link
+            href="https://www.reddit.com/r/metacycle/comments/ztytv7/metacycle_general_information_oem_parts_mods_etc/"
+            >reported</Link
+        > that Greenway builds the battery. See this <Link
             href="/Downloads/Farasis_Broschure-Produktubersicht_Web_Adresse_DE.pdf"
             >Farasis brochure</Link
         >.
@@ -41,8 +46,10 @@ const description =
 
     <ul>
         <li>
-            If storing for extended periods of time, disconnect the battery so
-            the Metacycle's alarm module doesn't overly drain it.
+            If storing for extended periods of time, charge the battery to about
+            60%, and disconnect it so the Metacycle's alarm module doesn't
+            overly drain it. Check it at least monthly, and charge it back up to
+            60% when it is below 30%.
         </li>
         <li>
             Do not charge the battery when it is cold. Lithium batteries can be

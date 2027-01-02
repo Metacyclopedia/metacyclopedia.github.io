@@ -40,7 +40,7 @@ const screenshots = '/Screenshots - Revvia';
     <ul>
         <li>
             <b>Live data:</b> motor speed, battery power, current, voltage, temperatures
-            and faults, with graphs.
+            and faults, with graphs. With the CAN Bridge, also the battery level.
         </li>
         <li>
             <b>Settings:</b> reads all of them, explains each one, and writes the
@@ -101,7 +101,10 @@ const screenshots = '/Screenshots - Revvia';
     <ul>
         <li>
             <b>Browser:</b> Chrome or Edge on Windows, macOS or Linux, or Chrome on
-            Android. iPhones and iPads can only open settings files.
+            Android. iPhones and iPads can open settings files. For Bluetooth, you can try <Link
+                href="https://revvia.github.io/docs/en/guides/connecting/#iphones-and-ipads">an
+                extra app</Link
+            >.
         </li>
         <li>
             <b>Adapter:</b> for the Metacycle, we recommend the <Link
@@ -149,7 +152,7 @@ const screenshots = '/Screenshots - Revvia';
         alt="Revvia's page for settings files, backups and live data"
     />
 
-    <h2>What Was Tested</h2>
+    <h2>What Works on the Metacycle</h2>
 
     <Notice>
         <p>
@@ -160,26 +163,23 @@ const screenshots = '/Screenshots - Revvia';
 
     <ul>
         <li>
-            <b>Writing is new.</b> On December 28, 2026, two settings were changed
-            on a real Metacycle and set back. Each change was still there after a
-            restart. On December 31, a few more were changed, such as the <Link
-                href="/limp-home/">limp home button</Link
-            >. Other vehicles weren't tried.
+            <b>Reading and changing settings,</b> with the blue adapter and with the
+            Revvia CAN Bridge, over USB and Bluetooth. The changes were still there
+            after a restart. The <Link href="/limp-home/">limp home button</Link> and
+            the <Link href="/programming/#reverse-button">cruise control button</Link
+            > were set up in this way.
         </li>
         <li>
-            <b>The Revvia CAN Bridge</b> changed a setting and set it back on December
-            31 and January 1, 2027, on the same vehicle, over USB and Bluetooth.
+            <b>Live data, restarting the controller, and Android phones.</b>
         </li>
         <li>
-            <b>Unlocking</b> worked on January 1, 2027, on the same vehicle, with the
-            programming cable.
+            <b>Recording the CAN bus</b> with the CAN Bridge.
         </li>
         <li>
-            <b>Turning the motor</b> worked on December 28, on the same vehicle, with
-            the wheel in the air.
+            <b>Unlocking,</b> with the programming cable.
         </li>
         <li>
-            <b>Not tried on a vehicle yet:</b> the throttle calibration.
+            <b>Turning the motor,</b> with the programming cable and the wheel in the air.
         </li>
     </ul>
 

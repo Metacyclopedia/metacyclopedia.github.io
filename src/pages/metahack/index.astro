@@ -39,7 +39,7 @@ const description = 'Tune your Metacycle with an app via Bluetooth';
     <p>
         This is much more than the basic <Link href="/connect-via-bluetooth/#votol-adapter"
             >Votol Bluetooth adapter</Link
-        >. It's a custom-built device that is powered by an Arduino. You can
+        >. It's a custom-built device based on an ESP32 chip. You can
         find schematics, case designs (OpenSCAD and STL), and additional
         information in the <Link
             href="https://github.com/virgilm/votol_tuner_hardware?tab=readme-ov-file"
@@ -52,9 +52,10 @@ const description = 'Tune your Metacycle with an app via Bluetooth';
     </p>
 
     <p>
-        The published software is also the best source about how settings travel
-        over CAN. What was learned from it is on the page about <Link
-            href="https://revvia.github.io/docs/en/protocol/read-and-write/#block">the settings</Link
+        The published software was an early source about how settings travel over
+        CAN. Recordings of a Metacycle have confirmed it since, see <Link
+            href="https://revvia.github.io/docs/en/protocol/read-and-write/#block"
+            >how the settings are sent</Link
         >.
     </p>
 </DefaultLayout>
