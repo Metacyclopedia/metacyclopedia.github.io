@@ -1,12 +1,11 @@
 ---
-import DataTable from '@/components/DataTable.astro';
 import DefaultLayout from '@/layouts/DefaultLayout.astro';
-import E from '@/components/Evidence.astro';
 import Link from '@/components/Link.astro';
 import Notice from '@/components/Notice.astro';
+import { docs } from '@/lib/moved';
 
 const description =
-    'How programs talk to the Votol controller of a Sondors Metacycle: serial messages, CAN bus messages, and the blue adapter that translates between them.';
+    'How programs talk to the Votol controller of a Sondors Metacycle: the serial protocol, the CAN bus protocol, and where both are documented.';
 ---
 
 <DefaultLayout
@@ -17,70 +16,103 @@ const description =
     urlFragment="protocol/"
 >
     <p>
-        The <Link href="/controller/">controller</Link>, the battery, the charger
-        and the display of a Metacycle talk over <b>CAN bus</b>, two wires that
-        they share (<Link href="https://en.wikipedia.org/wiki/CAN_bus"
-            >Wikipedia</Link
-        >). Programs such as EM_V3-40 speak a <b>serial protocol</b> instead. The
+        The <Link href="/controller/">controller</Link>, the battery, the
+        charger and the display of a Metacycle talk over <b>CAN bus</b>, two
+        wires that they share. Programs such as EM_V3-40 speak a{' '}
+        <b>serial protocol</b> instead. The{' '}
         <Link href="/programming-cable/">blue adapter</Link> between them
         translates.
     </p>
 
     <p>
-        These pages are for people who write software or connect a CAN adapter.
-        If you only want to change settings, read about <Link
-            href="/programming/">programming the controller</Link
-        >.
+        Both are explained in the <Link href={docs}>Revvia documentation</Link>,
+        together with how each fact is known. Other vehicles have Votol
+        controllers too, so it isn't only about the Metacycle.
     </p>
 
-    <h2 id="contents">Pages</h2>
+    <h2 id="contents">The Two Protocols</h2>
+
+    <ul>
+        <li id="serial-and-can">
+            <Link href={`${docs}protocol/serial/`}>
+                <b>Serial protocol</b>
+            </Link>
+            : between a program and the blue adapter, or a controller with a
+            serial connector
+        </li>
+        <li>
+            <Link href={`${docs}protocol/can/`}>
+                <b>CAN protocol</b>
+            </Link>
+            : the same commands on the two wires of the vehicle
+        </li>
+    </ul>
+
+    <h2>What They Carry</h2>
 
     <ul>
         <li>
-            <Link href="/protocol/commands/"><b>Commands</b></Link>: how messages
-            are built on serial and on CAN, live data (SHOW), RESET, CLERR and the
-            others
+            <Link href={`${docs}protocol/commands/`}>
+                <b>Commands</b>
+            </Link>
+            : every known command, and which ones are dangerous
         </li>
         <li>
-            <Link href="/protocol/settings/"><b>Settings</b></Link>: reading
-            (LDGET), writing (P), and what each byte means
+            <Link href={`${docs}protocol/live-data/`}>
+                <b>Live data</b>
+            </Link>
+            : voltage, current, speed and temperatures
         </li>
         <li>
-            <Link href="/protocol/faults/"><b>Faults</b></Link>: the fault bits of
-            the live data
+            <Link href={`${docs}settings/`}>
+                <b>Settings</b>
+            </Link>
+            : what each byte means, and{' '}
+            <Link href={`${docs}protocol/read-and-write/`}>
+                how to read and write them
+            </Link>
         </li>
         <li>
-            <Link href="/protocol/firmware/"><b>Firmware</b></Link>: how an update reaches the
-            controller
+            <Link href={`${docs}faults/`}>
+                <b>Faults</b>
+            </Link>
+            : the fault bits
         </li>
         <li>
-            <b>Only on CAN,</b> so not through the blue adapter:
-            <ul>
-                <li>
-                    <Link href="/protocol/can-messages/"
-                        ><b>All CAN Messages</b></Link
-                    >: every known ID, and which messages a device accepts
-                </li>
-                <li>
-                    <Link href="/protocol/controller/"><b>Controller</b></Link>:
-                    what it sends all the time
-                </li>
-                <li>
-                    <Link href="/protocol/battery/"><b>Battery and Charger</b></Link
-                    >: turning on, staying on, status, charging
-                </li>
-                <li>
-                    <Link href="/protocol/display/"><b>Display</b></Link>: odometer
-                    and speed
-                </li>
-            </ul>
+            <Link href={`${docs}can-messages/`}>
+                <b>CAN messages</b>
+            </Link>
+            : what the{' '}
+            <Link href={`${docs}can-messages/controller/`}>controller</Link>,
+            the{' '}
+            <Link href={`${docs}can-messages/battery/`}>
+                battery and the charger
+            </Link>
+            , and the <Link href={`${docs}can-messages/display/`}>display</Link>{' '}
+            send all the time
         </li>
         <li>
-            <Link href="/protocol/recording/"><b>Wiring and Recording</b></Link>:
-            the bus, the pins, CAN adapters, and how to record your own vehicle
+            <Link href={`${docs}firmware/`}>
+                <b>Firmware</b>
+            </Link>
+            : the known versions, and how an update works
         </li>
+    </ul>
+
+    <h2>More</h2>
+
+    <ul>
         <li>
-            <Link href="/protocol/sources/"><b>Open Questions and Sources</b></Link>
+            <Link href={`${docs}guides/recording/`}>Record the CAN bus</Link> of
+            your own vehicle
+        </li>
+        <li id="evidence">
+            <Link href={`${docs}how-we-know/`}>How we know it</Link>,{' '}
+            <Link href={`${docs}sources/`}>sources</Link> and{' '}
+            <Link href={`${docs}open-questions/`}>open questions</Link>
+        </li>
+        <li id="numbers">
+            <Link href={`${docs}protocol/`}>How numbers are written</Link>
         </li>
     </ul>
 
@@ -89,223 +121,21 @@ const description =
     <Notice>
         <ul>
             <li>
-                <b>The motor can turn</b> after remote control, a restart or a
-                changed setting. Park and lift the driven wheel first.
-            </li>
-            <li>
-                <b>The power can fail.</b> Never send anything while riding.
-            </li>
-            <li>
-                <b>A live data request changes the controller.</b> Never copy one.
-                Build it from the <Link href="/protocol/commands/#show-request"
-                    >calibration of your own controller</Link
-                >.
-            </li>
-            <li>
-                <b>Save all settings before you send anything but LDGET.</b> The controller doesn't
-                always check values: an EM-100 accepted 10.0 V as its
-                undervoltage. <E kind="recorded" on="EM-100" src="far" />
-            </li>
-            <li>
-                <b>Don't send</b> <Link href="/protocol/firmware/">BLOOD or CLERR</Link>, which
-                replace the firmware, or the <Link
-                    href="/protocol/commands/#others">other commands</Link
-                > whose effect isn't known.
-            </li>
-            <li>
-                <b>Never pretend to be the battery, the charger or the display.</b>
-                Two senders with the same ID destroy each other's frames, and what
-                the controller expects isn't known. <E kind="guess" />
+                <b>
+                    Read <Link href={`${docs}safety/`}>the dangers</Link> first
+                </b>
+                if you want to send anything. Some commands replace the
+                firmware, and others can turn the motor.
             </li>
             <li>
                 <b>The USB port of a Metacycle isn't USB.</b> It has CAN on the
                 data contacts. Never plug it into a computer.
             </li>
-            <li>
-                <b>Listening to a parked vehicle at 250 kbit/s is safe as far as we know,</b> with a <Link
-                    href="/protocol/recording/#adapters"
-                    >CAN adapter that is really silent</Link
-                >.
-            </li>
         </ul>
     </Notice>
 
     <p>
-        Other dangers are named at the command or the <Link
-            href="/protocol/settings/#dangers">setting</Link
-        > they belong to.
+        If you only want to change settings, read about{' '}
+        <Link href="/programming/">programming the controller</Link>.
     </p>
-
-    <h2 id="serial-and-can">The Adapter, Serial and CAN</h2>
-
-    <DataTable label="Comparison of commands and broadcasts">
-        <thead>
-            <tr>
-                <th scope="col">Topic</th>
-                <th scope="col">Commands</th>
-                <th scope="col">Broadcasts</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <th scope="row">Used for</th>
-                <td>Live data, reading and writing settings</td>
-                <td>Speed, voltage, temperatures and gear for other devices</td>
-            </tr>
-            <tr>
-                <th scope="row">Blue adapter</th>
-                <td>Translates them</td>
-                <td>
-                    Doesn't pass them on. They need a real CAN adapter
-                    <E kind="metacycle" />
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">CAN IDs</th>
-                <td>
-                    11 bits: <code>3ff</code> to the controller,
-                    <code>3fe</code> back
-                </td>
-                <td>29 bits, such as <code>100955A0</code></td>
-            </tr>
-            <tr>
-                <th scope="row">Sent</th>
-                <td>Only as an answer to a request</td>
-                <td>
-                    Always, every 50 ms on a Metacycle <E kind="metacycle" />, about
-                    every 60 ms on another vehicle
-                    <E kind="recorded" on="93 V bike" src="nak" />
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">16-bit numbers</th>
-                <td>
-                    High byte first on serial and in live data on CAN. <b>Settings on
-                    CAN: low byte first</b>
-                </td>
-                <td>Controller: low byte first. Fox R battery: high byte first</td>
-            </tr>
-        </tbody>
-    </DataTable>
-
-    <p>
-        Live data, reading and writing settings work on a Metacycle through the
-        blue adapter, and their CAN frames were recorded. <E kind="metacycle" /> As
-        far as we know, no other CAN adapter has sent them to a Metacycle, except
-        with the closed MetaHack app.
-    </p>
-
-    <p>
-        The blue adapter is meant for controllers on CAN. Some Votol controllers have a serial
-        connector of their own. They can react differently.
-    </p>
-
-    <h2 id="evidence">How Facts Are Marked</h2>
-
-    <p>
-        What has no mark was captured on a Metacycle, is a general rule, or repeats
-        a fact that is marked elsewhere. <b>"Bench test"</b> means that one blue
-        adapter was connected to a made-up controller. It shows what the adapter
-        does, not what a controller does. Click on a mark to see its source, if it
-        has a link.
-    </p>
-
-    <DataTable label="Meaning of the marks">
-        <thead>
-            <tr>
-                <th scope="col">Mark</th>
-                <th scope="col">Meaning</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><E kind="metacycle" /></td>
-                <td>
-                    Captured or measured on a real Metacycle, through the blue
-                    adapter or on the bus itself
-                </td>
-            </tr>
-            <tr>
-                <td><E kind="recorded" /></td>
-                <td>
-                    Recorded by somebody else on the named vehicle or controller. A
-                    Metacycle may differ
-                </td>
-            </tr>
-            <tr>
-                <td><E kind="software" /></td>
-                <td>
-                    Found by disassembling Votol's programs, such as EM_V3-40. Shows
-                    what they send and expect, not what a controller does
-                </td>
-            </tr>
-            <tr>
-                <td><E kind="firmware" /></td>
-                <td>
-                    Found by reading the program inside the controller, versions 30
-                    and 94 unless the text says otherwise. Which version a Metacycle
-                    has isn't known, and it wasn't tried on a vehicle
-                </td>
-            </tr>
-            <tr>
-                <td><E kind="code" /></td>
-                <td>
-                    Somebody's program relies on it. It isn't known if it ever worked
-                </td>
-            </tr>
-            <tr>
-                <td><E kind="claim" /></td>
-                <td>
-                    Somebody says so without showing data, such as the manuals of
-                    Votol
-                </td>
-            </tr>
-            <tr>
-                <td><E kind="guess" /></td>
-                <td>
-                    A conclusion or an assumption that fits, but nobody has checked it
-                </td>
-            </tr>
-        </tbody>
-    </DataTable>
-
-    <p>
-        Copies count as one source. <b>Calculated</b> examples were built with the
-        described rule by <Link
-            href="https://github.com/Metacyclopedia/metacyclopedia.github.io/blob/master/src/lib/votol.ts"
-            >a script of this website</Link
-        >, and were not seen on a bus.
-    </p>
-
-    <h3 id="numbers">How Numbers Are Written</h3>
-
-    <ul>
-        <li>
-            <b>Numbers in <code>this type</code> are hexadecimal,</b> also the IDs.
-            All others are decimal. So <code>10</code> is 16.
-        </li>
-        <li>
-            <b>Bytes are counted from 0, frames from 1.</b> CAN byte 9 of a message
-            is byte 1 of its second frame, written 2.1.
-        </li>
-        <li>
-            <b>Bits are named by their value.</b> Bit <code>20</code> is on in
-            <code>20</code>, <code>21</code> and <code>30</code>, but not in
-            <code>10</code>.
-        </li>
-        <li>
-            <b>Fractions</b> are sent as whole numbers: 86.0 V is 860, which is
-            <code>03 5c</code>.
-        </li>
-        <li>
-            <b>Negative numbers</b> are two's complement: <code>ff</code> is -1 and
-            <code>ff fe</code> is -2. When the highest bit is on, subtract 256 (one
-            byte) or 65536 (two bytes).
-        </li>
-        <li>
-            <b>Words:</b> a <i>frame</i> is one package on the bus with up to 8
-            bytes. An <i>error frame</i> destroys a wrong frame of another device.
-            The <i>BMS</i> is the computer in the battery.
-        </li>
-    </ul>
 </DefaultLayout>

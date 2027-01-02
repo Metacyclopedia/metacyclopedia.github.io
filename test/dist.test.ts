@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 
+import { isExternal } from '../src/lib/links';
 import { moved } from '../src/lib/moved';
 
 const dist = join(import.meta.dir, '..', 'dist');
@@ -84,15 +85,16 @@ describe.skipIf(!existsSync(dist))('built site', () => {
         );
         const urls = [...menu.matchAll(/href: '([^']+)'/g)].map(m => m[1]);
         expect(urls.length).toBeGreaterThan(20);
-        expect(urls.filter(url => !resolves(dist, url))).toEqual([]);
+        const local = urls.filter(url => !isExternal(url));
+        expect(local.filter(url => !resolves(dist, url))).toEqual([]);
         expect(
-            urls.filter(url => url.includes('#') && !anchorExists(dist, url))
+            local.filter(url => url.includes('#') && !anchorExists(dist, url))
         ).toEqual([]);
     });
 
     test.each(Object.entries(moved))('%s forwards to its new page', (path, { to }) => {
         const html = readFileSync(join(dist, path, 'index.html'), 'utf8');
-        expect(html).toContain(`<link rel="canonical" href="${site}${to}">`);
+        expect(html).toContain(`<link rel="canonical" href="${new URL(to, site)}">`);
         expect(html).toContain('location.replace(');
     });
 

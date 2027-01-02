@@ -1,0 +1,16 @@
+---
+// The old pages about the protocol. They only forward to the new ones.
+import MovedLayout from '@/layouts/MovedLayout.astro';
+import { moved } from '@/lib/moved';
+
+export function getStaticPaths() {
+    return Object.keys(moved).map(page => ({
+        params: { moved: page.slice(0, -1) },
+        props: { page },
+    }));
+}
+
+const { page } = Astro.props;
+---
+
+<MovedLayout page={page} />

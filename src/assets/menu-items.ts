@@ -147,16 +147,26 @@ component(
                 href: '/protocol/',
                 text: 'Protocol',
                 children: [
-                    { href: '/protocol/commands/', text: 'Commands' },
-                    { href: '/protocol/settings/', text: 'Settings' },
-                    { href: '/protocol/faults/', text: 'Faults' },
-                    { href: '/protocol/firmware/', text: 'Firmware' },
-                    { href: '/protocol/can-messages/', text: 'CAN Messages' },
-                    { href: '/protocol/controller/', text: 'Controller' },
-                    { href: '/protocol/battery/', text: 'Battery, Charger' },
-                    { href: '/protocol/display/', text: 'Display' },
-                    { href: '/protocol/recording/', text: 'Recording' },
-                    { href: '/protocol/sources/', text: 'Open Questions' },
+                    {
+                        href: 'https://revvia.github.io/docs/en/protocol/serial/',
+                        text: 'Serial Protocol',
+                    },
+                    {
+                        href: 'https://revvia.github.io/docs/en/protocol/can/',
+                        text: 'CAN Protocol',
+                    },
+                    {
+                        href: 'https://revvia.github.io/docs/en/can-messages/',
+                        text: 'CAN Messages',
+                    },
+                    {
+                        href: 'https://revvia.github.io/docs/en/settings/',
+                        text: 'Settings',
+                    },
+                    {
+                        href: 'https://revvia.github.io/docs/en/faults/',
+                        text: 'Faults',
+                    },
                 ],
             },
             { href: '/registration/', text: 'Registration & VIN' },
@@ -172,5 +182,5 @@ component(
             { href: '/tools/', text: 'Tools' },
             { href: '/tutorials/', text: 'Tutorials' },
         ];
-    }
+    },
 );

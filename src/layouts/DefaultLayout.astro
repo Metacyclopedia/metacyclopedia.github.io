@@ -8,7 +8,7 @@ interface Props {
     backgroundImage: string; // URL of the background image for the header.
     color: string; // "white" or "black", for the header text and background color.
     description: string;
-    movedTo?: string; // Path of the new page, when this one only forwards to it.
+    movedTo?: string; // Address of the new page, when this one only forwards to it.
     title: string;
     urlFragment: string; // Empty string for home page, otherwise the URL fragment (e.g. "parts/" for the parts page).
 }
@@ -58,7 +58,7 @@ const fullTitle = `Metacycle - ${title}`;
         <meta itemprop="imageUrl" content={thumbnail} />
         <meta property="og:image" content={thumbnail} />
         <meta name="description" content={description} />
-        {movedTo && <link rel="canonical" href={`${site}${movedTo.slice(1)}`} />}
+        {movedTo && <link rel="canonical" href={new URL(movedTo, site).href} />}
         <title>{fullTitle}</title>
         <style is:global>
             h2 {

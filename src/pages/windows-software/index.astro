@@ -50,7 +50,7 @@ const description =
         <b>Don't write with EM_V3-sport-9 or EM_V3-EMsport-SIA-1.</b> They invert
         the motor rotation with every write, whatever you change, so the motor may
         turn the other way afterwards. EM_V3-40 and V3-50 don't do this. See <Link
-            href="/protocol/settings/#rotation">what to check</Link
+            href="https://revvia.github.io/docs/en/files/settings/#rotation">what to check</Link
         > if you used one of them. For other programs, see <Link href="/software/"
             >Software</Link
         >.
@@ -490,7 +490,7 @@ const description =
     <p>
         <b>One-LIN, Hall speedometer:</b> Both of these control how information is
         sent to the speedometer. The Metacycle is set to one-LIN, but its display doesn't
-        use that: it <Link href="/protocol/display/">gets the speed from CAN bus</Link>. This
+        use that: it <Link href="https://revvia.github.io/docs/en/can-messages/display/">gets the speed from CAN bus</Link>. This
         only matters for another display. If you change it to Hall, also update PB4 on the Port
         Settings page from "single_wire_co" to "hall_smulat_o".
     </p>
@@ -558,7 +558,7 @@ const description =
         Otherwise the software sends 0 as the calibration, and the controller uses
         that at once. It can measure 0 V then and stop the motor. This comes from
         the program code, and the effect was recorded on another vehicle. See <Link
-            href="/protocol/commands/#show-request">the live data request</Link
+            href="https://revvia.github.io/docs/en/protocol/live-data/#request">the live data request</Link
         >.
     </p>
 
@@ -762,7 +762,7 @@ const description =
 
     <p>
         <b>CLR DTC:</b> Its name says that it clears failures, but with "CAN"
-        checked it <Link href="/protocol/commands/#clerr"
+        checked it <Link href="https://revvia.github.io/docs/en/protocol/commands/#clerr"
             >sends the firmware stored in the blue adapter</Link
         >. Don't press it: the controller can end up without working firmware or waiting for a
         file. The button doesn't appear on this screen but
@@ -911,13 +911,13 @@ const description =
         saved the file. When it opens a file, it uses line 85.
         A saved file shows what the software would write, and not what it read, so
         line 83 (PC15) can also differ from the controller. This comes from
-        the program code. See <Link href="/protocol/settings/#differences"
+        the program code. See <Link href="https://revvia.github.io/docs/en/protocol/read-and-write/#differences"
             >the differences between reading and writing</Link
         >.
     </p>
 
     <p>
-        See the field explanation on the <Link href="/protocol/settings/"
+        See the field explanation on the <Link href="https://revvia.github.io/docs/en/settings/"
             >settings</Link
         > page.
     </p>

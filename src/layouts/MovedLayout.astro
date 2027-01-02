@@ -3,14 +3,14 @@
 // script forwards it. Without scripts, the old anchor leads to the right link.
 import DefaultLayout from '@/layouts/DefaultLayout.astro';
 import Link from '@/components/Link.astro';
-import { moved, type MovedPage } from '@/lib/moved';
+import { moved } from '@/lib/moved';
 
 interface Props {
-    page: keyof typeof moved;
+    page: string; // A key of moved.
 }
 
 const { page } = Astro.props;
-const { title, to, anchors }: MovedPage = moved[page];
+const { title, to, anchors } = moved[page];
 ---
 
 <DefaultLayout
@@ -22,17 +22,18 @@ const { title, to, anchors }: MovedPage = moved[page];
     movedTo={to}
 >
     <p>
-        <b>This page has moved to <Link href={to}>{to}</Link>.</b> Its sections are here:
+        <b>
+            This page has moved to <Link href={to}>{to}</Link>.
+        </b>
+        {Object.keys(anchors).length > 0 && 'Its sections are here:'}
     </p>
 
     <ul data-moved-to={to}>
-        {
-            Object.entries(anchors).map(([anchor, target]) => (
-                <li id={anchor}>
-                    <Link href={target}>{anchor}</Link>
-                </li>
-            ))
-        }
+        {Object.entries(anchors).map(([anchor, target]) => (
+            <li id={anchor}>
+                <Link href={target}>{anchor}</Link>
+            </li>
+        ))}
     </ul>
 
     <script is:inline>
