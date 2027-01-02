@@ -594,6 +594,24 @@ c0 14 0d 50 4e 03 4d ff f8 00 00 00 00 00 00 00 41 3e 00 00 49 00 b8 0d`}
         </tbody>
     </DataTable>
 
+    <p id="port-functions">
+        <b>Many functions do nothing.</b> Counted from 1 like in the original software, these
+        have no effect in the versions 94 and 30: 3 to 5, 14, 20 (emergency stop), 21, 23, 25,
+        29, 32 to 34, 48, 49, 51, 53 (MF52 temperature sensor), 57 to 60, 65 to 70 and 72 to
+        118. Version 30 also does nothing with 22, 24, 61, 63, 64, 71, 119 and 120, and version
+        94 with 43, 45 and 46. <E kind="firmware" /> Revvia explains <Link
+            href="https://github.com/Revvia/revvia.github.io/blob/master/docs/port-functions.md"
+            >what some of the others do</Link
+        >.
+    </p>
+
+    <p>
+        <b>In version 94, the gear button can turn on reverse:</b> holding it while almost
+        standing does that when another port has a function that can reverse, also the one for
+        cruise control and limp home. Then the gear button can't end it, but turning the vehicle
+        off does. <E kind="firmware" />
+    </p>
+
     <h3 id="can-setting">CAN Setting</h3>
 
     <p>

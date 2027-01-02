@@ -156,6 +156,11 @@ const description =
                 href="/protocol/commands/#show-response">live data</Link
             >, and the controller temperature is 12 to 17 °C higher than there. The motor
             temperature is the same. <E kind="metacycle" />
+            Version 94 divides the rpm by about 1.19 for a motor with 16 pole pairs. With the
+            one-wire display function on a port, U sends the rpm itself, and D uses the
+            speedometer correction when that isn't 0. Version 30 always sends the rpm. <E
+                kind="firmware"
+            />
         </li>
         <li>
             <b>Compare the temperatures.</b> The offset is 50 in the live data, 40 here and 0 in

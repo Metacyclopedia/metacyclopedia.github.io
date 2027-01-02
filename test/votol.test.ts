@@ -165,8 +165,8 @@ describe('faults', () => {
         [0x4, 'Undervoltage'],
         [0x10, 'Overvoltage'],
         [0x80, 'Throttle error'],
-        [0x1000, 'Controller too hot'],
-        [0x8000000, 'Motor too hot'],
+        [0x1000, 'Motor too hot'],
+        [0x8000000, 'Controller too hot'],
     ])('bit %i is %s', (mask, name) => {
         expect(faults.find(fault => fault.mask === mask)?.name).toBe(name);
     });

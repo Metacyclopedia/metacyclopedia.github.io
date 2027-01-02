@@ -260,7 +260,7 @@ export interface Fault {
     name: string;
 }
 
-/** From the spreadsheet with fault codes, except 0x40000. Bits that aren't here are unknown. */
+/** From the spreadsheet with fault codes, except 0x1000, 0x40000 and 0x8000000. Bits that aren't here are unknown. */
 export const faults: Fault[] = [
     { mask: 0x1, name: 'Brake is on. This is normal while braking' },
     { mask: 0x2, name: 'Overcurrent, found by the hardware' },
@@ -273,7 +273,9 @@ export const faults: Fault[] = [
     { mask: 0x100, name: 'Runaway' },
     { mask: 0x200, name: 'Writing to the memory (EEPROM) failed' },
     { mask: 0x800, name: 'Check at the start failed' },
-    { mask: 0x1000, name: 'Controller too hot' },
+    // The spreadsheet has this and 0x8000000 the other way around. The programs of
+    // v30 and v94 compare this one with the temperature of the motor.
+    { mask: 0x1000, name: 'Motor too hot' },
     { mask: 0x2000, name: 'Overcurrent, found by the software' },
     { mask: 0x4000, name: 'Throttle failure' },
     { mask: 0x8000, name: 'Current sensor 1' },
@@ -289,7 +291,7 @@ export const faults: Fault[] = [
     { mask: 0x400000, name: 'Phase wire short circuit' },
     { mask: 0x800000, name: 'Chip of the controller failed' },
     { mask: 0x1000000, name: 'Pre-charge failed' },
-    { mask: 0x8000000, name: 'Motor too hot' },
+    { mask: 0x8000000, name: 'Controller too hot' },
     { mask: 0x80000000, name: 'State of charge is 0' },
 ];
 
