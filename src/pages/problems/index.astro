@@ -3,7 +3,6 @@ import DefaultLayout from '@/layouts/DefaultLayout.astro';
 import Link from '@/components/Link.astro';
 import CardWrapper from '@/components/CardWrapper.astro';
 import CardImage from '@/components/CardImage.astro';
-import YouTubeText from '@/components/YouTubeText.astro';
 
 const description = 'Solutions for common Metacycle issues.';
 ---
@@ -341,19 +340,11 @@ const description = 'Solutions for common Metacycle issues.';
     </ul>
 
     <p>
-        The video below shows an older way, which installs two other versions of
-        the firmware. Try Revvia first: firmware that doesn't fit can make the
-        controller unusable.
+        If that doesn't help, there is an older way as a backup: <Link
+            href="https://www.youtube.com/watch?v=Y6rSq_TIzTU"
+            >fixing read-only busbar and sport current</Link
+        >, a video that writes settings and installs two other versions of the firmware.
+        It worked on a Metacycle, but firmware that doesn't fit can make the controller
+        unusable.
     </p>
-
-    <YouTubeText
-        code="Y6rSq_TIzTU"
-        title="VOTOL EM260 /2 - Instructions for fixing Read-Only Busbar / Sport Current"
-    >
-        <p>
-            This video writes various settings and flashes two different versions
-            of firmware. This has been confirmed to work on a Metacycle
-            controller.
-        </p>
-    </YouTubeText>
 </DefaultLayout>
