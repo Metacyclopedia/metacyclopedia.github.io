@@ -337,7 +337,17 @@ function newest(address: string): string {
     const [path, anchor] = address.split('#');
     const page = protocolPages[path.slice(1)];
 
-    return page ? (page.anchors[anchor] ?? page.to) : address;
+    if (!page) {
+        return address;
+    }
+
+    const target = anchor ? page.anchors[anchor] : page.to;
+
+    if (!target) {
+        throw new Error(`${path} has no anchor "${anchor}"`);
+    }
+
+    return target;
 }
 
 export const moved: Record<string, MovedPage> = {

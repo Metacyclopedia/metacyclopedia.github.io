@@ -16,7 +16,7 @@ if (process.env.INDEXNOW_KEY) {
     integrations.push(
         indexnow({
             key: process.env.INDEXNOW_KEY,
-        }),
+        })
     );
 }
 
